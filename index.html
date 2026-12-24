@@ -102,6 +102,10 @@
     --cal-sel-bg: #F7FAFE;
     --cal-today-bd: #E09A5E;
     --cal-today-bg: #FFF6EC;
+    /* v17: 주간 일정 비오늘 선택일 — 진한 남색 대신 연한 남색 톤(대비 9.37:1) */
+    --day-sel-bg: #D3E1F2;
+    --day-sel-bd: #8FAFD1;
+    --day-sel-fg: #1F3552;
   }
   html[data-theme="cream"] {
     --ground: #FBF4E6;
@@ -159,6 +163,10 @@
     --cal-sel-bg: #FFFBF4;
     --cal-today-bd: #E09A5E;
     --cal-today-bg: #FFF6EC;
+    /* v17: 주간 일정 비오늘 선택일 — 크림 테마에 어울리는 연한 톤(대비 9.03:1) */
+    --day-sel-bg: #F1E2C8;
+    --day-sel-bd: #C4A272;
+    --day-sel-fg: #4A3520;
   }
   html[data-theme="mint"] {
     --ground: #EEF6F0;
@@ -216,6 +224,10 @@
     --cal-sel-bg: #F6FBF8;
     --cal-today-bd: #E09A5E;
     --cal-today-bg: #FFF6EC;
+    /* v17: 주간 일정 비오늘 선택일 — 민트 테마에 어울리는 연한 톤(대비 9.53:1) */
+    --day-sel-bg: #D2EEDF;
+    --day-sel-bd: #7CB69A;
+    --day-sel-fg: #173F2F;
   }
   html[data-theme="lavender"] {
     --ground: #F4F0F9;
@@ -273,6 +285,10 @@
     --cal-sel-bg: #FAF8FE;
     --cal-today-bd: #E09A5E;
     --cal-today-bg: #FFF6EC;
+    /* v17: 주간 일정 비오늘 선택일 — 라벤더 테마에 어울리는 연한 톤(대비 9.67:1) */
+    --day-sel-bg: #E2D9F6;
+    --day-sel-bd: #A090D4;
+    --day-sel-fg: #34275F;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -324,7 +340,7 @@
   .icon-btn:active { transform: scale(.95); }
 
   /* 히어로 (모든 표정·미리보기에서 박스 높이 고정) — v9: 세로 슬림화(상태 문구는 말풍선으로 이동) */
-  /* v16: 히어로 세로 더 슬림(154→133px) — 남은 할일 줄 삭제, 할일 완료 비율 막대 추가 */
+  /* v17: 히어로 단순화 — 마감 시간/카운트다운 문구 삭제, 진행 막대 + 그 아래 '오늘 할일 완료 X/Y' */
   .hero {
     background: var(--hero-bg);
     border-radius: 24px;
@@ -334,8 +350,8 @@
     overflow: hidden;
   }
   .hero.stage-urgent, .hero.stage-panic { background: var(--rose-hero); }
-  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 117px; position: relative; }
-  .hero-left { flex: 1 1 auto; min-width: 0; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 104px; position: relative; }
+  .hero-left { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 2px 0 4px; }
   /* v9: 날짜 알약만 남긴 슬림 슬롯(28px) — 표정이 바뀌어도 배지 y좌표 0px 고정 */
   .date-row { display: flex; align-items: center; justify-content: flex-start; height: 28px; min-height: 28px; margin-bottom: 2px; }
   .date-pill { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; background: #FFFFFF; color: var(--pill-fg); font-size: 14px; font-weight: 400; padding: 3px 10px; line-height: 1.35; border-radius: 999px; border: 1.5px solid rgba(34, 52, 79, .14); box-shadow: 0 1px 2px rgb(34 52 79 / .05); white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; }
@@ -352,24 +368,13 @@
     .cat-bubble span { font-size: 10.5px; letter-spacing: -.3px; padding: 0 6px 0 1px; }
   }
   .pv-tag { position: absolute; top: 5px; right: 14px; display: inline-block; background: var(--card); color: var(--pill-fg); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
-  .big-num { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 44px; font-weight: 400; line-height: 1.05; letter-spacing: 0; color: var(--hero-ink); margin: 0 0 2px; white-space: nowrap; height: 46px; display: flex; align-items: baseline; }
-  .stage-urgent .big-num, .stage-panic .big-num { color: var(--rose-big); }
-  .stage-done .big-num { color: var(--done-big); }
-  .big-num .unit { font-size: 19px; font-weight: 800; letter-spacing: 0; margin-left: 3px; }
-  .hero-meta { font-size: 13px; font-weight: 600; color: var(--hero-meta); line-height: 18px; height: 39px; overflow: hidden; }
-  .stage-urgent .hero-meta, .stage-panic .hero-meta { color: var(--rose-meta); }
-  .hero-meta b { font-weight: 900; color: var(--hero-meta-b); }
-  .stage-urgent .hero-meta b, .stage-panic .hero-meta b { color: var(--rose-meta-b); }
-  .meta-line { word-break: keep-all; overflow-wrap: anywhere; }
-  #metaMain { height: 18px; line-height: 18px; max-height: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  #metaSub { white-space: nowrap; }
-  /* v16: 히어로 진행 막대 — 끝이 둥근 9px 막대(할일 완료 비율) + 컴팩트 완료 문구 한 줄 */
-  .hero-prog { display: flex; align-items: center; gap: 6px; margin-top: 3px; height: 18px; }
-  .hero-bar { flex: 1 1 auto; min-width: 0; height: 9px; border-radius: 999px; background: var(--card); border: 1px solid rgba(34, 52, 79, .14); overflow: hidden; }
+  /* v17: 히어로 진행 막대(끝이 둥근 #heroBar) + 그 바로 아래 줄 '오늘 할일 완료 X/Y' */
+  .hero-prog { display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
+  .hero-bar { flex: 0 0 auto; min-width: 0; width: 100%; height: 9px; border-radius: 999px; background: var(--card); border: 1px solid rgba(34, 52, 79, .14); overflow: hidden; }
   .hero-bar > i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--navy); transition: width .28s ease; }
   .hero.stage-urgent .hero-bar > i, .hero.stage-panic .hero-bar > i { background: var(--rose-big); }
   .hero.stage-done .hero-bar > i { background: var(--done-big); }
-  .hero-prog-txt { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--hero-meta); line-height: 18px; white-space: nowrap; }
+  .hero-prog-txt { font-size: 12px; font-weight: 700; color: var(--hero-meta); line-height: 16px; white-space: nowrap; }
   .stage-urgent .hero-prog-txt, .stage-panic .hero-prog-txt { color: var(--rose-meta); }
   .hero-prog-txt b { font-weight: 900; color: var(--hero-meta-b); }
   .stage-urgent .hero-prog-txt b, .stage-panic .hero-prog-txt b { color: var(--rose-meta-b); }
@@ -392,7 +397,9 @@
   .mid-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 0; }
   .mid-title-row { display: flex; align-items: center; gap: 5px 6px; flex-wrap: wrap; min-width: 0; flex: 1 1 auto; padding-top: 0; }
   .mid-pin { width: 18px; height: 18px; color: #22559C; display: flex; flex: 0 0 auto; }
-  .mid-pin svg { width: 100%; height: 100%; display: block; }
+  /* v17: 압정 바늘 끝이 오른쪽 아래(45도)를 향하도록 회전 */
+  .mid-pin svg { width: 100%; height: 100%; display: block; transform: rotate(-45deg); }
+  .mid-count { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14px; font-weight: 400; color: var(--quiet); white-space: nowrap; }
   .mid-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 18px; font-weight: 400; color: var(--ink); letter-spacing: 0; white-space: nowrap; }
   .badge { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
   .badge-pink { background: var(--pink-bg); color: var(--pink-fg); }
@@ -402,6 +409,16 @@
   .add-btn .add-tile { width: 30px; height: 30px; border-radius: 9px; background: var(--chip-bg); color: var(--ink); font-size: 18px; font-weight: 800; font-style: normal; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
   .add-btn:active .add-tile { transform: scale(.94); }
   .todo-list { display: flex; flex-direction: column; }
+  /* v17: 오늘의 할일 시간대 구간(오전·오후·자기전) + 마감 지남(미완료) 상단 고정 구간 */
+  .slot-group { display: flex; flex-direction: column; }
+  .slot-group + .slot-group { margin-top: 4px; }
+  .slot-head { display: flex; align-items: center; gap: 4px; padding: 6px 6px 1px; }
+  .slot-ico { width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center; color: var(--quiet); flex: 0 0 auto; }
+  .slot-ico svg { width: 14px; height: 14px; display: block; }
+  .slot-name { font-size: 11.5px; font-weight: 800; color: var(--quiet); line-height: 16px; }
+  .slot-head-over .slot-ico, .slot-head-over .slot-name { color: #C53737; }
+  .chips.slot-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .chips.slot-chips .chip { min-width: 0; width: 100%; }
   .todo-item { position: relative; display: flex; align-items: center; gap: 4px; padding: 0; min-height: 40px; }
   .todo-item::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; border-bottom: 1.5px solid var(--memo-line); pointer-events: none; }
   .todo-item > * { position: relative; z-index: 1; }
@@ -532,6 +549,9 @@
   .manage-toggle .time-pill { flex: 0 0 auto; }
   .manage-toggle .sched-name { flex: 0 1 auto; min-width: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .manage-toggle:active .time-pill, .manage-toggle:active .sched-name { opacity: .72; }
+  /* v17: 주간 일정 메모(숙제)가 있으면 제목 옆 ▾ 세모 토글 — 평소 접힘, 누르면 아래로 펼침(해당일 일정 토글과 통일) */
+  .manage-toggle .ev-chev { flex: 0 0 auto; }
+  .sched-card.manage.open .ev-chev { transform: rotate(180deg); }
   .manage-detail { margin: 0 7px 10px 4px; padding: 8px 10px 9px; border-radius: 12px; background: var(--card); border: 1px solid var(--sched-bd); animation: detailIn .22s ease; overflow: hidden; }
   @keyframes detailIn { from { opacity: 0; transform: translateY(-4px); max-height: 0; } to { opacity: 1; transform: none; max-height: 320px; } }
   .detail-row { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 1.45; }
@@ -559,10 +579,11 @@
   .day-chip .cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px; margin-top: 3px; border-radius: 999px; background: #DDF3DF; color: #1D5E3A; border: 1.5px solid #86C798; font-style: normal; font-size: 10px; font-weight: 800; line-height: 1; flex: 0 0 auto; }
   .day-chip .chip-star { position: absolute; top: 4px; left: 4px; width: 10px; height: 10px; display: flex; align-items: center; justify-content: center; color: var(--star-stroke); pointer-events: none; }
   .day-chip .chip-star svg { width: 10px; height: 10px; display: block; }
-  .day-chip.on { background: var(--navy); color: var(--on-navy); }
-  .day-chip.on .dw, .day-chip.on .dnum { color: var(--on-navy); }
+  .day-chip.on { background: var(--day-sel-bg); border-color: var(--day-sel-bd); color: var(--day-sel-fg); }
+  .day-chip.on .dw, .day-chip.on .dnum { color: var(--day-sel-fg); }
   /* v10: 선택된 진네이비 칩 안 동그라미는 연노랑(#FDF1C4 / #5B4308, 8.24:1) */
-  .day-chip.on .cnt { background: #FDF1C4; color: #5B4308; border-color: #DEC06A; }
+  /* v17: 선택된 비오늘 칩 안 동그라미는 흰 바탕 + 연한 남색 테두리/글자 */
+  .day-chip.on .cnt { background: #FFFFFF; color: var(--day-sel-fg); border-color: var(--day-sel-bd); }
   /* v8: 오늘(해당일) 칩 — 진네이비 대신 부드러운 피치/살구 톤(선택된 다른 요일과 구분·대비 ≥4.5:1) · 우측 상단 점 없음 */
   .day-chip.today, .day-chip.on.today { background: var(--day-today-bg); border-color: var(--day-today-bd); color: var(--day-today-fg); }
   .day-chip.today .dw, .day-chip.today .dnum, .day-chip.today .dnum.sun, .day-chip.today .dnum.sat, .day-chip.today .dnum.hol { color: var(--day-today-fg); }
@@ -575,12 +596,13 @@
   .sched-list.tone-today .sched-card.manage .sched-actions .iact .iact-tile { background: #FFFFFF; border-color: var(--day-today-bd); color: var(--day-today-fg); }
   .sched-list.tone-today .sched-card.manage .sched-actions .iact.danger .iact-tile { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
   .sched-list.tone-today .sched-card.manage .manage-detail { background: var(--card); border-color: var(--day-today-bd); }
-  .sched-list.tone-on .sched-card.manage { background: var(--navy); border-color: var(--navy); }
-  .sched-list.tone-on .sched-card.manage .sched-name { color: var(--on-navy); }
-  .sched-list.tone-on .sched-card.manage .time-pill { background: var(--on-navy); color: var(--navy); border: 1px solid var(--on-navy); }
-  .sched-list.tone-on .sched-card.manage .sched-actions .iact .iact-tile { background: var(--on-navy); border-color: var(--on-navy); color: var(--navy); }
+  /* v17: 주간 일정 비오늘 선택일 — 진한 남색 대신 연한 남색 톤(4테마 토큰) · 학원 카드와 해당일 일정 카드 동일 */
+  .sched-list.tone-on .sched-card.manage { background: var(--day-sel-bg); border-color: var(--day-sel-bd); }
+  .sched-list.tone-on .sched-card.manage .sched-name { color: var(--day-sel-fg); }
+  .sched-list.tone-on .sched-card.manage .time-pill { background: #FFFFFF; color: var(--day-sel-fg); border: 1px solid var(--day-sel-bd); }
+  .sched-list.tone-on .sched-card.manage .sched-actions .iact .iact-tile { background: #FFFFFF; border-color: var(--day-sel-bd); color: var(--day-sel-fg); }
   .sched-list.tone-on .sched-card.manage .sched-actions .iact.danger .iact-tile { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
-  .sched-list.tone-on .sched-card.manage .manage-detail { background: var(--card); border-color: var(--card); }
+  .sched-list.tone-on .sched-card.manage .manage-detail { background: var(--card); border-color: var(--day-sel-bd); }
   /* v16: 주간 하단 해당일 일정 카드도 학원 카드와 같은 톤(오늘=주황 / 다른 날=진네이비)으로 통일 */
   .sched-list.tone-today .cal-event { background: var(--day-today-bg); border-color: var(--day-today-bd); }
   .sched-list.tone-today .cal-event .ev-title { color: var(--day-today-fg); }
@@ -593,27 +615,27 @@
   .sched-list.tone-today .cal-event .chk-btn.on i { background: var(--chk-done-bg); border-color: var(--chk-done-bg); color: var(--chk-done-fg); }
   .sched-list.tone-today .cal-event.done { background: var(--day-today-bg); border-color: var(--day-today-bd); }
   .sched-list.tone-today .cal-event.done .ev-title, .sched-list.tone-today .cal-event.done .ev-memo { color: var(--quiet); }
-  .sched-list.tone-on .cal-event { background: var(--navy); border-color: var(--navy); }
-  .sched-list.tone-on .cal-event .ev-title { color: var(--on-navy); }
-  .sched-list.tone-on .cal-event .ev-memo { color: var(--on-navy); }
-  .sched-list.tone-on .cal-event .ev-chev { color: var(--on-navy); }
-  .sched-list.tone-on .cal-event .time-pill { background: var(--on-navy); color: var(--navy); border: 1px solid var(--on-navy); }
-  .sched-list.tone-on .cal-event .ev-actions .iact-tile { background: var(--on-navy); border-color: var(--on-navy); color: var(--navy); }
+  .sched-list.tone-on .cal-event { background: var(--day-sel-bg); border-color: var(--day-sel-bd); }
+  .sched-list.tone-on .cal-event .ev-title { color: var(--day-sel-fg); }
+  .sched-list.tone-on .cal-event .ev-memo { color: var(--day-sel-fg); }
+  .sched-list.tone-on .cal-event .ev-chev { color: var(--day-sel-fg); }
+  .sched-list.tone-on .cal-event .time-pill { background: #FFFFFF; color: var(--day-sel-fg); border: 1px solid var(--day-sel-bd); }
+  .sched-list.tone-on .cal-event .ev-actions .iact-tile { background: #FFFFFF; border-color: var(--day-sel-bd); color: var(--day-sel-fg); }
   .sched-list.tone-on .cal-event .ev-actions .iact.danger .iact-tile { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
-  .sched-list.tone-on .cal-event .chk-btn i { background: var(--on-navy); border-color: var(--on-navy); color: var(--chk-ghost); }
-  .sched-list.tone-on .cal-event .chk-btn.on i { background: var(--chk-done-bg); border-color: var(--on-navy); color: var(--on-navy); }
-  .sched-list.tone-on .cal-event.done { background: var(--navy); border-color: var(--navy); }
-  .sched-list.tone-on .cal-event.done .ev-title, .sched-list.tone-on .cal-event.done .ev-memo { color: var(--on-navy-done); }
+  .sched-list.tone-on .cal-event .chk-btn i { background: #FFFFFF; border-color: var(--day-sel-bd); color: var(--chk-ghost); }
+  .sched-list.tone-on .cal-event .chk-btn.on i { background: var(--chk-done-bg); border-color: var(--chk-done-bg); color: var(--chk-done-fg); }
+  .sched-list.tone-on .cal-event.done { background: var(--day-sel-bg); border-color: var(--day-sel-bd); }
+  .sched-list.tone-on .cal-event.done .ev-title, .sched-list.tone-on .cal-event.done .ev-memo { color: var(--quiet); }
   .sched-list #weeklyEvents { display: flex; flex-direction: column; gap: 8px; }
   .sched-list #weeklyEvents .cal-event { margin-bottom: 0; }
   /* v13: 주간 일정 카드(주황·네이비 톤) 체크박스와 완료 스타일 — 제목 취소선·흐린 글씨 + 네이비 체크 박스 */
   .sched-list.tone-today .sched-card.manage .chk-btn i { background: #FFFFFF; border-color: var(--day-today-bd); color: var(--chk-ghost-warm); }
   .sched-list.tone-today .sched-card.manage .chk-btn.on i { background: var(--chk-done-bg); border-color: var(--chk-done-bg); color: var(--chk-done-fg); }
-  .sched-list.tone-on .sched-card.manage .chk-btn i { background: var(--on-navy); border-color: var(--on-navy); color: var(--chk-ghost); }
-  .sched-list.tone-on .sched-card.manage .chk-btn.on i { background: var(--chk-done-bg); border-color: var(--on-navy); color: var(--on-navy); }
+  .sched-list.tone-on .sched-card.manage .chk-btn i { background: #FFFFFF; border-color: var(--day-sel-bd); color: var(--chk-ghost); }
+  .sched-list.tone-on .sched-card.manage .chk-btn.on i { background: var(--chk-done-bg); border-color: var(--chk-done-bg); color: var(--chk-done-fg); }
   .sched-card.manage.done .sched-name { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--done-fg); }
   .sched-list.tone-today .sched-card.manage.done .sched-name { color: var(--quiet); }
-  .sched-list.tone-on .sched-card.manage.done .sched-name { color: var(--on-navy-done); }
+  .sched-list.tone-on .sched-card.manage.done .sched-name { color: var(--quiet); }
   .sub-star { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; vertical-align: -1.5px; color: var(--star-stroke); }
   .sub-star svg { width: 13px; height: 13px; display: block; }
   .day-note { margin: 0 2px 8px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
@@ -701,6 +723,8 @@
   .star-btn[aria-pressed="true"] { color: var(--star-stroke); }
   .star-btn:active svg { transform: scale(.9); }
   .day-panel { margin-top: 12px; border-top: 1.5px solid var(--line); padding-top: 10px; }
+  /* v17: 캘린더 소제목(학원 일정·해당일 일정) 삭제 — 두 목록 사이 간격만 확보 */
+  .day-panel #calEvents { margin-top: 6px; }
   .dp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .dp-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 18px; font-weight: 400; color: var(--ink); }
   .dp-hol { display: inline-block; margin-left: 5px; font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 800; color: var(--red-fg); background: var(--red-bg); border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
@@ -717,6 +741,12 @@
   .ev-toggle { display: inline-flex; align-items: center; gap: 3px; min-width: 44px; min-height: 44px; max-width: 100%; padding: 0; background: transparent; color: inherit; text-align: left; border-radius: 10px; }
   .ev-toggle .ev-title { flex: 0 1 auto; min-width: 0; }
   .ev-toggle:active .ev-title { opacity: .72; }
+  /* v17: 오늘·캘린더 슬림 일정 카드도 메모가 있으면 제목 옆 ▾ 토글로 펼치기(주간 카드와 통일) */
+  .sched-card:not(.manage) .ev-toggle { min-width: 0; gap: 4px; }
+  .sched-card:not(.manage) .ev-memo { display: none; flex: 1 1 100%; font-size: 12px; color: var(--quiet); white-space: pre-wrap; padding: 0 2px 2px 0; margin-top: -6px; overflow-wrap: anywhere; }
+  .sched-card:not(.manage).open { padding-bottom: 6px; }
+  .sched-card:not(.manage).open .ev-memo { display: block; animation: memoIn .18s ease-out; }
+  .sched-card:not(.manage).open .ev-chev { transform: rotate(180deg); }
   .ev-chev { flex: 0 0 auto; width: 10px; height: 10px; display: inline-flex; align-items: center; justify-content: center; color: var(--quiet); transition: transform .18s ease; }
   .ev-chev svg { width: 10px; height: 10px; display: block; }
   .cal-event.open .ev-chev { transform: rotate(180deg); }
@@ -861,11 +891,37 @@
   .hint.err { color: var(--red-fg); font-weight: 700; }
   .hint.ok { color: var(--green); font-weight: 700; }
 
+  /* v17: 위시리스트 — 메모지/카드 톤 섹션 */
+  .wish-card { background: var(--memo-bg); border: 1px solid var(--line); border-radius: 20px; padding: 8px 14px 6px; margin-top: 14px; box-shadow: var(--shadow); min-width: 0; }
+  .wish-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .wish-title-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .wish-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 18px; font-weight: 400; color: var(--ink); white-space: nowrap; }
+  .wish-list { display: flex; flex-direction: column; }
+  .wish-item { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 2px 0; min-height: 44px; }
+  .wish-item::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; border-bottom: 1.5px solid var(--memo-line); pointer-events: none; }
+  .wish-main { flex: 1 1 auto; min-width: 0; padding: 4px 0 4px 4px; }
+  .wish-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .wish-name { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .wish-date { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--pill-fg); background: var(--pill-bg); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  .wish-memo { margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wish-actions { margin-right: 2px; }
+  .wish-item .confirm-bar { flex: 1 1 100%; }
+  .wish-move-wrap { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+  .wish-move-btn { background: var(--pill-bg); color: var(--pill-fg); font-weight: 800; }
+
   .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; background: var(--ink); color: var(--card); padding: 10px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 800; box-shadow: 0 6px 20px rgb(0 0 0 / .25); max-width: calc(100% - 32px); text-align: center; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="manifest" href="plancat1-manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="plancat1.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="plancat1-192.png">
+<link rel="apple-touch-icon" href="plancat1-touch.png">
+<meta name="theme-color" content="#D8E7F5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="소희플래너">
 </head>
 <body>
 <div class="app">
@@ -890,6 +946,7 @@
       <button class="tab t-mint" role="tab" id="tabCal" data-act="tab" data-tab="calendar" aria-selected="false">캘린더</button>
     </nav>
     <section class="panel" id="panel" role="tabpanel"></section>
+    <section id="wishCard" aria-label="위시리스트"></section>
   </main>
 </div>
 
@@ -948,12 +1005,13 @@
     panic: '마감\n지났다냥!',
     done: '완료\n했다냥!'
   };
+  /* v17: 히어로 단순화 — 미리보기는 표정·말풍선·배지 색만 바꾼다(카운트다운/마감 문구 없음) */
   const PREVIEW = {
-    relax:  { pillUrgent: false, status: '여유롭다\n냥!', num: '1:40', unit: '남음', meta1: '마감 15:00 · 비타민D 챙기기' },
-    focus:  { pillUrgent: false, status: '슬슬 시작\n하자냥!', num: '45분', unit: '남음', meta1: '마감 15:00 · 비타민D 챙기기' },
-    urgent: { pillUrgent: true,  status: '서둘러야\n한다냥!', num: '24분', unit: '남음!', meta1: '마감 15:00 · 비타민D 챙기기\u00A0(미완료)' },
-    panic:  { pillUrgent: true,  status: '마감\n지났다냥!', num: '지남', unit: '!', meta1: '마감 15:00 · 비타민D 챙기기\u00A0(미완료)' },
-    done:   { pillUrgent: false, status: '완료\n했다냥!', num: '완료', unit: '!', meta1: '마감 15:00 · 비타민D 챙기기' }
+    relax:  { pillUrgent: false, status: '여유롭다\n냥!' },
+    focus:  { pillUrgent: false, status: '슬슬 시작\n하자냥!' },
+    urgent: { pillUrgent: true,  status: '서둘러야\n한다냥!' },
+    panic:  { pillUrgent: true,  status: '마감\n지났다냥!' },
+    done:   { pillUrgent: false, status: '완료\n했다냥!' }
   };
   const EMOJIS = ['💊','🛍️','📖','✏️','🎒','🥛','☀️','🧹','🎹','🐟','🍎','🧴'];
   /* 2026~2027 대한민국 공휴일 내장 데이터 (이름은 달력 칸에 들어가도록 짧게) */
@@ -996,6 +1054,7 @@
     catName: '',
     sched: [],
     todos: [],
+    wishes: [],
     tab: 'today',
     schedDay: 4,
     calY: 2026, calM: 11, calSel: '',
@@ -1004,6 +1063,7 @@
     confirmKind: null,
     openSched: {},
     openEv: {},
+    openMemo: {},
     sheet: null,
     pendingRestore: null,
     pendingPop: null
@@ -1056,7 +1116,9 @@
       /* v15: 마감 시간 ("" 또는 "HH:MM") — 기존 dueTime 없는 저장값은 빈값으로 100% 호환 */
       dueTime: /^\d{2}:\d{2}$/.test(o.dueTime || '') ? o.dueTime : '',
       /* v16: 매주 반복 요일(예: [1,3,5] = 월·수·금, 0=일) — days 없는 기존 매주 할일은 빈 배열 → 매일 표시(하위 호환) */
-      days: (['daily','weekly','once'].indexOf(o.cycle) >= 0 ? o.cycle : 'daily') === 'weekly' && Array.isArray(o.days) ? Array.from(new Set(o.days.map(Number).filter(n => n >= 0 && n <= 6))).sort((a, b) => a - b) : []
+      days: (['daily','weekly','once'].indexOf(o.cycle) >= 0 ? o.cycle : 'daily') === 'weekly' && Array.isArray(o.days) ? Array.from(new Set(o.days.map(Number).filter(n => n >= 0 && n <= 6))).sort((a, b) => a - b) : [],
+      /* v17: 시간대 구간(am 오전 / pm 오후 / night 자기전) — slot 없는 기존 저장값은 오전(am)으로 호환 */
+      slot: ['am','pm','night'].indexOf(o.slot) >= 0 ? o.slot : 'am'
     };
   }
   function schedSubject(s){
@@ -1100,6 +1162,28 @@
       if (LS.get('sp_deleted_' + id) === '1') continue;
       try { const o = JSON.parse(LS.get(k)); o.id = id; out.push(normalizeTodo(o)); } catch(e){}
     }
+    return out;
+  }
+  /* v17: 위시리스트(my wish) — sp_wish_<id> 키에 {name, memo, date, created} 저장 · JSON 백업·복원 자동 포함 */
+  function normalizeWish(o){
+    o = o || {};
+    return {
+      id: o.id,
+      name: String(o.name || '위시'),
+      memo: String(o.memo || ''),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(o.date || '') ? o.date : '',
+      created: Number(o.created) || 0
+    };
+  }
+  function loadWishes(){
+    const out = [];
+    for (const k of Object.keys(LS.allSp())){
+      if (k.indexOf('sp_wish_') !== 0) continue;
+      const id = k.slice('sp_wish_'.length);
+      if (LS.get('sp_deleted_' + id) === '1') continue;
+      try { const o = JSON.parse(LS.get(k)); o.id = id; out.push(normalizeWish(o)); } catch(e){}
+    }
+    out.sort((a, b) => (a.created - b.created));
     return out;
   }
   function calMapAll(){
@@ -1154,6 +1238,28 @@
     return t.days.indexOf(dowOf(dateStr)) >= 0;
   }
   function todosForDate(dateStr){ return state.todos.filter(t => todoDaysOk(t, dateStr)); }
+  /* v17: 할일 시간대 구간 — 마감 시간이 있으면 그 시간에 따라 자동 배치(00~11 오전 / 12~19 오후 / 20~23 자기전), 없으면 시트에서 고른 slot */
+  const SLOT_ORDER = ['am','pm','night'];
+  const SLOT_NAME = { am: '오전', pm: '오후', night: '자기전' };
+  function slotForTodo(t){
+    if (t && t.dueTime){
+      const h = parseInt(String(t.dueTime).slice(0, 2), 10);
+      if (!isNaN(h)) return h < 12 ? 'am' : h < 20 ? 'pm' : 'night';
+    }
+    return (t && SLOT_ORDER.indexOf(t.slot) >= 0) ? t.slot : 'am';
+  }
+  /* v17: 마감 시간이 지났는데 미완료 → 체크보드 맨 위 고정 + 빨간 글씨 */
+  function isTodoOverdue(t, dateStr, now){
+    if (!t || !t.dueTime || isTodoDone(t, dateStr)) return false;
+    const due = todoDueDate(t, dateStr);
+    return !!due && due.getTime() < (now || new Date()).getTime();
+  }
+  function slotIconSVG(k){
+    if (k === 'am') return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.6 V5 M12 19 V21.4 M2.6 12 H5 M19 12 H21.4 M5.4 5.4 L7.1 7.1 M16.9 16.9 L18.6 18.6 M18.6 5.4 L16.9 7.1 M7.1 16.9 L5.4 18.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    if (k === 'pm') return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="9.5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 2.8 V4.8 M2.8 9.5 H4.8 M4.6 5.1 L6 6.5 M13.4 5.1 L12 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 19.5 H18.6 A3.1 3.1 0 0 0 18.9 13.3 A4.2 4.2 0 0 0 11 13.1 A3.3 3.3 0 0 0 8.5 19.5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+    if (k === 'over') return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.2 V12 L15.2 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.4 3.6 A8.6 8.6 0 1 0 20.4 14.6 A7 7 0 0 1 15.4 3.6 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17.6 5.4 L18.2 7 L19.8 7.6 L18.2 8.2 L17.6 9.8 L17 8.2 L15.4 7.6 L17 7 Z" fill="currentColor"/></svg>';
+  }
   /* v16: 할일 마감 임박 색상 단계 — 10분 전 이하·지남 = red / 15분 전 이내(10분 초과) = orange / 완료·여유 = '' */
   function todoWarnLevel(t, dateStr, now){
     if (!t || !t.dueTime || isTodoDone(t, dateStr)) return '';
@@ -1165,7 +1271,8 @@
     return '';
   }
   function todoWarnSig(dateStr, now){
-    return todosForDate(dateStr).map(t => t.id + ':' + todoWarnLevel(t, dateStr, now)).join('|');
+    /* v17: 마감 지남(상단 고정) 순간에도 즉시 목록을 다시 그리도록 overdue 표시 포함 */
+    return todosForDate(dateStr).map(t => t.id + ':' + todoWarnLevel(t, dateStr, now) + (isTodoOverdue(t, dateStr, now) ? ':O' : '')).join('|');
   }
 
   function byStart(a, b){ return (a.start || '99:99').localeCompare(b.start || '99:99'); }
@@ -1212,7 +1319,7 @@
     if (s.dueType === 'prev') return s.dueTime || '21:00';
     return s.start || '';
   }
-  function timeRange(s){ return s.end ? (s.start + '~' + s.end) : (s.start + '~'); }
+  function timeRange(s){ return s.end ? (s.start + '~' + s.end) : s.start; }
 
   function fmtTimer(ms){
     if (ms <= 0) return { num: '지남', unit: '!' };
@@ -1334,8 +1441,8 @@
     return '<div class="confirm-bar"><span>' + esc(text) + '</span><div class="confirm-btns"><button class="btn danger sm" data-act="confirm-yes">지우기</button><button class="btn ghost sm" data-act="confirm-no">취소</button></div></div>';
   }
   /* v15: 할일 삭제 확인 박스 — 한 줄·fit-content 컴팩트(작은 알약 버튼 · 터치 44px 유지) */
-  function todoConfirmBarHtml(){
-    return '<div class="confirm-bar todo-bar"><span class="todo-q">이 할일을 지울까냥?</span><div class="confirm-btns">'
+  function todoConfirmBarHtml(text){
+    return '<div class="confirm-bar todo-bar"><span class="todo-q">' + esc(text || '이 할일을 지울까냥?') + '</span><div class="confirm-btns">'
       + '<button class="btn danger sm" data-act="confirm-yes"><i>지우기</i></button>'
       + '<button class="btn ghost sm" data-act="confirm-no"><i>취소</i></button></div></div>';
   }
@@ -1355,16 +1462,27 @@
       + '</div>'
       + (confirmed ? todoConfirmBarHtml() : '');
   }
+  /* v17: 학원 일정 메모 = 숙제 내용 + 메모 */
+  function schedMemoText(s){ return [s.hw, s.memo].filter(Boolean).join('\n'); }
   function schedCardHtml(s, dateStr, showRemain){
     const done = isSchedDone(dateStr, s.id);
     const skipAsk = state.confirmKind === 'schedSkip' && state.confirmId === (dateStr + '|' + s.id);
-    return '<article class="sched-card ' + (done ? 'done ' : '') + (skipAsk ? 'asking ' : '') + '" data-id="' + esc(s.id) + '" data-date="' + esc(dateStr) + '">'
-      + '<div class="sched-body"><span class="time-pill">' + esc(s.start || '') + '</span><span class="sched-name">' + esc(s.name) + '</span></div>'
+    /* v17: 오늘·캘린더 슬림 일정 카드도 메모(숙제)가 있으면 제목 옆 ▾ 세모 토글 · 시간은 timeRange 규칙 */
+    const memoText = schedMemoText(s);
+    const memoKey = dateStr + '|' + s.id;
+    const memoOpen = !!state.openMemo[memoKey];
+    const memoId = 'sm-' + String(memoKey).replace(/[^a-zA-Z0-9_-]/g, '-');
+    const titleHtml = memoText
+      ? '<button type="button" class="ev-toggle" data-act="sched-memo" data-key="' + esc(memoKey) + '" aria-expanded="' + (memoOpen ? 'true' : 'false') + '" aria-controls="' + esc(memoId) + '" aria-label="' + esc(s.name) + ' 메모 ' + (memoOpen ? '접기' : '펼치기') + '"><span class="sched-name ev-title">' + esc(s.name) + '</span><span class="ev-chev" aria-hidden="true">' + chevSVG() + '</span></button>'
+      : '<span class="sched-name">' + esc(s.name) + '</span>';
+    return '<article class="sched-card ' + (done ? 'done ' : '') + (skipAsk ? 'asking ' : '') + (memoOpen ? 'open ' : '') + '" data-id="' + esc(s.id) + '" data-date="' + esc(dateStr) + '">'
+      + '<div class="sched-body"><span class="time-pill">' + esc(timeRange(s)) + '</span>' + titleHtml + '</div>'
       + '<div class="sched-actions">'
       + '<button class="iact" data-act="sched-edit" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
       + '<button class="iact danger" data-act="sched-card-del-ask" data-id="' + esc(s.id) + '" data-date="' + esc(dateStr) + '" aria-label="' + esc(s.name) + ' 삭제"><i class="iact-tile" aria-hidden="true">' + xSVG() + '</i></button>'
       + '<button class="chk-btn ' + (done ? 'on' : '') + '" data-act="sched-toggle" data-date="' + esc(dateStr) + '" data-id="' + esc(s.id) + '" aria-pressed="' + done + '" aria-label="' + esc(s.name) + ' 숙제 완료 체크"><i aria-hidden="true">' + checkSVG() + '</i></button>'
       + '</div>'
+      + (memoText ? '<div class="ev-memo" id="' + esc(memoId) + '">' + esc(memoText) + '</div>' : '')
       + (skipAsk ? skipConfirmBarHtml(s.id, dateStr) : '')
       + '</article>';
   }
@@ -1376,28 +1494,34 @@
   }
   /* v7: 주간 일정 카드 — 기본은 시간·제목·연필/엑스/체크 한 줄, 제목 영역 탭으로 세부(숙제·마감 기준·메모) 펼치기/접기 */
   /* v13: 그 날짜(dateStr) 기준 완료 상태·체크박스([✎][×][☐]) — 체크박스 탭은 펼치지 않고 바로 완료 토글 */
+  /* v17: 숙제·메모·적용 기간이 있을 때만 제목 옆 ▾ 세모 토글로 펼치기(평소 접힘) — 없으면 한 줄 고정(토글 없음) */
   function schedManageCardHtml(s, dateStr){
     const open = !!state.openSched[s.id];
     const mDone = isSchedDone(dateStr, s.id);
     const detailId = 'sd-' + s.id;
-    let detailBody = '<div class="detail-row"><span class="detail-k">마감 기준</span><span class="detail-v">' + esc(ruleText(s)) + ' · ' + esc(clockText(s)) + '</span></div>';
-    if (s.hw) detailBody = '<div class="detail-row"><span class="detail-k">숙제 내용</span><span class="detail-v">' + esc(s.hw) + '</span></div>' + detailBody;
+    const hasDetail = !!(s.hw || s.memo || s.startDate || s.endDate);
+    let detailBody = '';
+    if (s.hw) detailBody += '<div class="detail-row"><span class="detail-k">숙제 내용</span><span class="detail-v">' + esc(s.hw) + '</span></div>';
+    detailBody += '<div class="detail-row"><span class="detail-k">마감 기준</span><span class="detail-v">' + esc(ruleText(s)) + ' · ' + esc(clockText(s)) + '</span></div>';
     if (s.memo) detailBody += '<div class="detail-row"><span class="detail-k">메모</span><span class="detail-v">' + esc(s.memo) + '</span></div>';
     if (s.startDate || s.endDate) detailBody += '<div class="detail-row"><span class="detail-k">적용 기간</span><span class="detail-v">' + esc(periodRangeText(s)) + '</span></div>';
-    if (!s.hw && !s.memo) detailBody += '<p class="detail-empty">등록된 숙제·메모가 없어요 (연필 아이콘으로 입력)</p>';
-    return '<article class="sched-card manage' + (mDone ? ' done' : '') + (open ? ' open' : '') + '" data-id="' + esc(s.id) + '" data-date="' + esc(dateStr) + '">'
+    const inner = '<span class="time-pill">' + esc(timeRange(s)) + '</span><span class="sched-name">' + esc(s.name) + '</span>';
+    const titleHtml = hasDetail
+      ? '<button type="button" class="manage-toggle" data-act="sched-detail" data-id="' + esc(s.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + detailId + '" aria-label="' + esc(s.name) + ' 세부 내용 ' + (open ? '접기' : '펼치기') + '">' + inner + '<span class="ev-chev" aria-hidden="true">' + chevSVG() + '</span></button>'
+      : '<div class="manage-toggle">' + inner + '</div>';
+    return '<article class="sched-card manage' + (mDone ? ' done' : '') + (open && hasDetail ? ' open' : '') + '" data-id="' + esc(s.id) + '" data-date="' + esc(dateStr) + '">'
       + '<div class="manage-top">'
-      + '<button type="button" class="manage-toggle" data-act="sched-detail" data-id="' + esc(s.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + detailId + '" aria-label="' + esc(s.name) + ' 세부 내용 ' + (open ? '접기' : '펼치기') + '"><span class="time-pill">' + esc(timeRange(s)) + '</span><span class="sched-name">' + esc(s.name) + '</span></button>'
+      + titleHtml
       + '<div class="sched-actions"><button class="iact" data-act="sched-edit" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
       + '<button class="iact danger" data-act="sched-del-ask" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 삭제"><i class="iact-tile" aria-hidden="true">' + xSVG() + '</i></button>'
       + '<button class="chk-btn ' + (mDone ? 'on' : '') + '" data-act="sched-toggle" data-date="' + esc(dateStr) + '" data-id="' + esc(s.id) + '" aria-pressed="' + mDone + '" aria-label="' + esc(s.name) + ' 완료 체크"><i aria-hidden="true">' + checkSVG() + '</i></button></div></div>'
-      + (open ? '<div class="manage-detail" id="' + detailId + '">' + detailBody + '</div>' : '')
+      + (open && hasDetail ? '<div class="manage-detail" id="' + detailId + '">' + detailBody + '</div>' : '')
       + (state.confirmKind === 'sched' && state.confirmId === s.id ? confirmBarHtml('이 일정을 지울까냥?') : '')
       + '</article>';
   }
 
-  /* ---------- 히어로 (오늘의 할일 기준 카운트다운) ---------- */
-  /* v15: 메인 히어로 = 오늘의 할일(체크보드) 기준 — '오늘 할일 완료 X / Y' · 가장 가까운 미완료 할일의 dueTime 기준 카운트다운·5단계 표정 */
+  /* ---------- 히어로 (오늘의 할일 완료 현황) ---------- */
+  /* v17: 히어로 단순화 — 마감 시간/카운트다운 문구 삭제 · 막대(#heroBar) 아래 '오늘 할일 완료 X/Y' · 고양이 5단계 표정은 dueTime 기준 유지 */
   function computeToday(){
     const now = new Date();
     const dateStr = ymd(now), dow = now.getDay();
@@ -1407,42 +1531,28 @@
     const items = todos.map(t => ({ name: t.name, done: isTodoDone(t, dateStr), due: todoDueDate(t, dateStr) }));
     const totalCount = items.length;
     const doneCount = items.filter(x => x.done).length;
-    const meta2Html = '오늘 할일 완료 <b>' + doneCount + '</b> / ' + totalCount;
+    const meta2Html = '오늘 할일 완료 <b>' + doneCount + '</b>/' + totalCount;
+    const base = { now: now, dateStr: dateStr, dow: dow, items: items, doneCount: doneCount, totalCount: totalCount, meta2Html: meta2Html };
     if (state.previewStage){
       const p = PREVIEW[state.previewStage];
       const pill = state.previewStage === 'urgent' ? '할일 마감 임박!' : state.previewStage === 'panic' ? '마감 시간 지남!' : dateLabel;
-      return { now: now, dateStr: dateStr, dow: dow, items: items, doneCount: doneCount, totalCount: totalCount, preview: true,
-        stage: state.previewStage, pill: pill, pillUrgent: p.pillUrgent, status: p.status, num: p.num, unit: p.unit, meta1: p.meta1, meta2Html: meta2Html };
+      return Object.assign(base, { preview: true, stage: state.previewStage, pill: pill, pillUrgent: p.pillUrgent, status: p.status });
     }
     const undone = items.filter(x => !x.done);
     const undoneDue = undone.filter(x => x.due).sort((a, b) => a.due - b.due);
     if (undoneDue.length){
-      const u = undoneDue[0];
-      const ms = u.due.getTime() - now.getTime();
-      const stage = stageFromMs(ms);
-      const t = fmtTimer(ms);
+      const stage = stageFromMs(undoneDue[0].due.getTime() - now.getTime());
       const late = (stage === 'urgent' || stage === 'panic');
-      const meta1 = '마감 ' + hhmm(u.due) + ' · ' + u.name + (late ? '\u00A0(미완료)' : '');
-      const status = STAGE_MSG[stage];
       const pill = stage === 'urgent' ? '할일 마감 임박!' : stage === 'panic' ? '마감 시간 지남!' : dateLabel;
-      return { now: now, dateStr: dateStr, dow: dow, items: items, doneCount: doneCount, totalCount: totalCount, preview: false,
-        stage: stage, pill: pill, pillUrgent: late, status: status, num: t.num, unit: t.unit, meta1: meta1, meta2Html: meta2Html };
+      return Object.assign(base, { preview: false, stage: stage, pill: pill, pillUrgent: late, status: STAGE_MSG[stage] });
     }
     if (undone.length){
-      /* v16: '남은 할일 · …' 줄 삭제 — 마감 시간 없는 할일만 있을 때는 문구 없이 진행 막대+완료 카운트만 */
-      return { now: now, dateStr: dateStr, dow: dow, items: items, doneCount: doneCount, totalCount: totalCount, preview: false,
-        stage: 'relax', pill: dateLabel, pillUrgent: false, status: STAGE_MSG.relax, num: '여유', unit: '!',
-        meta1: '', meta2Html: meta2Html };
+      return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: STAGE_MSG.relax });
     }
     if (items.length){
-      const doneDue = items.filter(x => x.due).sort((a, b) => b.due - a.due)[0];
-      return { now: now, dateStr: dateStr, dow: dow, items: items, doneCount: doneCount, totalCount: totalCount, preview: false,
-        stage: 'done', pill: dateLabel, pillUrgent: false, status: STAGE_MSG.done, num: '완료', unit: '!',
-        meta1: doneDue ? ('마감 ' + hhmm(doneDue.due) + ' · ' + doneDue.name) : '오늘의 할일 모두 완료', meta2Html: meta2Html };
+      return Object.assign(base, { preview: false, stage: 'done', pill: dateLabel, pillUrgent: false, status: STAGE_MSG.done });
     }
-    return { now: now, dateStr: dateStr, dow: dow, items: items, doneCount: 0, totalCount: 0, preview: false,
-      stage: 'relax', pill: dateLabel, pillUrgent: false, status: STAGE_MSG.relax, num: '여유', unit: '!',
-      meta1: '오늘은 할일이 없어요', meta2Html: meta2Html };
+    return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: STAGE_MSG.relax });
   }
 
   /* v16: 히어로 진행 막대 채움 비율(0~100) */
@@ -1469,11 +1579,8 @@
       +   '<span id="heroStatus">' + esc(info.status) + '</span></div>'
       +   '<div class="hero-left">'
       +   '<div class="date-row"><span class="' + pillCls + '" id="heroBadge"><span id="pillText">' + esc(info.pill) + '</span></span></div>'
-      +   '<div class="big-num" id="bigNum"><span id="timerNum">' + esc(info.num) + '</span><span class="unit" id="timerUnit">' + esc(info.unit) + '</span></div>'
-      +   '<div class="hero-meta"><div class="meta-line" id="metaMain">' + esc(info.meta1) + '</div>'
       +   '<div class="hero-prog"><div class="hero-bar" id="heroBar" role="progressbar" aria-label="오늘 할일 완료율" aria-valuemin="0" aria-valuemax="' + Math.max(1, info.totalCount) + '" aria-valuenow="' + info.doneCount + '"><i id="heroBarFill" style="width:' + heroPct(info) + '%"></i></div>'
       +   '<span class="hero-prog-txt" id="metaSub">' + info.meta2Html + '</span></div></div>'
-      + '</div>'
       + '<div class="cat-col"><button type="button" class="cat-wrap" id="heroCat" role="button" data-act="cat-preview" aria-label="고양이 표정 미리보기" title="톡톡 누르면 표정이 바뀌어요">' + catFaceSVG(state.cat, info.stage) + '</button>' + catNameHtml + '</div>'
       + '</div>'
       + '</div>';
@@ -1499,11 +1606,25 @@
     const todays = todosForDate(dateStr);
     lastWarnSig = todoWarnSig(dateStr, now);
     const remain = todays.filter(t => !isTodoDone(t, dateStr)).length;
-    const rows = todays.length
-      ? todays.map(t => todoRowHtml(t, dateStr, now)).join('')
-      : emptyCardHtml('할일이 없다냥!', '오른쪽 ＋ 로 하나 추가해 보세요.');
+    const doneNow = todays.length - remain;
+    /* v17: 마감 지남+미완료는 체크보드 맨 위 '마감 지남'에 고정 · 나머지는 오전/오후/자기전 3구간(빈 구간은 생성 안 함) · 완료하면 원래 구간·원래 순서로 복귀 */
+    let rows = '';
+    if (todays.length){
+      const over = todays.filter(t => isTodoOverdue(t, dateStr, now));
+      if (over.length){
+        rows += '<div class="slot-group slot-over" data-slot="overdue"><div class="slot-head slot-head-over"><span class="slot-ico" aria-hidden="true">' + slotIconSVG('over') + '</span><span class="slot-name">마감 지남</span></div>' + over.map(t => todoRowHtml(t, dateStr, now)).join('') + '</div>';
+      }
+      SLOT_ORDER.forEach(function(sk){
+        const items = todays.filter(t => !isTodoOverdue(t, dateStr, now) && slotForTodo(t) === sk);
+        if (!items.length) return;
+        rows += '<div class="slot-group" data-slot="' + sk + '"><div class="slot-head"><span class="slot-ico" aria-hidden="true">' + slotIconSVG(sk) + '</span><span class="slot-name">' + SLOT_NAME[sk] + '</span></div>' + items.map(t => todoRowHtml(t, dateStr, now)).join('') + '</div>';
+      });
+    } else {
+      rows = emptyCardHtml('할일이 없다냥!', '오른쪽 ＋ 로 하나 추가해 보세요.');
+    }
     $('#boardCard').innerHTML = '<div class="mid-card" id="midCard">'
       + '<div class="mid-head"><div class="mid-title-row"><span class="mid-pin" aria-hidden="true">' + pinSVG() + '</span><h2 class="mid-title">오늘의 할일</h2>'
+      + '<span class="mid-count" id="todoCount">(' + doneNow + '/' + todays.length + ')</span>'
       + '<span class="badge badge-pink" id="todoRemainBadge">남은 ' + remain + '개</span></div>'
       + '<button class="add-btn" id="btnTodoAdd" data-act="todo-add" aria-label="할일 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
       + '<div class="todo-list" id="todoList">' + rows + '</div></div>';
@@ -1644,11 +1765,9 @@
       + '<div class="day-panel ' + (sel === todayStr ? 'tone-today' : 'tone-sel') + '" id="dayPanel">'
       +   '<div class="dp-head"><div class="dp-title-row"><h3 class="dp-title">' + (sd.getMonth() + 1) + '월 ' + sd.getDate() + '일 ' + DOW_LABEL[sdow] + '요일' + (selHol ? ' <span class="dp-hol" id="dpHoliday">' + esc(selHol) + '</span>' : '') + '</h3>'
       +   '<button class="star-btn" id="btnStar" data-act="star-toggle" data-date="' + esc(sel) + '" aria-pressed="' + (starOn ? 'true' : 'false') + '" aria-label="' + (starOn ? '중요한 날 별표 해제' : '중요한 날 별표') + '">' + starSVG(starOn) + '</button></div>'
-      +   '<button class="btn-add" data-act="cal-add">＋ 해당일 일정 추가</button></div>'
-      +   '<h4 class="sub-h">학원 일정</h4>'
+      +   '<button class="add-btn" id="btnCalAdd" data-act="cal-add" aria-label="해당일 일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
       +   '<div class="sched-list" id="daySchedList">' + (selScheds.length ? selScheds.map(s => schedCardHtml(s, sel, sel === todayStr)).join('') : '<p class="empty-line">이 날은 학원 일정이 없어요</p>') + '</div>'
-      +   '<h4 class="sub-h">해당일 일정</h4>'
-      +   '<div id="calEvents">' + (selEvents.length ? selEvents.map(ev => calEventHtml(ev)).join('') : '<p class="empty-line">해당일만의 일정이나 메모가 있으면 ＋ 해당일 일정 추가로 넣어 보세요</p>') + '</div>'
+      +   '<div id="calEvents">' + (selEvents.length ? selEvents.map(ev => calEventHtml(ev)).join('') : '<p class="empty-line">해당일만의 일정이나 메모가 있으면 오른쪽 ＋ 로 넣어 보세요</p>') + '</div>'
       + '</div>';
     return '<div class="cal-head">'
       + '<button class="icon-btn" data-act="cal-prev" aria-label="이전 달">‹</button>'
@@ -1692,7 +1811,33 @@
     renderBoard();
     renderTabs();
     renderPanel();
+    renderWish();
     applyPendingPop();
+  }
+
+  /* ---------- v17: 위시리스트 섹션 ---------- */
+  function wishRowHtml(w){
+    const confirmed = state.confirmKind === 'wish' && state.confirmId === w.id;
+    const wd = w.date ? parseYmd(w.date) : null;
+    const dateHtml = wd ? '<span class="wish-date">' + (wd.getMonth() + 1) + '/' + wd.getDate() + '</span>' : '';
+    return '<div class="wish-item" data-id="' + esc(w.id) + '">'
+      + '<div class="wish-main"><div class="wish-line"><span class="wish-name">' + esc(w.name) + '</span>' + dateHtml + '</div>'
+      + (w.memo ? '<div class="wish-memo">' + esc(w.memo) + '</div>' : '') + '</div>'
+      + '<div class="todo-actions wish-actions"><button class="iact" data-act="wish-edit" data-id="' + esc(w.id) + '" aria-label="' + esc(w.name) + ' 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
+      + '<button class="iact danger" data-act="wish-del-ask" data-id="' + esc(w.id) + '" aria-label="' + esc(w.name) + ' 삭제"><i class="iact-tile" aria-hidden="true">' + xSVG() + '</i></button></div>'
+      + '</div>'
+      + (confirmed ? todoConfirmBarHtml('이 위시를 지울까냥?') : '');
+  }
+  function renderWish(){
+    const el = document.getElementById('wishCard'); if (!el) return;
+    state.wishes = loadWishes();
+    const rows = state.wishes.length
+      ? state.wishes.map(wishRowHtml).join('')
+      : emptyCardHtml('위시리스트가 비어 있다냥!', '오른쪽 ＋ 로 가지고 싶은 것을 적어 보세요.');
+    el.innerHTML = '<div class="wish-card" id="wishBox">'
+      + '<div class="wish-head"><div class="wish-title-row"><h2 class="wish-title">위시리스트</h2><span class="badge badge-pink" id="wishCount">' + state.wishes.length + '개</span></div>'
+      + '<button class="add-btn" id="btnWishAdd" data-act="wish-add" aria-label="위시리스트 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
+      + '<div class="wish-list" id="wishList">' + rows + '</div></div>';
   }
 
   /* v16: 히어로 진행 막대(채움·aria)를 현재 완료 비율로 맞춤 */
@@ -1719,9 +1864,7 @@
     if (info.stage !== currentHeroStage){ renderHero(); syncTodoWarn(); return; }
     if (tickCount % 20 === 0){ renderHero(); syncTodoWarn(); return; }
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-    set('timerNum', info.num); set('timerUnit', info.unit);
     set('heroStatus', info.status); set('pillText', info.pill);
-    set('metaMain', info.meta1);
     syncHeroBar(info);
     syncTodoWarn();
   }
@@ -1840,7 +1983,7 @@
   }
   function openTodoSheet(id){
     const t = id ? state.todos.find(x => x.id === id) : null;
-    const d = t ? JSON.parse(JSON.stringify(t)) : { name: '', cycle: 'daily', emoji: '⭐', color: 'sky', memo: '', dueTime: '', days: [] };
+    const d = t ? JSON.parse(JSON.stringify(t)) : { name: '', cycle: 'daily', emoji: '⭐', color: 'sky', memo: '', dueTime: '', days: [], slot: 'am' };
     /* v16: 매주 요일 선택 — 저장된 days 없음(기존 매주 할일)=매일 표시이므로 7일 모두 선택 · 매주가 아니면 현재 요일 기본 선택 */
     const todayDow = new Date().getDay();
     let wDays = [todayDow];
@@ -1857,6 +2000,10 @@
       + '<div class="chips weekdays" id="fWeekDays" role="group" aria-label="매주 반복할 요일">'
       + WD_ORDER.map(w => '<button type="button" class="chip wd-opt" data-act="toggle-chip" data-day="' + w[0] + '" aria-pressed="' + (wDays.indexOf(w[0]) >= 0) + '">' + w[1] + '</button>').join('')
       + '</div></div></div>'
+      /* v17: 시간대 구간 선택(오전/오후/자기전) — 마감 시간이 없을 때 배치되는 구간(마감 시간이 있으면 그 시간에 맞게 자동 배치) */
+      + '<div class="field"><div class="flabel">시간대 <span class="fhint">마감 시간을 안 정하면 이 구간에 배치돼요</span></div><div class="chips slot-chips" id="fSlot">'
+      + SLOT_ORDER.map(sk => '<button type="button" class="chip slot-opt" data-act="pick-slot" data-slot="' + sk + '" aria-pressed="' + ((d.slot || 'am') === sk) + '">' + SLOT_NAME[sk] + '</button>').join('')
+      + '</div></div>'
       /* v15: 반복 주기 바로 아래 마감 시간 (선택) — 시간 입력 + 작은 × 초기화 */
       + '<div class="field"><label class="flabel" for="fTodoDue">마감 시간 (선택)</label>'
       + '<div class="todo-due-row"><input id="fTodoDue" class="inp" type="time" value="' + esc(d.dueTime || '') + '">'
@@ -1950,6 +2097,7 @@
       const emoji = (sh && sh.emoji) || '⭐';
       const color = pressedVal('#fColors .swatch', 'color', 'sky');
       const memo = $('#fMemo').value.trim();
+      const slot = pressedVal('#fSlot .slot-opt', 'slot', 'am');
       const dueEl = $('#fTodoDue');
       const dueTime = (dueEl && /^\d{2}:\d{2}$/.test(dueEl.value || '')) ? dueEl.value : '';
       /* v16: 매주 반복 요일 — 고른 요일 배열([1,3,5] = 월·수·금) 저장 */
@@ -1959,7 +2107,7 @@
       }
       if (!name) return showFormErr('할일 이름을 적어 주세요');
       if (cycle === 'weekly' && !wdays.length) return showFormErr('매주 반복할 요일을 하나 이상 골라 주세요');
-      const obj = { name: name, cycle: cycle, emoji: emoji, color: color, memo: memo, dueTime: dueTime };
+      const obj = { name: name, cycle: cycle, emoji: emoji, color: color, memo: memo, dueTime: dueTime, slot: slot };
       if (cycle === 'weekly') obj.days = wdays;
       let id = sh.id;
       if (!id){ id = rid('t_'); obj.id = id; }
@@ -1978,7 +2126,70 @@
       LS.set(key, JSON.stringify({ title: title, time: time, memo: memo }));
       closeSheet(); showToast(sh.key ? '해당일 일정을 수정했어요' : '해당일 일정을 추가했어요');
       renderAll();
+    } else if (sh.type === 'wish'){
+      saveWishSheet(sh);
     }
+  }
+
+  /* v17: 위시리스트 시트 — 이름·메모·날짜(선택) + 날짜를 정하면 '캘린더로 이동(연동)' */
+  function openWishSheet(id){
+    const w = id ? state.wishes.find(x => x.id === id) : null;
+    const d = w ? JSON.parse(JSON.stringify(w)) : { name: '', memo: '', date: '' };
+    state.sheet = { type: 'wish', id: id || null };
+    const moveHtml = id
+      ? '<div class="wish-move-wrap" id="wishMoveWrap"' + (d.date ? '' : ' hidden') + '>'
+        + '<button type="button" class="btn wish-move-btn" id="btnWishMove" data-act="wish-move">캘린더로 이동(연동)</button>'
+        + '<p class="hint">날짜를 정하고 누르면 그 날의 캘린더 일정으로 옮겨요. 오늘 날짜면 오늘의 할일에도 함께 보여요.</p></div>'
+      : '';
+    const body = ''
+      + '<div class="field"><label class="flabel" for="fName">위시 이름</label><input id="fName" class="inp" type="text" maxlength="30" placeholder="예: 무선 이어폰" value="' + esc(d.name) + '"></div>'
+      + '<div class="field"><label class="flabel" for="fMemo">메모 (선택)</label><textarea id="fMemo" class="inp ta" rows="2" maxlength="120" placeholder="예: 생일 선물로 받고 싶어요">' + esc(d.memo) + '</textarea></div>'
+      + '<div class="field"><label class="flabel" for="fWishDate">날짜 (선택)</label><input id="fWishDate" class="inp" type="date" value="' + esc(d.date) + '">' + moveHtml + '</div>'
+      + '<p class="form-err" id="sheetErr" role="alert" hidden></p>';
+    const foot = '<button class="btn ghost" data-act="sheet-close">취소</button><button class="btn primary grow" data-act="sheet-save">' + (id ? '수정 저장' : '추가') + '</button>';
+    openSheet(sheetShell(id ? '위시리스트 수정' : '위시리스트 추가', body, foot));
+  }
+  function saveWishSheet(sh){
+    const name = $('#fName').value.trim();
+    const memo = ($('#fMemo').value || '').trim();
+    const date = ($('#fWishDate').value || '').trim();
+    if (!name) return showFormErr('위시 이름을 적어 주세요');
+    if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return showFormErr('날짜를 다시 골라 주세요');
+    let id = sh.id;
+    const obj = { name: name, memo: memo, date: date };
+    if (!id){ id = rid('w_'); obj.created = Date.now(); }
+    else { const prev = state.wishes.find(x => x.id === id); obj.created = prev ? prev.created : 0; }
+    LS.set('sp_wish_' + id, JSON.stringify(obj));
+    closeSheet(); showToast(sh.id ? '위시를 수정했어요' : '위시를 추가했어요');
+    renderAll();
+  }
+  function moveWishFromSheet(){
+    const sh = state.sheet; if (!sh || sh.type !== 'wish' || !sh.id) return;
+    const name = $('#fName').value.trim();
+    const memo = ($('#fMemo').value || '').trim();
+    const date = ($('#fWishDate').value || '').trim();
+    if (!name) return showFormErr('위시 이름을 적어 주세요');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return showFormErr('날짜를 먼저 골라 주세요');
+    const id = sh.id;
+    LS.set('sp_cal_' + date + '_' + id, JSON.stringify({ title: name, time: '', memo: memo, wishId: id }));
+    const todayStr = ymd(new Date());
+    if (date === todayStr){
+      LS.set('sp_todo_' + id, JSON.stringify({ name: name, cycle: 'once', emoji: '🎁', color: 'rose', memo: memo, dueTime: '', wishId: id }));
+    }
+    LS.del('sp_wish_' + id);
+    LS.del('sp_deleted_' + id);
+    state.todos = loadTodos();
+    const dd = parseYmd(date);
+    state.calY = dd.getFullYear(); state.calM = dd.getMonth(); state.calSel = date;
+    state.schedDay = dd.getDay();
+    closeSheet();
+    showToast(date === todayStr ? '캘린더와 오늘의 할일로 옮겼어요' : '캘린더로 옮겼어요');
+    renderAll();
+  }
+  function delWish(id){
+    LS.set('sp_deleted_' + id, '1'); LS.del('sp_wish_' + id);
+    state.confirmId = null; state.confirmKind = null;
+    showToast('위시를 지웠어요'); renderAll();
   }
 
   /* ---------- 설정 모달 ---------- */
@@ -2037,6 +2248,7 @@
     const cni = $('#fCatName'); if (cni) cni.value = state.catName;
     state.sched = loadSched();
     state.todos = loadTodos();
+    state.wishes = loadWishes();
     state.confirmId = null; state.confirmKind = null;
     renderAll(); updateSettingsPressed();
   }
@@ -2058,7 +2270,11 @@
       if (LS.get(k) === '1') LS.del(k); else LS.set(k, '1');
     } else {
       const k = 'sp_once_' + id;
-      if (LS.get(k)) LS.del(k); else LS.set(k, dateStr);
+      const was = !!LS.get(k);
+      if (was) LS.del(k); else LS.set(k, dateStr);
+      /* v17: 위시리스트에서 오늘 날짜로 옮겨온 할일 — 연결된 캘린더 일정(sp_cal_<날짜>_<id>) 완료 체크도 함께 맞춤 */
+      const ck = 'sp_cal_' + dateStr + '_' + id;
+      if (LS.get(ck) !== null){ if (was) LS.del(evDoneKey(ck)); else LS.set(evDoneKey(ck), '1'); }
     }
     state.pendingPop = '[data-act="todo-toggle"][data-id="' + id + '"]';
     renderAll();
@@ -2066,7 +2282,14 @@
   function toggleEv(key){
     if (!key || key.indexOf('sp_cal_') !== 0) return;
     const k = evDoneKey(key);
-    if (LS.get(k) === '1') LS.del(k); else LS.set(k, '1');
+    const on = LS.get(k) !== '1';
+    if (on) LS.set(k, '1'); else LS.del(k);
+    /* v17: 위시리스트에서 오늘 날짜로 옮겨온 해당일 일정 — 연결된 1회 할일(sp_todo_<id>) 완료 체크도 함께 맞춤 */
+    const date = key.slice(7, 17), id = key.slice(18);
+    if (LS.get('sp_todo_' + id) !== null){
+      if (on) LS.set('sp_once_' + id, date); else LS.del('sp_once_' + id);
+      state.todos = loadTodos();
+    }
     state.pendingPop = '[data-act="ev-toggle"][data-key="' + key + '"]';
     renderAll();
   }
@@ -2088,8 +2311,14 @@
   }
   function delCalEvent(key){
     if (!key || key.indexOf('sp_cal_') !== 0) return;
+    let o = null; try { o = JSON.parse(LS.get(key) || 'null'); } catch(e){ o = null; }
     LS.del(key);
     LS.del(evDoneKey(key));
+    /* v17: 위시리스트에서 옮겨온 일정을 지우면 함께 만들어진 1회 할일도 정리 */
+    if (o && o.wishId && LS.get('sp_todo_' + o.wishId) !== null){
+      LS.del('sp_todo_' + o.wishId); LS.del('sp_once_' + o.wishId);
+      state.todos = loadTodos();
+    }
     delete state.openEv[key];
     state.confirmId = null; state.confirmKind = null;
     showToast('해당일 일정을 지웠어요');
@@ -2210,6 +2439,11 @@
       const sid = el.dataset.id;
       if (state.openSched[sid]) delete state.openSched[sid]; else state.openSched[sid] = true;
       renderPanel();
+    } else if (act === 'sched-memo'){
+      const mk = el.dataset.key || '';
+      if (!mk) return;
+      if (state.openMemo[mk]) delete state.openMemo[mk]; else state.openMemo[mk] = true;
+      renderAll();
     } else if (act === 'sched-del-ask'){
       state.confirmId = el.dataset.id; state.confirmKind = 'sched'; renderPanel();
     } else if (act === 'sched-card-del-ask'){
@@ -2224,6 +2458,14 @@
       openTodoSheet(el.dataset.id);
     } else if (act === 'todo-del-ask'){
       state.confirmId = el.dataset.id; state.confirmKind = 'todo'; renderBoard();
+    } else if (act === 'wish-add'){
+      openWishSheet(null);
+    } else if (act === 'wish-edit'){
+      openWishSheet(el.dataset.id);
+    } else if (act === 'wish-del-ask'){
+      state.confirmId = el.dataset.id; state.confirmKind = 'wish'; renderWish();
+    } else if (act === 'wish-move'){
+      moveWishFromSheet();
     } else if (act === 'cal-add'){
       openCalSheet(null, state.calSel, 'cal');
     } else if (act === 'cal-edit'){
@@ -2233,12 +2475,40 @@
       if (!sh || sh.type !== 'calSheet' || sh.key) return;
       const m = el.dataset.mode === 'sched' ? 'sched' : 'cal';
       if (m === sh.mode) return;
+      /* v17: 일정 ↔ 학원 탭을 오갈 때 시트·페이지 스크롤 위치를 그대로 고정(최상단으로 튀지 않게) */
+      const sbEl = document.getElementById('sheetBody');
+      const keepSheetY = sbEl ? sbEl.scrollTop : 0;
+      const keepSheetH = sbEl ? sbEl.clientHeight : 0;
+      const keepWinY = window.scrollY;
       openCalSheet(null, sh.date, m);
+      const nbEl = document.getElementById('sheetBody');
+      if (nbEl){
+        /* 새 탭 내용이 짧아도 보던 위치 그대로 유지: 시트 몫 높이를 고정하고 부족한 스크롤 높이만 빈 칸으로 채움(상단으로 튀지 않음) */
+        if (keepSheetY > 0 && keepSheetH > 0){
+          const natural = nbEl.scrollHeight;
+          nbEl.style.height = keepSheetH + 'px';
+          nbEl.style.flex = '0 0 auto';
+          const needTotal = Math.ceil(keepSheetY + keepSheetH);
+          const spacerH = needTotal - natural - 10;
+          if (spacerH > 0){
+            const sp = document.createElement('div');
+            sp.setAttribute('aria-hidden', 'true');
+            sp.style.height = spacerH + 'px';
+            sp.style.flex = '0 0 auto';
+            nbEl.appendChild(sp);
+          }
+          nbEl.scrollTop = keepSheetY;
+        } else {
+          nbEl.scrollTop = keepSheetY;
+        }
+      }
+      if (Math.abs(window.scrollY - keepWinY) > 0.5) window.scrollTo(0, keepWinY);
     } else if (act === 'cal-del'){
       delCalEvent(el.dataset.key);
     } else if (act === 'confirm-yes'){
       if (state.confirmKind === 'sched' && state.confirmId) delSched(state.confirmId);
       else if (state.confirmKind === 'todo' && state.confirmId) delTodo(state.confirmId);
+      else if (state.confirmKind === 'wish' && state.confirmId) delWish(state.confirmId);
     } else if (act === 'confirm-no'){
       state.confirmId = null; state.confirmKind = null; renderAll();
     } else if (act === 'star-toggle'){
@@ -2284,6 +2554,8 @@
           if (cur) cur.setAttribute('aria-pressed', 'true');
         }
       }
+    } else if (act === 'pick-slot'){
+      $$('#fSlot .slot-opt').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
     } else if (act === 'pick-emoji'){
       /* v15: 이모지 버튼 → 할일 이름 입력칸에 삽입(이미 같은 이모지가 있으면 중복 없이 유지) · 커서 위치 기준 */
       const em = el.dataset.emoji || '';
@@ -2351,6 +2623,11 @@
       LS.set('sp_cat_name', v);
       renderHero();
     }
+    /* v17: 위시리스트 날짜를 정하면 '캘린더로 이동(연동)' 버튼을 보여줌 */
+    if (e.target && e.target.id === 'fWishDate'){
+      const wrap = document.getElementById('wishMoveWrap');
+      if (wrap) wrap.hidden = !((e.target.value || '').trim());
+    }
   });
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
@@ -2369,6 +2646,7 @@
     state.catName = catNameFromLS();
     state.sched = loadSched();
     state.todos = loadTodos();
+    state.wishes = loadWishes();
     const now = new Date();
     state.calY = now.getFullYear(); state.calM = now.getMonth(); state.calSel = ymd(now);
     state.schedDay = now.getDay();
