@@ -348,29 +348,33 @@
     margin-bottom: 14px;
     position: relative;
     overflow: hidden;
+    height: auto;
   }
   .hero.stage-urgent, .hero.stage-panic { background: var(--rose-hero); }
-  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 104px; position: relative; }
+  /* v18: 히어로 박스 높이 자동 유동(height: auto) — 내용에 맞춰 늘고 줄어듦 */
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: auto; position: relative; }
   .hero-left { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 2px 0 4px; }
   /* v9: 날짜 알약만 남긴 슬림 슬롯(28px) — 표정이 바뀌어도 배지 y좌표 0px 고정 */
   .date-row { display: flex; align-items: center; justify-content: flex-start; height: 28px; min-height: 28px; margin-bottom: 2px; }
   .date-pill { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; background: #FFFFFF; color: var(--pill-fg); font-size: 14px; font-weight: 400; padding: 3px 10px; line-height: 1.35; border-radius: 999px; border: 1.5px solid rgba(34, 52, 79, .14); box-shadow: 0 1px 2px rgb(34 52 79 / .05); white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; }
   .date-pill.urgent { background: var(--rose-pill-bg); color: var(--rose-pill-fg); border-color: rgba(166, 50, 50, .32); }
   /* v10: 손그림 타원 말풍선(SVG) — 고양이 얼굴 윤곽선(#3C2F26)과 같은 펜슬 질감, 오른쪽 꼬리는 고양이 얼굴을 향함 · 5단계 고정 크기 */
-  .cat-bubble { position: absolute; right: 118px; top: 4px; width: 86px; height: 46px; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+  /* v18: 말풍선 축소 + 정원에 가깝게 (86×46 → 70×58) */
+  .cat-bubble { position: absolute; right: 118px; top: -4px; width: 70px; height: 58px; pointer-events: none; display: flex; align-items: center; justify-content: center; }
   .cat-bubble .bubble-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
   .cat-bubble .bubble-fill { fill: #FFFDF9; }
   .cat-bubble .bubble-line, .cat-bubble .bubble-tail { fill: none; stroke: #3C2F26; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .cat-bubble .bubble-ink { fill: none; stroke: #3C2F26; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .3; }
-  .cat-bubble span { position: relative; display: block; font-size: 11.5px; font-weight: 800; line-height: 1.25; color: #3C2F26; text-align: center; white-space: pre-line; word-break: keep-all; padding: 0 9px 0 3px; }
+  .cat-bubble span { position: relative; display: block; font-size: 11px; font-weight: 800; line-height: 1.22; color: #3C2F26; text-align: center; white-space: pre-line; word-break: keep-all; padding: 0 8px 0 2px; }
   @media (max-width: 374px) {
-    .cat-bubble { width: 66px; height: 44px; }
-    .cat-bubble span { font-size: 10.5px; letter-spacing: -.3px; padding: 0 6px 0 1px; }
+    .cat-bubble { top: -4px; width: 66px; height: 54px; }
+    .cat-bubble span { font-size: 10.5px; letter-spacing: -.3px; padding: 0 7px 0 1px; }
   }
   .pv-tag { position: absolute; top: 5px; right: 14px; display: inline-block; background: var(--card); color: var(--pill-fg); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
   /* v17: 히어로 진행 막대(끝이 둥근 #heroBar) + 그 바로 아래 줄 '오늘 할일 완료 X/Y' */
   .hero-prog { display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
-  .hero-bar { flex: 0 0 auto; min-width: 0; width: 100%; height: 9px; border-radius: 999px; background: var(--card); border: 1px solid rgba(34, 52, 79, .14); overflow: hidden; }
+  /* v18: 진행 막대 길이를 절반(50%)으로 줄이고 왼쪽 정렬 — 바로 아래 '오늘 할일 완료 X/Y' 문구와 왼쪽선 맞춤 */
+  .hero-bar { flex: 0 0 auto; min-width: 0; align-self: flex-start; width: 50%; height: 9px; border-radius: 999px; background: var(--card); border: 1px solid rgba(34, 52, 79, .14); overflow: hidden; }
   .hero-bar > i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--navy); transition: width .28s ease; }
   .hero.stage-urgent .hero-bar > i, .hero.stage-panic .hero-bar > i { background: var(--rose-big); }
   .hero.stage-done .hero-bar > i { background: var(--done-big); }
@@ -393,13 +397,14 @@
   .spark { transform-box: fill-box; transform-origin: center; animation: sparkTwinkle 1.1s ease-in-out infinite; }
   @keyframes sparkTwinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.65); } }
   /* 가운데 흰 카드 — 오늘의 할일 (v9: 줄 높이 40px·카드 패딩 슬림) */
-  .mid-card { background: var(--memo-bg); border: 1px solid var(--line); border-radius: 20px; padding: 8px 14px 4px; margin-bottom: 14px; box-shadow: var(--shadow); min-width: 0; }
+  .mid-card { background: var(--memo-bg); border: 1px solid var(--line); border-radius: 20px; padding: 8px 14px 4px; margin-bottom: 14px; box-shadow: var(--shadow); min-width: 0; height: auto; }
   .mid-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 0; }
   .mid-title-row { display: flex; align-items: center; gap: 5px 6px; flex-wrap: wrap; min-width: 0; flex: 1 1 auto; padding-top: 0; }
   .mid-pin { width: 18px; height: 18px; color: #22559C; display: flex; flex: 0 0 auto; }
   /* v17: 압정 바늘 끝이 오른쪽 아래(45도)를 향하도록 회전 */
   .mid-pin svg { width: 100%; height: 100%; display: block; transform: rotate(-45deg); }
-  .mid-count { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14px; font-weight: 400; color: var(--quiet); white-space: nowrap; }
+  /* v18: (완료수/할일수) 붉은 계통 #C53737 (메모지 #FFFBE6 대비 5.08:1) */
+  .mid-count { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14px; font-weight: 400; color: #C53737; white-space: nowrap; }
   .mid-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 18px; font-weight: 400; color: var(--ink); letter-spacing: 0; white-space: nowrap; }
   .badge { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
   .badge-pink { background: var(--pink-bg); color: var(--pink-fg); }
@@ -419,7 +424,7 @@
   .slot-head-over .slot-ico, .slot-head-over .slot-name { color: #C53737; }
   .chips.slot-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
   .chips.slot-chips .chip { min-width: 0; width: 100%; }
-  .todo-item { position: relative; display: flex; align-items: center; gap: 4px; padding: 0; min-height: 40px; }
+  .todo-item { position: relative; display: flex; align-items: center; gap: 4px; padding: 0; height: auto; }
   .todo-item::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; border-bottom: 1.5px solid var(--memo-line); pointer-events: none; }
   .todo-item > * { position: relative; z-index: 1; }
   .tchk { width: 44px; height: 40px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
@@ -502,7 +507,7 @@
   .sched-card .iact { background: var(--card); color: var(--sched-time); }
   /* 오늘·캘린더 상세 공통 슬림 일정 카드: 높이 47px · 오른쪽 연필/엑스/체크 28×28 3버튼 */
   /* v14: 카드 좌우 여백 균일화 — 왼 10px(시간 알약) = 오른 10px(7px 패딩 + 34px 버튼 안 3px 여백), 오른 타일 기준선 6px 오른쪽으로 */
-  .sched-card:not(.manage) { flex-wrap: wrap; padding: 0 7px 0 10px; gap: 4px; min-height: 47px; }
+  .sched-card:not(.manage) { flex-wrap: wrap; padding: 0 7px 0 10px; gap: 4px; height: auto; }
   .sched-card:not(.manage).asking { padding-bottom: 8px; }
   .sched-card:not(.manage) .sched-body { display: flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; }
   .sched-card:not(.manage) .sched-name { flex: 0 1 auto; min-width: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -544,7 +549,7 @@
   /* 주간 일정 관리 카드 */
   /* v7: 주간 일정 관리 카드 — 기본 한 줄(시간+제목+연필/엑스), 제목 영역 탭 → 숙제·마감·메모 펼치기 */
   .sched-card.manage { display: block; padding: 0 7px 0 10px; }
-  .manage-top { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; min-height: 47px; }
+  .manage-top { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; height: auto; }
   .manage-toggle { flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 4px; padding: 0 2px 0 0; text-align: left; background: transparent; color: inherit; border-radius: 12px; }
   .manage-toggle .time-pill { flex: 0 0 auto; }
   .manage-toggle .sched-name { flex: 0 1 auto; min-width: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -682,9 +687,9 @@
   .confirm-bar.todo-bar .btn:active > i { transform: scale(.95); }
 
   /* 공통 빈 카드 */
-  .empty-card { background: var(--sched-gray-bg); border: 1.5px dashed var(--line); border-radius: 16px; padding: 14px 12px; text-align: center; }
+  /* v18: 빈 상태 박스 — 하단 안내 문구 삭제 · 패딩 축소로 슬림(height: auto) */
+  .empty-card { background: var(--sched-gray-bg); border: 1.5px dashed var(--line); border-radius: 16px; padding: 10px 12px; text-align: center; height: auto; }
   .empty-card b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); }
-  .empty-card span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--quiet); }
 
   /* 캘린더 */
   .cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
@@ -732,7 +737,7 @@
   .empty-line { font-size: 13px; color: var(--quiet); padding: 3px 2px; }
   /* v11: 해당일 일정 카드 = [시간 알약(세로 중앙)] | [제목 + 메모(같은 왼쪽 시작점)] | [연필·엑스] */
   /* v14: 해당일 일정 카드도 좌우 여백 균일화 — 왼 10px = 오른 10px(7px 패딩 + 3px), 오른 타일 기준선 6px 오른쪽으로 */
-  .cal-event { display: flex; align-items: center; gap: 4px; padding: 0 7px 0 10px; border: 1.5px solid var(--sched-bd); border-radius: 14px; background: var(--sched-bg); margin-bottom: 6px; flex-wrap: wrap; min-height: 47px; }
+  .cal-event { display: flex; align-items: center; gap: 4px; padding: 0 7px 0 10px; border: 1.5px solid var(--sched-bd); border-radius: 14px; background: var(--sched-bg); margin-bottom: 6px; flex-wrap: wrap; height: auto; }
   .ev-main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
   .ev-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .ev-title { max-width: 100%; font-weight: 800; font-size: 14.5px; color: var(--ink); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -883,7 +888,25 @@
   .cat-btn-img svg { width: 100%; height: 100%; }
   .cat-btn-name { font-size: 11px; font-weight: 800; color: var(--ink); }
   .cat-btn.on .cat-btn-name { color: var(--pill-fg); }
-  .backup-box { display: flex; flex-direction: column; gap: 6px; }
+  /* v18: 설정 JSON 백업 / 복원 접기·펼치기 토글(기본 접힘) */
+  .backup-toggle { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 12px 0 0; padding: 0 12px; border-radius: 13px; background: var(--chip-bg); color: var(--quiet); font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14px; font-weight: 400; }
+  .backup-toggle .bt-chev { width: 10px; height: 10px; display: inline-flex; align-items: center; justify-content: center; transition: transform .18s ease; }
+  .backup-toggle .bt-chev svg { width: 10px; height: 10px; display: block; }
+  .backup-toggle[aria-expanded="true"] { color: var(--ink); }
+  .backup-toggle[aria-expanded="true"] .bt-chev { transform: rotate(180deg); }
+  .backup-toggle:active { transform: scale(.99); }
+  .backup-box { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; height: auto; }
+  /* v18: 설정 안 고양이 표정 미리보기 — 실제 얼굴 SVG + 5단계 칩 */
+  .pv-box { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: var(--sched-gray-bg); border: 1.5px solid var(--line); height: auto; }
+  .pv-face { width: 60px; height: 42px; flex: 0 0 auto; display: flex; }
+  .pv-face svg { width: 100%; height: 100%; display: block; }
+  .pv-chips { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+  .pv-chips .pv-chip { min-width: 0; width: 100%; padding: 0; font-size: 12.5px; }
+  @media (max-width: 374px) {
+    .pv-box { gap: 6px; padding: 8px 6px; }
+    .pv-face { width: 44px; height: 32px; }
+    .pv-chips { gap: 2px; }
+  }
   .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
   .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 11.5px; }
   .ta.mono { user-select: text; -webkit-user-select: text; }
@@ -892,12 +915,15 @@
   .hint.ok { color: var(--green); font-weight: 700; }
 
   /* v17: 위시리스트 — 메모지/카드 톤 섹션 */
-  .wish-card { background: var(--memo-bg); border: 1px solid var(--line); border-radius: 20px; padding: 8px 14px 6px; margin-top: 14px; box-shadow: var(--shadow); min-width: 0; }
+  .wish-card { background: var(--memo-bg); border: 1px solid var(--line); border-radius: 20px; padding: 8px 14px 6px; margin-top: 14px; box-shadow: var(--shadow); min-width: 0; height: auto; }
   .wish-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .wish-title-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  /* v18: 위시리스트 제목 왼쪽 하트+반짝이 손그림 아이콘 */
+  .wish-pin { width: 18px; height: 18px; display: flex; flex: 0 0 auto; }
+  .wish-pin svg { width: 100%; height: 100%; display: block; }
   .wish-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 18px; font-weight: 400; color: var(--ink); white-space: nowrap; }
   .wish-list { display: flex; flex-direction: column; }
-  .wish-item { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 2px 0; min-height: 44px; }
+  .wish-item { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 2px 0; height: auto; }
   .wish-item::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; border-bottom: 1.5px solid var(--memo-line); pointer-events: none; }
   .wish-main { flex: 1 1 auto; min-width: 0; padding: 4px 0 4px 4px; }
   .wish-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -914,10 +940,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-<link rel="manifest" href="plancat1-manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="plancat1.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="plancat1-192.png">
-<link rel="apple-touch-icon" href="plancat1-touch.png">
+<link rel="manifest" href="plancat2-manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="plancat2.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="plancat2-192.png">
+<link rel="apple-touch-icon" href="plancat2-touch.png">
 <meta name="theme-color" content="#D8E7F5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1072,7 +1098,6 @@
   let lastWarnSig = '';
   let tickCount = 0;
   let toastTimer = null;
-  let pvTimer = null;
 
   /* ---------- 날짜 유틸 ---------- */
   function pad(n){ return String(n).padStart(2, '0'); }
@@ -1370,7 +1395,9 @@
 
     let expr = '';
     if (stage === 'focus'){
-      expr = '<circle cx="85.8" cy="74.8" r="4.8" fill="' + F + '"/><circle cx="146.7" cy="74.8" r="4.8" fill="' + F + '"/><ellipse cx="112.8" cy="101.8" rx="4.4" ry="5.2" fill="' + F + '"/>';
+      /* v18: 집중 입 모양을 여유(relax) 고양이의 ω 입과 동일하게 통일(눈은 점 눈 유지) */
+      expr = '<circle cx="85.8" cy="74.8" r="4.8" fill="' + F + '"/><circle cx="146.7" cy="74.8" r="4.8" fill="' + F + '"/>'
+        + '<path d="M101 99.2 C101 105 105 106.8 107.6 103.4 C109.5 101.1 111 99.7 112.8 99.7 C114.5 99.7 116.1 101.1 118 103.4 C120.6 106.8 124.5 105 124.5 99.2" fill="none" stroke="' + F + '" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>';
     } else if (stage === 'urgent'){
       expr = '<path d="M78.8 66.8 L90.2 74.8 L78.8 82.8" fill="none" stroke="' + F + '" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>'
         + '<path d="M153.7 66.8 L142.4 74.8 L153.7 82.8" fill="none" stroke="' + F + '" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -1433,9 +1460,14 @@
     return '<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.9 2.9 L8.1 2.9 L5 7.4 Z" fill="currentColor" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round"/></svg>';
   }
 
+  /* v18: 위시리스트 제목 왼쪽 하트+반짝이 손그림 아이콘(분홍 하트 #FF8FA3 · 노란 별 #F2B33D — 압정·발바닥과 같은 손그림 톤) */
+  function wishTitleSVG(){
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.2 20.4 C9.5 19.1 3.4 14.8 3.4 9.4 C3.4 6.2 5.8 4 8.5 4 C10.1 4 11.2 4.9 11.2 6.1 C11.2 4.9 12.3 4 13.9 4 C16.6 4 19 6.2 19 9.4 C19 14.8 12.9 19.1 11.2 20.4 Z" fill="#FF8FA3" stroke="#A8486A" stroke-width="1.7" stroke-linejoin="round"/><path d="M19.6 2.2 L20.3 4.1 L22.2 4.8 L20.3 5.5 L19.6 7.4 L18.9 5.5 L17 4.8 L18.9 4.1 Z" fill="#F2B33D" stroke="#C58A1E" stroke-width="0.9" stroke-linejoin="round"/></svg>';
+  }
   /* ---------- 공통 조각 ---------- */
-  function emptyCardHtml(title, sub){
-    return '<div class="empty-card"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div>';
+  /* v18: 빈 상태 박스 — 제목만 표시(하단 안내 문구 삭제) */
+  function emptyCardHtml(title){
+    return '<div class="empty-card"><b>' + esc(title) + '</b></div>';
   }
   function confirmBarHtml(text){
     return '<div class="confirm-bar"><span>' + esc(text) + '</span><div class="confirm-btns"><button class="btn danger sm" data-act="confirm-yes">지우기</button><button class="btn ghost sm" data-act="confirm-no">취소</button></div></div>';
@@ -1581,22 +1613,12 @@
       +   '<div class="date-row"><span class="' + pillCls + '" id="heroBadge"><span id="pillText">' + esc(info.pill) + '</span></span></div>'
       +   '<div class="hero-prog"><div class="hero-bar" id="heroBar" role="progressbar" aria-label="오늘 할일 완료율" aria-valuemin="0" aria-valuemax="' + Math.max(1, info.totalCount) + '" aria-valuenow="' + info.doneCount + '"><i id="heroBarFill" style="width:' + heroPct(info) + '%"></i></div>'
       +   '<span class="hero-prog-txt" id="metaSub">' + info.meta2Html + '</span></div></div>'
-      + '<div class="cat-col"><button type="button" class="cat-wrap" id="heroCat" role="button" data-act="cat-preview" aria-label="고양이 표정 미리보기" title="톡톡 누르면 표정이 바뀌어요">' + catFaceSVG(state.cat, info.stage) + '</button>' + catNameHtml + '</div>'
+      +   '<div class="cat-col"><button type="button" class="cat-wrap" id="heroCat" role="button" data-act="settings-open" aria-label="설정 열기 (고양이 표정 미리보기·테마)" title="톡톡 누르면 설정이 열려요">' + catFaceSVG(state.cat, info.stage) + '</button>' + catNameHtml + '</div>'
       + '</div>'
       + '</div>';
   }
 
-  function cycleCatPreview(){
-    if (pvTimer){ clearTimeout(pvTimer); pvTimer = null; }
-    const idx = state.previewStage ? STAGES.indexOf(state.previewStage) : -1;
-    if (idx < 0) state.previewStage = STAGES[0];
-    else if (idx >= STAGES.length - 1) state.previewStage = null;
-    else state.previewStage = STAGES[idx + 1];
-    if (state.previewStage){
-      pvTimer = setTimeout(function(){ pvTimer = null; state.previewStage = null; renderHero(); }, 5000);
-    }
-    renderHero();
-  }
+  /* v18: 고양이 얼굴 탭 → 표정 순환 대신 설정 모달이 열림 (표정 미리보기는 설정 안에서) */
 
   /* ---------- 가운데 흰 카드: 오늘의 할일 ---------- */
   function renderBoard(){
@@ -1606,8 +1628,7 @@
     const todays = todosForDate(dateStr);
     lastWarnSig = todoWarnSig(dateStr, now);
     const remain = todays.filter(t => !isTodoDone(t, dateStr)).length;
-    const doneNow = todays.length - remain;
-    /* v17: 마감 지남+미완료는 체크보드 맨 위 '마감 지남'에 고정 · 나머지는 오전/오후/자기전 3구간(빈 구간은 생성 안 함) · 완료하면 원래 구간·원래 순서로 복귀 */
+    const doneNow = todays.length - remain;    /* v17: 마감 지남+미완료는 체크보드 맨 위 '마감 지남'에 고정 · 나머지는 오전/오후/자기전 3구간(빈 구간은 생성 안 함) · 완료하면 원래 구간·원래 순서로 복귀 */
     let rows = '';
     if (todays.length){
       const over = todays.filter(t => isTodoOverdue(t, dateStr, now));
@@ -1620,12 +1641,11 @@
         rows += '<div class="slot-group" data-slot="' + sk + '"><div class="slot-head"><span class="slot-ico" aria-hidden="true">' + slotIconSVG(sk) + '</span><span class="slot-name">' + SLOT_NAME[sk] + '</span></div>' + items.map(t => todoRowHtml(t, dateStr, now)).join('') + '</div>';
       });
     } else {
-      rows = emptyCardHtml('할일이 없다냥!', '오른쪽 ＋ 로 하나 추가해 보세요.');
+      rows = emptyCardHtml('할일이 없다냥!');
     }
     $('#boardCard').innerHTML = '<div class="mid-card" id="midCard">'
       + '<div class="mid-head"><div class="mid-title-row"><span class="mid-pin" aria-hidden="true">' + pinSVG() + '</span><h2 class="mid-title">오늘의 할일</h2>'
-      + '<span class="mid-count" id="todoCount">(' + doneNow + '/' + todays.length + ')</span>'
-      + '<span class="badge badge-pink" id="todoRemainBadge">남은 ' + remain + '개</span></div>'
+      + '<span class="mid-count" id="todoCount">(' + doneNow + '/' + todays.length + ')</span></div>'
       + '<button class="add-btn" id="btnTodoAdd" data-act="todo-add" aria-label="할일 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
       + '<div class="todo-list" id="todoList">' + rows + '</div></div>';
   }
@@ -1664,7 +1684,7 @@
     /* v16: 탭 상단 날짜 12/24(목) 형식 + 일정 추가 버튼을 오늘의 할일 ＋ 버튼과 동일한 작은 네모로 */
     const dateHead = (now.getMonth() + 1) + '/' + now.getDate() + '(' + DOW_LABEL[dow] + ')';
     return '<div class="panel-head"><span class="panel-sub" id="todayHead">' + dateHead + '</span><button class="add-btn" id="btnTodaySchedAdd" data-act="sched-add" aria-label="일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
-      + '<div class="sched-list" id="todaySchedList">' + (scheds.length ? scheds.map(s => schedCardHtml(s, dateStr, true)).join('') : emptyCardHtml('오늘은 학원 일정이 없다냥!', '오른쪽 ＋ 로 오늘 일정을 넣어 보세요.')) + '</div>'
+      + '<div class="sched-list" id="todaySchedList">' + (scheds.length ? scheds.map(s => schedCardHtml(s, dateStr, true)).join('') : emptyCardHtml('아직 오늘 일정이 없다냥')) + '</div>'
       + (events.length ? '<h3 class="sub-h">해당일 일정</h3><div id="todayEvents">' + events.map(calEventHtml).join('') + '</div>' : '');
   }
   /* v7: 이번 주(일~토) 해당 요일의 실제 날짜 YYYY-MM-DD */
@@ -1702,7 +1722,7 @@
         + (cn ? '<i class="cnt">' + cn + '</i>' : '')
         + '</button>';
     }).join('');
-    const schedBlock = list.length ? list.map(s => schedManageCardHtml(s, ds)).join('') : (events.length ? '' : emptyCardHtml(DOW_LABEL[day] + '요일에는 아직 일정이 없어요', '오른쪽 ＋ 로 일정을 넣어 보세요!'));
+    const schedBlock = list.length ? list.map(s => schedManageCardHtml(s, ds)).join('') : (events.length ? '' : emptyCardHtml('아직 ' + DOW_LABEL[day] + '요일 일정이 없다냥'));
     const toneCls = ds === todayStr ? 'tone-today' : 'tone-on';
     /* v16: 해당일 일정 소제목 삭제 + 학원 카드·해당일 일정 카드 모두 같은 톤(오늘=주황 / 다른 날=진네이비)으로 통일 */
     const eventsBlock = events.length ? '<div id="weeklyEvents">' + events.map(calEventHtml).join('') + '</div>' : '';
@@ -1766,8 +1786,8 @@
       +   '<div class="dp-head"><div class="dp-title-row"><h3 class="dp-title">' + (sd.getMonth() + 1) + '월 ' + sd.getDate() + '일 ' + DOW_LABEL[sdow] + '요일' + (selHol ? ' <span class="dp-hol" id="dpHoliday">' + esc(selHol) + '</span>' : '') + '</h3>'
       +   '<button class="star-btn" id="btnStar" data-act="star-toggle" data-date="' + esc(sel) + '" aria-pressed="' + (starOn ? 'true' : 'false') + '" aria-label="' + (starOn ? '중요한 날 별표 해제' : '중요한 날 별표') + '">' + starSVG(starOn) + '</button></div>'
       +   '<button class="add-btn" id="btnCalAdd" data-act="cal-add" aria-label="해당일 일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
-      +   '<div class="sched-list" id="daySchedList">' + (selScheds.length ? selScheds.map(s => schedCardHtml(s, sel, sel === todayStr)).join('') : '<p class="empty-line">이 날은 학원 일정이 없어요</p>') + '</div>'
-      +   '<div id="calEvents">' + (selEvents.length ? selEvents.map(ev => calEventHtml(ev)).join('') : '<p class="empty-line">해당일만의 일정이나 메모가 있으면 오른쪽 ＋ 로 넣어 보세요</p>') + '</div>'
+      +   '<div class="sched-list" id="daySchedList">' + (selScheds.length ? selScheds.map(s => schedCardHtml(s, sel, sel === todayStr)).join('') : '<p class="empty-line">아직 이 날 일정이 없다냥</p>') + '</div>'
+      +   (selEvents.length ? '<div id="calEvents">' + selEvents.map(ev => calEventHtml(ev)).join('') + '</div>' : '')
       + '</div>';
     return '<div class="cal-head">'
       + '<button class="icon-btn" data-act="cal-prev" aria-label="이전 달">‹</button>'
@@ -1833,9 +1853,9 @@
     state.wishes = loadWishes();
     const rows = state.wishes.length
       ? state.wishes.map(wishRowHtml).join('')
-      : emptyCardHtml('위시리스트가 비어 있다냥!', '오른쪽 ＋ 로 가지고 싶은 것을 적어 보세요.');
+      : emptyCardHtml('위시리스트가 비어 있다냥!');
     el.innerHTML = '<div class="wish-card" id="wishBox">'
-      + '<div class="wish-head"><div class="wish-title-row"><h2 class="wish-title">위시리스트</h2><span class="badge badge-pink" id="wishCount">' + state.wishes.length + '개</span></div>'
+      + '<div class="wish-head"><div class="wish-title-row"><span class="wish-pin" aria-hidden="true">' + wishTitleSVG() + '</span><h2 class="wish-title">위시리스트</h2><span class="badge badge-pink" id="wishCount">' + state.wishes.length + '개</span></div>'
       + '<button class="add-btn" id="btnWishAdd" data-act="wish-add" aria-label="위시리스트 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
       + '<div class="wish-list" id="wishList">' + rows + '</div></div>';
   }
@@ -2193,7 +2213,20 @@
   }
 
   /* ---------- 설정 모달 ---------- */
+  /* v18: 설정 안 고양이 표정 미리보기 — 실제 얼굴 SVG + 5단계(여유·집중·조급·다급·완료) 칩 */
+  function previewStageNow(){ return state.previewStage || computeToday().stage; }
+  function previewBoxHtml(){
+    return '<div class="pv-face" id="previewFace" aria-hidden="true">' + catFaceSVG(state.cat, previewStageNow()) + '</div>'
+      + '<div class="pv-chips" id="previewChips" role="group" aria-label="고양이 얼굴 표정 미리보기">'
+      + STAGES.map(function(s){ return '<button type="button" class="chip pv-chip" data-act="set-preview" data-stage="' + s + '" aria-pressed="' + (state.previewStage === s) + '">' + STAGE_LABEL[s] + '</button>'; }).join('')
+      + '</div>';
+  }
+  function updatePreviewBox(){
+    const box = document.getElementById('previewBox');
+    if (box) box.innerHTML = previewBoxHtml();
+  }
   function openSettings(){
+    state.previewStage = null;
     const modal = $('#settingsModal');
     modal.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="setTitle">'
       + '<div class="modal-head"><h2 id="setTitle">설정</h2><button class="icon-btn" data-act="settings-close" aria-label="닫기">✕</button></div>'
@@ -2202,8 +2235,12 @@
       + '<h3 class="set-h">고양이 친구</h3>'
       + '<div class="cat-grid" id="catGrid">' + CATS.map(c => '<button class="cat-btn ' + (state.cat === c.k ? 'on' : '') + '" data-act="set-cat" data-cat="' + c.k + '" aria-pressed="' + (state.cat === c.k) + '"><span class="cat-btn-img">' + catFaceSVG(c.k, 'relax') + '</span><span class="cat-btn-name">' + c.name + '</span></button>').join('') + '</div>'
       + '<div class="field catname-field"><label class="flabel" for="fCatName">고양이 이름 <span class="fhint">히어로 얼굴 아래에 작게 보여요 · 비우면 숨김</span></label><input id="fCatName" class="inp" type="text" maxlength="12" placeholder="예: 냥냥이, 소희냥 (비우면 숨김)" value="' + esc(state.catName) + '"></div>'
-      + '<h3 class="set-h">백업 / 복원</h3>'
-      + '<div class="backup-box">'
+      /* v18: 고양이 이름 바로 아래 — 고양이 얼굴 표정 미리보기(5단계 칩 + 실제 얼굴 SVG) */
+      + '<h3 class="set-h">고양이 표정 미리보기</h3>'
+      + '<div class="pv-box" id="previewBox">' + previewBoxHtml() + '</div>'
+      /* v18: JSON 백업 / 복원 — 기본 접힘, 토글 버튼으로 꺼내고 숨김 */
+      + '<button type="button" class="backup-toggle" id="backupToggle" data-act="backup-toggle" aria-expanded="false" aria-controls="backupBox">JSON 백업 / 복원 <span class="bt-chev" aria-hidden="true">' + chevSVG() + '</span></button>'
+      + '<div class="backup-box" id="backupBox" hidden>'
       + '<div class="btn-row"><button class="btn primary" data-act="backup-make">JSON 백업 만들기</button><button class="btn" data-act="backup-copy">복사</button><button class="btn" data-act="backup-download">파일로 저장</button></div>'
       + '<textarea id="backupText" class="inp ta mono" rows="4" readonly placeholder="백업을 만들면 여기에 저장 내용이 담겨요"></textarea>'
       + '<div class="btn-row"><button class="btn" data-act="restore-ask">붙여넣은 JSON 복원하기</button></div>'
@@ -2217,6 +2254,7 @@
   }
   function closeSettings(){
     $('#settingsModal').hidden = true;
+    if (state.previewStage){ state.previewStage = null; renderHero(); }
     if ($('#sheet').hidden) document.body.classList.remove('no-scroll');
   }
   function updateSettingsPressed(){
@@ -2250,7 +2288,7 @@
     state.todos = loadTodos();
     state.wishes = loadWishes();
     state.confirmId = null; state.confirmKind = null;
-    renderAll(); updateSettingsPressed();
+    renderAll(); updateSettingsPressed(); updatePreviewBox();
   }
 
   /* ---------- 동작 ---------- */
@@ -2382,7 +2420,17 @@
     } else if (act === 'set-cat'){
       const ck = el.dataset.cat;
       if (!CAT_STYLE[ck]) return;
-      state.cat = ck; LS.set('sp_cat', ck); applyTheme(); renderAll(); updateSettingsPressed();
+      state.cat = ck; LS.set('sp_cat', ck); applyTheme(); renderAll(); updateSettingsPressed(); updatePreviewBox();
+    } else if (act === 'backup-toggle'){
+      const box = $('#backupBox'); if (!box) return;
+      const opening = box.hidden;
+      box.hidden = !opening;
+      el.setAttribute('aria-expanded', String(opening));
+    } else if (act === 'set-preview'){
+      const st = el.dataset.stage;
+      if (STAGES.indexOf(st) < 0) return;
+      state.previewStage = state.previewStage === st ? null : st;
+      renderHero(); updatePreviewBox();
     } else if (act === 'backup-make'){
       $('#backupText').value = buildBackup(); setRestoreMsg('백업을 만들었어요. 복사하거나 파일로 저장해 두세요.', 'ok');
     } else if (act === 'backup-copy'){
@@ -2415,8 +2463,6 @@
       const rt = $('#restoreText'); if (rt) rt.value = '';
       setRestoreMsg('백업 내용으로 복원했어요!', 'ok');
       showToast('백업 내용으로 복원했어요');
-    } else if (act === 'cat-preview'){
-      cycleCatPreview();
     } else if (act === 'sched-toggle'){
       toggleSched(el.dataset.date, el.dataset.id);
     } else if (act === 'ev-toggle'){
