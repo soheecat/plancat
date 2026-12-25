@@ -519,7 +519,8 @@
     padding: 14px; position: relative; z-index: 1; min-width: 0;
   }
   .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  .panel-sub { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 400; color: var(--quiet); }
+  /* v26-3: .panel-sub = 인라인 플렉스 중앙 정렬(날짜 Jua · 공휴일 배지 · · 일정 N개 세로 중심) · line-height 1 */
+  .panel-sub { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 400; color: var(--quiet); display: inline-flex; align-items: center; line-height: 1; }
   .btn-add { min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--chip-bg); color: var(--ink); font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14px; font-weight: 400; white-space: nowrap; }
   .btn-add.primary { background: var(--navy); color: var(--on-navy); }
   .btn-add:active { transform: scale(.97); }
@@ -785,6 +786,8 @@
   .dp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .dp-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 18px; font-weight: 400; color: var(--ink); }
   .dp-hol { display: inline-block; margin-left: 5px; font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 800; color: var(--red-fg); background: var(--red-bg); border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
+  /* v26-3: 주간 헤더 공휴일 배지 — inline-flex 중앙 · line-height 1 · 높이 20px · 미세 transform 보정으로 Jua 날짜·일정 개수와 세로 중심 일치 */
+  #weeklyHead .dp-hol.wk-hol { display: inline-flex; align-items: center; justify-content: center; line-height: 1; height: 20px; padding: 0 8px; transform: translateY(0px); }
   .sub-h { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 13.5px; font-weight: 400; color: var(--quiet); margin: 10px 2px 5px; }
   .empty-line { font-size: 13px; color: var(--quiet); padding: 3px 2px; }
   /* v11: 해당일 일정 카드 = [시간 알약(세로 중앙)] | [제목 + 메모(같은 왼쪽 시작점)] | [연필·엑스] */
@@ -883,9 +886,10 @@
   .cp-close { margin-top: 4px; width: 100%; min-height: 44px; border-radius: 12px; background: var(--chip-bg); color: var(--ink); font-weight: 800; font-size: 13px; }
   .cp-close:active { transform: scale(.98); }
   .emojis .emo { font-size: 20px; }
-  /* v23-2: 이모지 피커 — 기본 첫 한 줄만 + 오른쪽 끝 '>' 펼침/접기 */
-  .emoji-picker { display: flex; align-items: flex-start; gap: 4px; }
-  .emoji-picker #fEmojis { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  /* v23-2/v26-2: 이모지 피커 — 기본 첫 한 줄만 + '>' 펼침/접기 · v26: '>' 를 오른쪽 끝에서 5번째 이모지(🎒) 바로 오른쪽 gap 6px로 당김(44px 터치 유지 · 펼쳤을 때도 같은 자리에서 화살표만 회전) */
+  .emoji-picker { display: flex; align-items: flex-start; justify-content: flex-start; gap: 6px; }
+  .emoji-picker #fEmojis { flex: 0 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(5, max-content); gap: 4px; width: max-content; max-width: calc(100% - 50px); }
+  @media (max-width: 340px){ .emoji-picker #fEmojis { grid-template-columns: repeat(4, max-content); } }
   .emoji-picker #fEmojis.collapsed { max-height: 44px; overflow: hidden; }
   .emoji-more { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: transparent; color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; }
   .emoji-more i { width: 30px; height: 30px; border-radius: 9px; background: var(--chip-bg); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; transition: transform .18s ease; }
@@ -1057,6 +1061,22 @@
   .wish-move-btn { background: var(--pill-bg); color: var(--pill-fg); font-weight: 800; }
 
   .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; background: var(--ink); color: var(--card); padding: 10px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 800; box-shadow: 0 6px 20px rgb(0 0 0 / .25); max-width: calc(100% - 32px); text-align: center; }
+  /* v26-7: 마감 알림 — 화면 상단 토스트(× 닫기 44px · 5초 자동 닫힘 · 320/360/390 안쪽) + 고양이 설정 ON/OFF 스위치 + 안내 1줄 */
+  .due-toast { position: fixed; left: 50%; top: calc(8px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 80; width: calc(100% - 24px); max-width: 366px; display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 14px; border-radius: 16px; background: var(--card); color: var(--ink); border: 1.5px solid var(--navy); box-shadow: 0 8px 22px rgb(34 52 79 / .22); animation: dueToastIn .2s ease-out; }
+  .due-toast[hidden] { display: none; }
+  .due-toast .dt-msg { flex: 1 1 auto; min-width: 0; font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14.5px; font-weight: 400; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .due-toast .dt-close { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: var(--chip-bg); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+  .due-toast .dt-close:active { transform: scale(.94); }
+  @keyframes dueToastIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  .notify-field { margin-top: 12px; padding: 0 2px; }
+  .notify-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+  .notify-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 400; color: var(--ink); }
+  .notify-switch { flex: 0 0 auto; width: 56px; height: 44px; padding: 0; border-radius: 999px; background: transparent; display: inline-flex; align-items: center; justify-content: center; }
+  .notify-track { position: relative; display: block; width: 52px; height: 30px; border-radius: 999px; background: var(--chip-bg); box-shadow: inset 0 0 0 1.5px var(--line); transition: background .18s ease; }
+  .notify-knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px rgb(34 52 79 / .28); transition: transform .18s ease, background .18s ease; }
+  .notify-switch[aria-checked="true"] .notify-track { background: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+  .notify-switch[aria-checked="true"] .notify-knob { transform: translateX(22px); background: var(--on-navy); }
+  .notify-hint { margin: 2px 0 0; font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
 
   /* v23-1: 주간 일정 공휴일 — 빨간 글자 #C93B3B · 연한 크림 칩 바탕으로 4테마 대비 ≥4.5:1 · 선택/오늘 칩에서도 빨간 숫자 유지 */
   .day-chip.hol { background: #FFF6EC; }
@@ -1136,6 +1156,8 @@
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></div>
 <div class="modal" id="settingsModal" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<!-- v26-7: 마감 알림 토스트(화면 상단 · × 닫기 · 5초 자동 닫힘) -->
+<div class="due-toast" id="dueToast" role="alert" aria-live="assertive" hidden></div>
 
 <script>
 (function(){
@@ -1242,6 +1264,7 @@
     tab: 'today',
     schedDay: 4,
     calY: 2026, calM: 11, calSel: '',
+    notifyOn: false,
     previewStage: null,
     confirmId: null,
     confirmKind: null,
@@ -1256,6 +1279,10 @@
   let lastWarnSig = '';
   let tickCount = 0;
   let toastTimer = null;
+  /* v26-7: 마감 알림 타이머·중복 방지(같은 (date, id, stage) 1회)·Web Audio 컨텍스트 */
+  let notifyTimer = null;
+  let notifyFired = {};
+  let notifyAudio = null;
 
   /* ---------- 날짜 유틸 ---------- */
   function pad(n){ return String(n).padStart(2, '0'); }
@@ -1757,7 +1784,8 @@
       + '<path d="M149.8 37.2 L170.2 7 L197.2 40.3 Z" fill="' + c.base + '"/>'
       + '<path d="' + FACE_FILL + '" fill="' + c.base + '"/>'
       + '<g clip-path="url(#' + uid + ')">' + deco + '</g>'
-      + '<g class="cat-expr">' + expr + heartAt(182.4, 86.5, 1.08, F, HEART_FILL) + '</g>'
+      /* v26-4: 완료(하트 눈) 표정에서만 오른쪽 볼 하트 제거 — 여유·집중·조급·다급과 헤더 미니 로고 볼 하트는 그대로 */
+      + '<g class="cat-expr">' + expr + (stage === 'done' ? '' : heartAt(182.4, 86.5, 1.08, F, HEART_FILL)) + '</g>'
       + '<path d="' + EAR_L + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>'
       + '<path d="' + TOP_LINE + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round"/>'
       + '<path d="' + EAR_R + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -2043,8 +2071,10 @@
     const events = todayCalEvents(dateStr);
     /* v16: 탭 상단 날짜 12/24(목) 형식 + 일정 추가 버튼을 오늘의 할일 ＋ 버튼과 동일한 작은 네모로 */
     const dateHead = (now.getMonth() + 1) + '/' + now.getDate() + '(' + DOW_LABEL[dow] + ')';
-    return '<div class="panel-head"><span class="panel-sub" id="todayHead">' + dateHead + '</span><button class="add-btn" id="btnTodaySchedAdd" data-act="sched-add" aria-label="일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
-      + '<div class="sched-list" id="todaySchedList">' + (scheds.length ? scheds.map(s => schedCardHtml(s, dateStr, true)).join('') : emptyCardHtml('아직 ' + labelOf('today').name + '이 없다냥')) + '</div>'
+    /* v26-6: 오늘 ＋ 버튼 = 오늘 날짜 기준 캘린더와 같은 통일 시트(일정 | 학원) */
+    return '<div class="panel-head"><span class="panel-sub" id="todayHead">' + dateHead + '</span><button class="add-btn" id="btnTodaySchedAdd" data-act="sched-add" data-date="' + dateStr + '" aria-label="일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
+      /* v26-5: 학원 일정 + 해당일 일정 둘 다 0개일 때만 빈 문구(해당일 일정만 있어도 빈 박스 숨김) */
+      + '<div class="sched-list" id="todaySchedList">' + (scheds.length ? scheds.map(s => schedCardHtml(s, dateStr, true)).join('') : (events.length ? '' : emptyCardHtml('아직 ' + labelOf('today').name + '이 없다냥'))) + '</div>'
       + (events.length ? '<h3 class="sub-h">해당일 일정</h3><div id="todayEvents">' + events.map(calEventHtml).join('') + '</div>' : '');
   }
   /* v7: 이번 주(일~토) 해당 요일의 실제 날짜 YYYY-MM-DD */
@@ -2094,7 +2124,7 @@
     const toneCls = ds === todayStr ? 'tone-today' : 'tone-on';
     /* v16: 해당일 일정 소제목 삭제 + 학원 카드·해당일 일정 카드 모두 같은 톤(오늘=주황 / 다른 날=진네이비)으로 통일 */
     const eventsBlock = events.length ? '<div id="weeklyEvents">' + events.map(calEventHtml).join('') + '</div>' : '';
-    return '<div class="panel-head"><span class="panel-sub" id="weeklyHead">' + dateHead + (weekHol ? ' <span class="dp-hol wk-hol" id="weeklyHoliday">' + esc(weekHol) + '</span>' : '') + (isStarred(ds) ? ' <span class="sub-star" aria-hidden="true">' + starSVG(true) + '</span>' : '') + ' · 일정 ' + total + '개</span><button class="add-btn" id="btnWeeklySchedAdd" data-act="sched-add" aria-label="일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
+    return '<div class="panel-head"><span class="panel-sub" id="weeklyHead">' + dateHead + (weekHol ? ' <span class="dp-hol wk-hol" id="weeklyHoliday">' + esc(weekHol) + '</span>' : '') + (isStarred(ds) ? ' <span class="sub-star" aria-hidden="true">' + starSVG(true) + '</span>' : '') + ' · 일정 ' + total + '개</span><button class="add-btn" id="btnWeeklySchedAdd" data-act="sched-add" data-date="' + ds + '" aria-label="일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
       + '<div class="day-chips" id="dayChips" role="group" aria-label="요일 선택">' + chips + '</div>'
       + '<div class="sched-list ' + toneCls + '" id="weeklyList">' + schedBlock + eventsBlock + '</div>';
   }
@@ -2267,6 +2297,8 @@
   }
 
   function tickToday(){
+    /* v26-7: 앱이 열려 있는 동안 1초 틱에서 마감 알림(15분 전·10분 전·정각) 확인 */
+    try { notifyDueItems(new Date()); } catch(e){}
     if (state.previewStage) return;
     const info = computeToday();
     tickCount++;
@@ -2284,6 +2316,113 @@
     t.textContent = msg; t.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { t.hidden = true; }, 1800);
+  }
+
+  /* ---------- v26-7: 마감 알림 (앱을 열어 둔 동안 15분 전 · 10분 전 · 정각에 같은 (date, id, stage) 1회) ---------- */
+  function setNotifyOn(on){
+    state.notifyOn = !!on;
+    LS.set('sp_notify_on', on ? '1' : '0');
+    const sw = document.getElementById('notifySwitch');
+    if (sw) sw.setAttribute('aria-checked', String(!!on));
+    /* ON으로 켤 때 브라우저 알림 권한을 한 번 묻는다 — 거부·미지원이어도 앱 안 토스트·딩동은 그대로 동작 */
+    if (on){
+      try {
+        if (typeof Notification !== 'undefined' && Notification && Notification.permission === 'default' && typeof Notification.requestPermission === 'function'){
+          const pr = Notification.requestPermission();
+          if (pr && typeof pr.catch === 'function') pr.catch(function(){});
+        }
+      } catch(e){}
+      try { notifyDueItems(new Date()); } catch(e){}
+    }
+    showToast(on ? '마감 알림을 켰어요' : '마감 알림을 껐어요');
+  }
+  function closeDueToast(){
+    const t = document.getElementById('dueToast'); if (!t) return;
+    t.hidden = true;
+    if (notifyTimer){ clearTimeout(notifyTimer); notifyTimer = null; }
+  }
+  function showDueToast(msg){
+    const t = document.getElementById('dueToast'); if (!t) return;
+    t.innerHTML = '<span class="dt-msg">' + esc(msg) + '</span><button type="button" class="dt-close" data-act="due-toast-close" aria-label="알림 닫기">✕</button>';
+    t.hidden = false;
+    if (notifyTimer) clearTimeout(notifyTimer);
+    notifyTimer = setTimeout(function(){ t.hidden = true; notifyTimer = null; }, 5000);
+  }
+  function playDueDing(){
+    /* 부드러운 짧은 딩동(880→660Hz 사인파) — 사용자 제스처 전(정지 상태)엔 오류 없이 조용히 스킵 */
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!notifyAudio) notifyAudio = new AC();
+      const ctx = notifyAudio;
+      const ring = function(){
+        const t0 = ctx.currentTime + 0.02;
+        const tones = [[880, 0], [660, 0.16]];
+        for (let i = 0; i < tones.length; i++){
+          const f = tones[i][0], st = t0 + tones[i][1];
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, st);
+          g.gain.exponentialRampToValueAtTime(0.16, st + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, st + 0.34);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(st); osc.stop(st + 0.38);
+        }
+      };
+      if (ctx.state === 'running'){ ring(); return; }
+      if (ctx.state === 'suspended'){
+        try {
+          const p = ctx.resume();
+          if (p && typeof p.then === 'function') p.then(function(){ if (ctx.state === 'running') ring(); }).catch(function(){});
+          else if (ctx.state === 'running') ring();
+        } catch(e){}
+      }
+    } catch(e){}
+  }
+  function showDueNotify(stage, name){
+    const base = stage === '15' ? '⏰ 15분 남았다냥!' : (stage === '10' ? '⏰ 10분 남았다냥!' : '⏰ 지금 마감이다냥!');
+    const msg = name ? base + ' · ' + name : base;
+    showDueToast(msg);
+    playDueDing();
+    /* OS 상단 알림: 이미 허용된 경우에만 — 미지원·거부면 조용히 넘어감 */
+    try {
+      if (typeof Notification !== 'undefined' && Notification && Notification.permission === 'granted'){
+        new Notification('소희 하루 플래너', { body: msg });
+      }
+    } catch(e){}
+  }
+  function notifyDueItems(now){
+    if (!state.notifyOn) return;
+    now = now || new Date();
+    const dateStr = ymd(now);
+    /* 발동 기록은 날짜별 sp_notify_fired_<날짜> 에 저장 — 새로고침 뒤에도 같은 (date, id, stage)는 다시 알리지 않음 */
+    const firedKey = 'sp_notify_fired_' + dateStr;
+    let fired = notifyFired[dateStr];
+    if (!fired){
+      try { fired = JSON.parse(LS.get(firedKey) || '{}') || {}; } catch(e){ fired = {}; }
+      notifyFired[dateStr] = fired;
+    }
+    const secNow = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const items = todayBoardItems(dateStr);
+    for (let i = 0; i < items.length; i++){
+      const t = items[i];
+      const tt = t.dueTime || '';
+      if (!/^\d{2}:\d{2}$/.test(tt)) continue;
+      if (itemDone(t, dateStr)) continue;
+      const dueSec = (parseInt(tt.slice(0, 2), 10) || 0) * 3600 + (parseInt(tt.slice(3, 5), 10) || 0) * 60;
+      const left = dueSec - secNow;
+      let stage = '';
+      if (left > 600 && left <= 900) stage = '15';
+      else if (left > 0 && left <= 600) stage = '10';
+      else if (left <= 0 && left > -60) stage = '0';
+      if (!stage) continue;
+      const id = t.id || t.key || t.name || '';
+      const fk = dateStr + '|' + id + '|' + stage;
+      if (fired[fk]) continue;
+      fired[fk] = 1;
+      LS.set(firedKey, JSON.stringify(fired));
+      showDueNotify(stage, t.name || '');
+    }
   }
 
   /* ---------- 시트 ---------- */
@@ -2468,7 +2607,8 @@
       + WD_ORDER.map(w => '<button type="button" class="chip wd-opt" data-act="toggle-chip" data-day="' + w[0] + '" aria-pressed="' + (wDays.indexOf(w[0]) >= 0) + '"><i class="dow-face">' + w[1] + '</i></button>').join('')
       + '</div></div></div>'
       /* v17: 시간대 구간 선택(오전/오후/자기전) — 마감 시간이 없을 때 배치되는 구간(마감 시간이 있으면 그 시간에 맞게 자동 배치) */
-      + '<div class="field"><div class="flabel">시간대 <span class="fhint">마감 시간이 있으면 그 시간 구간에 자동 배치 · 오전 00:00~11:59 / 오후 12:00~19:00 / 자기전 19:01~22:00(22:01~23:59 포함)</span></div><div class="chips slot-chips" id="fSlot" role="group" aria-label="시간대 (오전 00:00~11:59 · 오후 12:00~19:00 · 자기전 19:01~22:00)">'
+      /* v26-1: 시간대 설명 문구 삭제 — '시간대' 라벨만(마감 시간 자동 배치 로직은 그대로) */
+      + '<div class="field"><div class="flabel">시간대</div><div class="chips slot-chips" id="fSlot" role="group" aria-label="시간대 (오전 · 오후 · 자기전)">'
       + SLOT_ORDER.map(sk => '<button type="button" class="chip slot-opt" data-act="pick-slot" data-slot="' + sk + '" aria-pressed="' + ((d.slot || 'am') === sk) + '">' + SLOT_NAME[sk] + '</button>').join('')
       + '</div></div>'
       /* v15: 반복 주기 바로 아래 마감 시간 (선택) — 시간 입력 + 작은 × 초기화 */
@@ -2521,6 +2661,10 @@
       + '<div class="field"><label class="flabel" for="fTime">시간 (선택)</label><input id="fTime" class="inp" type="time" value="' + esc(d.time || '') + '"></div>'
       + '<div class="field"><label class="flabel" for="fMemo">메모 (선택)</label><textarea id="fMemo" class="inp ta" rows="2" maxlength="120" placeholder="예: 교재 챙기기">' + esc(d.memo || '') + '</textarea></div>'
       + '<p class="form-err" id="sheetErr" role="alert" hidden></p>';
+  }
+  /* v26-6: 오늘·주간·캘린더 ＋ 버튼 공통 진입 — '일정 | 학원' 탭 전환 시트를 날짜 기준으로 연다(캘린더 ＋ 와 완전 동일) */
+  function openCalAddSheet(dateStr, mode){
+    openCalSheet(null, dateStr || state.calSel || ymd(new Date()), mode || 'cal');
   }
   function openCalSheet(key, date, mode){
     let d = { title: '', time: '', memo: '', badge: 'auto', badgeBg: CHURCH_BG_DEFAULT };
@@ -2769,6 +2913,9 @@
       + '<h3 class="set-h">고양이 친구</h3>'
       + '<div class="cat-grid" id="catGrid">' + CATS.map(c => '<button class="cat-btn ' + (state.cat === c.k ? 'on' : '') + '" data-act="set-cat" data-cat="' + c.k + '" aria-pressed="' + (state.cat === c.k) + '"><span class="cat-btn-img">' + catFaceSVG(c.k, 'relax') + '</span><span class="cat-btn-name">' + c.name + '</span></button>').join('') + '</div>'
       + '<div class="field catname-field"><label class="flabel" for="fCatName">고양이 이름 <span class="fhint">히어로 얼굴 아래에 작게 보여요 · 비우면 숨김</span></label><input id="fCatName" class="inp" type="text" maxlength="12" placeholder="예: 냥냥이, 소희냥 (비우면 숨김)" value="' + esc(state.catName) + '"></div>'
+      /* v26-7: 마감 알림 ON/OFF 스위치 + 안내 1줄 (앱을 열어 둔 동안 15분·10분 전·정각에 알려 줘요) */
+      + '<div class="notify-field" id="notifyField"><div class="notify-row"><span class="notify-title" id="notifyTitle">마감 알림</span><button type="button" class="notify-switch" id="notifySwitch" role="switch" data-act="notify-toggle" aria-checked="' + (state.notifyOn ? 'true' : 'false') + '" aria-labelledby="notifyTitle"><i class="notify-track" aria-hidden="true"><i class="notify-knob" aria-hidden="true"></i></i></button></div>'
+      + '<p class="notify-hint" id="notifyHint">앱을 열어 둔 동안 15분·10분 전·정각에 알려 줘요</p></div>'
       /* v18: 고양이 이름 바로 아래 — 고양이 얼굴 표정 미리보기(5단계 칩 + 실제 얼굴 SVG) */
       + '<h3 class="set-h">고양이 표정 미리보기</h3>'
       + '<div class="pv-box" id="previewBox">' + previewBoxHtml() + '</div>'
@@ -2821,8 +2968,10 @@
     state.theme = THEME_KEYS.indexOf(LS.get('sp_theme')) >= 0 ? LS.get('sp_theme') : 'sky';
     state.cat = CAT_STYLE[LS.get('sp_cat')] ? LS.get('sp_cat') : 'white';
     state.catName = catNameFromLS();
+    state.notifyOn = LS.get('sp_notify_on') === '1';
     state.labels = loadLabels();
     const cni = $('#fCatName'); if (cni) cni.value = state.catName;
+    const nsw = document.getElementById('notifySwitch'); if (nsw) nsw.setAttribute('aria-checked', String(!!state.notifyOn));
     state.sched = loadSched();
     state.todos = loadTodos();
     state.wishes = loadWishes();
@@ -2954,6 +3103,8 @@
     else if (act === 'quick-todo'){ openTodoSheet(null); }
     else if (act === 'settings-open'){ if (el.dataset.mode === 'cat') openCatSettings(); else openAppSettings(); }
     else if (act === 'settings-close'){ closeSettings(); }
+    else if (act === 'notify-toggle'){ setNotifyOn(!state.notifyOn); }
+    else if (act === 'due-toast-close'){ closeDueToast(); }
     else if (act === 'rename-toggle'){
       const box = $('#renameBox'); if (!box) return;
       const open = box.hidden === true || box.hasAttribute('hidden');
@@ -3031,7 +3182,8 @@
       state.schedDay = Number(el.dataset.day);
       renderPanel();
     } else if (act === 'sched-add'){
-      openSchedSheet(null);
+      /* v26-6: 오늘·주간 일정 ＋ → 캘린더 ＋ 와 같은 '일정 | 학원' 통일 시트(오늘 / 선택한 요일 날짜 기준) */
+      openCalAddSheet(el.dataset.date || (state.tab === 'weekly' ? weekDateForDow(state.schedDay) : ymd(new Date())));
     } else if (act === 'sched-edit'){
       openSchedSheet(el.dataset.id);
     } else if (act === 'sched-detail'){
@@ -3066,7 +3218,8 @@
     } else if (act === 'wish-move'){
       moveWishFromSheet();
     } else if (act === 'cal-add'){
-      openCalSheet(null, state.calSel, 'cal');
+      /* v26-6: 캘린더 ＋ → 현재 선택된 날짜 기준 통일 시트(openCalAddSheet) */
+      openCalAddSheet(el.dataset.date || state.calSel);
     } else if (act === 'cal-edit'){
       openCalSheet(el.dataset.key, null);
     } else if (act === 'cal-sheet-mode'){
@@ -3366,6 +3519,7 @@
     const ck = LS.get('sp_cat');
     state.cat = CAT_STYLE[ck] ? ck : 'white';
     state.catName = catNameFromLS();
+    state.notifyOn = LS.get('sp_notify_on') === '1';
     state.labels = loadLabels();
     state.sched = loadSched();
     state.todos = loadTodos();
