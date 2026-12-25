@@ -1130,6 +1130,7 @@
   .wk-toggle[aria-expanded="true"] .iact-tile svg { transform: rotate(180deg); }
   .wk-edit:active .iact-tile, .wk-toggle:active .iact-tile { transform: scale(.94); }
   .wk-rows { border-top: 1px solid rgba(34, 52, 79, .10); }
+  .wk-rows[hidden] { display: none; }
   /* v29-1: 날짜 숫자 삭제 — 슬림 요일 박스(24×24 · 라운드 6px)가 헤더 제목 아이콘과 같은 왼쪽 선(카드 패딩 12px + 2px)에 정렬 */
   /* v30-5: 줄 위아래 간격 축소(전체 세로 길이 슬림화) */
   .wk-row { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 3px 4px 3px 2px; }
@@ -1330,8 +1331,9 @@
     openSched: {},
     openEv: {},
     openMemo: {},
-    /* v27: 주간 리스트 ▾ 더보기로 펼친 날짜(화면 상태만 유지 · 저장값 아님) — v29-3 헤더 전체 토글이 일~토 7줄을 한 번에 */
+    /* v27: 주간 리스트 ▾ 더보기로 펼친 날짜(화면 상태만 유지 · 저장값 아님) — v31 헤더 ▾ 버튼으로 목록 전체 접기/펼치기(기본 펼쳐짐) */
     wkOpen: {},
+    wkListExpanded: true,
     sheet: null,
     pendingRestore: null,
     pendingPop: null
@@ -2209,15 +2211,16 @@
   function wklistCardHtml(cmap){
     const rows = DOW_ORDER.map(function(d){ return wklistRowHtml(d, cmap); }).join('');
     const bg = wklistBg();
-    const allOpen = wklistAllOpen();
+    const expanded = state.wkListExpanded !== false;
     return '<section class="wk-overview" id="weeklyOverviewCard" style="background:' + esc(bg) + '" aria-label="' + esc(wklistTitle()) + '">'
       + '<div class="wk-head"><div class="wk-title-row"><span class="wk-title-ico" id="weeklyOverviewIco" aria-hidden="true">' + wklistSVG() + '</span><h3 class="wk-title" id="weeklyOverviewTitle">' + esc(wklistTitle()) + '</h3></div>'
       + '<div class="wk-acts"><button type="button" class="wk-edit" id="btnWklistEdit" data-act="wklist-edit" aria-label="' + esc(wklistTitle()) + ' 제목·배경색 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
-      + '<button type="button" class="wk-toggle" id="btnWklistToggle" data-act="wklist-toggle-all" aria-expanded="' + (allOpen ? 'true' : 'false') + '" aria-controls="weeklyOverviewRows" aria-label="' + esc(wklistTitle() + (allOpen ? ' 전체 접기' : ' 전체 펼치기')) + '"><i class="iact-tile" aria-hidden="true">' + chevSVG() + '</i></button></div></div>'
-      + '<div class="wk-rows" id="weeklyOverviewRows">' + rows + '</div></section>';
+      + '<button type="button" class="wk-toggle" id="btnWklistToggle" data-act="wklist-toggle-all" aria-expanded="' + (expanded ? 'true' : 'false') + '" aria-controls="weeklyOverviewRows" aria-label="' + esc(wklistTitle() + (expanded ? ' 목록 접기' : ' 목록 펼치기')) + '"><i class="iact-tile" aria-hidden="true">' + chevSVG() + '</i></button></div></div>'
+      + '<div class="wk-rows" id="weeklyOverviewRows"' + (expanded ? '' : ' hidden') + '>' + rows + '</div></section>';
   }
-  /* v29-3: 헤더 ▾ 전체 토글로 통합 — 접힘 한 줄이 가로로 넘치면 이름을 말줄임(…)으로 맞춤 */
+  /* v29-3/v31: 접힘 상태에서는 너비가 0이므로 말줄임 처리 건너뜀 */
   function syncWklist(){
+    if (state.wkListExpanded === false) return;
     const card = document.getElementById('weeklyOverviewCard');
     if (!card) return;
     $$('.wk-row', card).forEach(function(row){
@@ -3366,9 +3369,8 @@
     } else if (act === 'wklist-edit'){
       openWklistSheet();
     } else if (act === 'wklist-toggle-all'){
-      /* v29-3: 헤더 ▾ 전체 더보기 — 일~토 7줄 모두 펼침 ⇄ 모두 접힘 */
-      if (wklistAllOpen()) state.wkOpen = {};
-      else { DOW_ORDER.forEach(function(d){ state.wkOpen[weekDateForDow(d)] = true; }); }
+      /* v31: 헤더 ▾ 더보기 — 제목·버튼만 남기고 목록 전체 접기 ⇄ 다시 펼치기(기본 펼쳐짐) */
+      state.wkListExpanded = !(state.wkListExpanded !== false);
       renderPanel();
     } else if (act === 'wklist-pick-bg'){
       const shw = state.sheet;
