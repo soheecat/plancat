@@ -1115,6 +1115,10 @@
   /* v27: 주간 리스트 — 주간 일정 탭 선택일 카드(#weeklyList) 바로 아래 일~토 7줄 요약 카드(읽기 전용 · 시간순 · 완료 줄긋기 · 공휴일 배지 · ▾ 더보기) */
   .wk-overview { margin-top: 12px; border: 1.5px solid rgba(34, 52, 79, .14); border-radius: 16px; padding: 4px 6px 4px 12px; background: #F7FAFD; min-width: 0; }
   .wk-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding-left: 2px; }
+  /* v28-3: 주간 리스트 제목 왼쪽 미니 체크노트 SVG 아이콘(16×16 · 테마 강조색 currentColor · 제목 글자와 세로 중심 정렬) */
+  .wk-title-row { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+  .wk-title-ico { width: 16px; height: 16px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; color: var(--navy); transform: translateY(-1.15px); }
+  .wk-title-ico svg { width: 16px; height: 16px; display: block; }
   .wk-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 16px; font-weight: 400; line-height: 1.2; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .wk-edit { width: 44px; height: 44px; border-radius: 12px; background: transparent; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 0; }
   .wk-edit .iact-tile { width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid rgba(34, 52, 79, .28); background: #FFFFFF; color: var(--ink); display: flex; align-items: center; justify-content: center; }
@@ -1133,16 +1137,14 @@
   .wk-oneline { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 22px; overflow: hidden; white-space: nowrap; }
   .wk-oneline[hidden], .wk-full[hidden], .wk-more[hidden] { display: none; }
   .wk-citem { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; }
-  .wk-ctime { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--quiet); font-variant-numeric: tabular-nums; }
   .wk-cname { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--ink); white-space: nowrap; }
   .wk-citem.done .wk-cname { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--quiet); }
   .wk-hol-tag { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; line-height: 1; color: #C93B3B; background: rgba(255, 255, 255, .86); border: 1px solid rgba(201, 59, 59, .28); border-radius: 999px; padding: 3px 7px; white-space: nowrap; }
   .wk-full { display: flex; flex-direction: column; gap: 2px; padding: 3px 0 4px; }
-  .wk-item { display: flex; align-items: baseline; gap: 5px; min-height: 20px; }
-  .wk-it { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .wk-item { display: flex; align-items: center; gap: 5px; min-height: 20px; }
   .wk-in { min-width: 0; font-size: 13px; font-weight: 800; color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
   .wk-item.done .wk-in { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--quiet); }
-  .wk-item.wk-holitem .wk-in { color: #C93B3B; }
+  .wk-item.wk-holitem { gap: 0; }
   .wk-row.open { align-items: flex-start; }
   .wk-row.open .wk-day { padding-top: 10px; }
   .wk-row.open .wk-vline { margin: 4px 0 12px; }
@@ -2152,11 +2154,15 @@
   ];
   function wklistTitle(){ const v = LS.get('sp_wklist_title'); const t = v ? String(v).trim().slice(0, 20) : ''; return t || WKLIST_TITLE_DEFAULT; }
   function wklistBg(){ const v = LS.get('sp_wklist_bg'); return isHexColor(v) ? String(v).toLowerCase() : WKLIST_BG_DEFAULT; }
-  /* 그 날짜의 학원 일정(schedOn) + 해당일 일정(calEventsOn) 합침 — 시간 오름차순(시간 없음은 뒤) */
+  /* 그 날짜의 학원 일정(schedOn) + 해당일 일정(calEventsOn) 합침 — 시간 오름차순(시간 없음은 뒤) · v28: 표시는 이름만(time은 정렬용으로만 유지) */
   function wkItemsFor(ds, dow, cmap){
-    const scheds = schedOn(ds, dow).map(s => ({ kind: 'sched', time: (s.start || ''), timeText: timeRange(s), name: s.name || '일정', done: isSchedDone(ds, s.id) }));
-    const evs = (cmap[ds] || []).map(ev => ({ kind: 'ev', time: (/^\d{2}:\d{2}$/.test(ev.time || '') ? ev.time : ''), timeText: ev.time || '', name: ev.title || '일정', done: isEvDone(ev._key) }));
+    const scheds = schedOn(ds, dow).map(s => ({ kind: 'sched', time: (s.start || ''), name: s.name || '일정', done: isSchedDone(ds, s.id) }));
+    const evs = (cmap[ds] || []).map(ev => ({ kind: 'ev', time: (/^\d{2}:\d{2}$/.test(ev.time || '') ? ev.time : ''), name: ev.title || '일정', done: isEvDone(ev._key) }));
     return scheds.concat(evs).sort(function(a, b){ return (a.time || '99:99').localeCompare(b.time || '99:99'); });
+  }
+  /* v28-3: 주간 리스트 제목 왼쪽 미니 체크노트 아이콘(16×16 · 테마 강조색 currentColor · 압정·하트와 같은 손그림 톤) */
+  function wklistSVG(){
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3.5" width="16" height="17" rx="3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.8 8.1 L9.3 9.6 L12.2 6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.4 8.2 H16.6 M7.8 13.1 H16.6 M7.8 16.9 H13.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   }
   function wklistRowHtml(d, cmap){
     const ds = weekDateForDow(d);
@@ -2169,17 +2175,19 @@
     const open = !!state.wkOpen[ds];
     const multi = total >= 2;
     const aria = (dd.getMonth() + 1) + '월 ' + dd.getDate() + '일 ' + DOW_LABEL[d] + '요일' + (hol ? ' ' + hol : '') + ' · 일정 ' + total + '개';
+    /* v28-1: 공휴일 배지/라벨은 접힘·펼침 모두 목록 맨 앞(첫 번째) — v28-2: 항목 앞 시간 텍스트는 표시하지 않음 */
+    const holTag = hol ? '<span class="wk-hol-tag">' + esc(hol) + '</span>' : '';
     let line = '';
+    if (hol) line += holTag;
     if (total){
       const f = items[0];
-      line += '<span class="wk-citem' + (f.done ? ' done' : '') + '"><span class="wk-ctime">' + esc(f.timeText) + '</span><span class="wk-cname">' + esc(f.name) + '</span></span>';
+      line += '<span class="wk-citem' + (f.done ? ' done' : '') + '"><span class="wk-cname">' + esc(f.name) + '</span></span>';
     }
-    if (hol) line += '<span class="wk-hol-tag">' + esc(hol) + '</span>';
     let full = '';
-    items.forEach(function(it){
-      full += '<div class="wk-item' + (it.done ? ' done' : '') + '">' + (it.timeText ? '<span class="wk-it">' + esc(it.timeText) + '</span>' : '') + '<span class="wk-in">' + esc(it.name) + '</span></div>';
+    items.forEach(function(it, idx){
+      full += '<div class="wk-item' + (it.done ? ' done' : '') + '">' + (idx === 0 ? holTag : '') + '<span class="wk-in">' + esc(it.name) + '</span></div>';
     });
-    if (hol) full += '<div class="wk-item wk-holitem"><span class="wk-in wk-holin">' + esc(hol) + '</span></div>';
+    if (hol && !total) full += '<div class="wk-item wk-holitem">' + holTag + '</div>';
     const fid = 'wkfull-' + ds;
     return '<div class="wk-row' + (open ? ' open' : '') + '" data-date="' + ds + '" data-dow="' + d + '" data-multi="' + (multi ? '1' : '0') + '" role="group" aria-label="' + esc(aria) + '">'
       + '<div class="wk-day"><span class="wk-date' + cls + '">' + dd.getDate() + '</span><span class="wk-dowbox' + cls + '">' + DOW_LABEL[d] + '</span></div>'
@@ -2193,7 +2201,7 @@
     const rows = DOW_ORDER.map(function(d){ return wklistRowHtml(d, cmap); }).join('');
     const bg = wklistBg();
     return '<section class="wk-overview" id="weeklyOverviewCard" style="background:' + esc(bg) + '" aria-label="' + esc(wklistTitle()) + '">'
-      + '<div class="wk-head"><h3 class="wk-title" id="weeklyOverviewTitle">' + esc(wklistTitle()) + '</h3>'
+      + '<div class="wk-head"><div class="wk-title-row"><span class="wk-title-ico" id="weeklyOverviewIco" aria-hidden="true">' + wklistSVG() + '</span><h3 class="wk-title" id="weeklyOverviewTitle">' + esc(wklistTitle()) + '</h3></div>'
       + '<button type="button" class="wk-edit" id="btnWklistEdit" data-act="wklist-edit" aria-label="' + esc(wklistTitle()) + ' 제목·배경색 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button></div>'
       + '<div class="wk-rows" id="weeklyOverviewRows">' + rows + '</div></section>';
   }
