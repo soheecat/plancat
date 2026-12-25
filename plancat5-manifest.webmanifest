@@ -1,0 +1,35 @@
+{
+  "name": "소희 하루 플래너",
+  "short_name": "소희플래너",
+  "start_url": "/plancat/",
+  "scope": "/plancat/",
+  "display": "standalone",
+  "background_color": "#D8E7F5",
+  "theme_color": "#D8E7F5",
+  "icons": [
+    {
+      "src": "plancat5-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "plancat5-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "plancat5-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "plancat5-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
