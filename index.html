@@ -1111,6 +1111,59 @@
   .sched-card.manage .sched-actions .chk-btn i, .sched-card:not(.manage) .sched-actions .chk-btn i, .cal-event .ev-actions .chk-btn i { width: 24px; height: 24px; border-radius: 7px; }
   .sched-card.manage .sched-actions .iact svg, .sched-card:not(.manage) .sched-actions .iact svg, .cal-event .ev-actions .iact svg,
   .sched-card.manage .sched-actions .chk-btn i svg, .sched-card:not(.manage) .sched-actions .chk-btn i svg, .cal-event .ev-actions .chk-btn i svg { width: 13px; height: 13px; }
+
+  /* v27: 주간 리스트 — 주간 일정 탭 선택일 카드(#weeklyList) 바로 아래 일~토 7줄 요약 카드(읽기 전용 · 시간순 · 완료 줄긋기 · 공휴일 배지 · ▾ 더보기) */
+  .wk-overview { margin-top: 12px; border: 1.5px solid rgba(34, 52, 79, .14); border-radius: 16px; padding: 4px 6px 4px 12px; background: #F7FAFD; min-width: 0; }
+  .wk-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding-left: 2px; }
+  .wk-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 16px; font-weight: 400; line-height: 1.2; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wk-edit { width: 44px; height: 44px; border-radius: 12px; background: transparent; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 0; }
+  .wk-edit .iact-tile { width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid rgba(34, 52, 79, .28); background: #FFFFFF; color: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .wk-edit .iact-tile svg { width: 16px; height: 16px; display: block; }
+  .wk-edit:active .iact-tile { transform: scale(.94); }
+  .wk-rows { border-top: 1px solid rgba(34, 52, 79, .10); }
+  .wk-row { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 2px 0; }
+  .wk-row + .wk-row { border-top: 1px solid rgba(34, 52, 79, .10); }
+  .wk-day { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; }
+  .wk-date { flex: 0 0 22px; width: 22px; text-align: right; font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 400; line-height: 1; color: var(--ink); }
+  .wk-dowbox { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid rgba(34, 52, 79, .18); background: rgba(255, 255, 255, .82); display: inline-flex; align-items: center; justify-content: center; font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 12.5px; font-weight: 400; line-height: 1; color: var(--ink); }
+  .wk-date.sun, .wk-dowbox.sun { color: #C93B3B; }
+  .wk-date.sat, .wk-dowbox.sat { color: #2861A8; }
+  .wk-vline { flex: 0 0 auto; width: 1px; align-self: stretch; margin: 7px 0; background: rgba(34, 52, 79, .16); }
+  .wk-body { flex: 1 1 auto; min-width: 0; }
+  .wk-oneline { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 22px; overflow: hidden; white-space: nowrap; }
+  .wk-oneline[hidden], .wk-full[hidden], .wk-more[hidden] { display: none; }
+  .wk-citem { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; }
+  .wk-ctime { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .wk-cname { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .wk-citem.done .wk-cname { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--quiet); }
+  .wk-hol-tag { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; line-height: 1; color: #C93B3B; background: rgba(255, 255, 255, .86); border: 1px solid rgba(201, 59, 59, .28); border-radius: 999px; padding: 3px 7px; white-space: nowrap; }
+  .wk-full { display: flex; flex-direction: column; gap: 2px; padding: 3px 0 4px; }
+  .wk-item { display: flex; align-items: baseline; gap: 5px; min-height: 20px; }
+  .wk-it { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .wk-in { min-width: 0; font-size: 13px; font-weight: 800; color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
+  .wk-item.done .wk-in { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--quiet); }
+  .wk-item.wk-holitem .wk-in { color: #C93B3B; }
+  .wk-row.open { align-items: flex-start; }
+  .wk-row.open .wk-day { padding-top: 10px; }
+  .wk-row.open .wk-vline { margin: 4px 0 12px; }
+  .wk-row.open .wk-body { padding: 4px 0 2px; }
+  .wk-more { flex: 0 0 auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: transparent; padding: 0; border-radius: 12px; }
+  .wk-more-tile { width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid rgba(34, 52, 79, .18); background: rgba(255, 255, 255, .78); color: var(--quiet); display: flex; align-items: center; justify-content: center; font-style: normal; }
+  .wk-more-tile svg { width: 10px; height: 10px; display: block; transition: transform .18s ease; }
+  .wk-more[aria-expanded="true"] .wk-more-tile svg { transform: rotate(180deg); }
+  .wk-more:active .wk-more-tile { transform: scale(.94); }
+  /* v27: 주간 리스트 수정 시트 — 제목 입력 + 배경색 팔레트(기본 + 파스텔 6색 + 직접 고르기 + 기본색으로) */
+  .wklist-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .wklist-sw { min-height: 48px; padding: 4px 2px; border-radius: 12px; border: 1.5px solid var(--chk-bd); background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+  .wklist-sw[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+  .wklist-dot { display: block; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(34, 52, 79, .22); }
+  .wklist-swn { font-size: 11px; font-weight: 800; line-height: 1; color: var(--quiet); }
+  .wklist-custom-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .wklist-custom { flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 0 12px; border-radius: 13px; background: var(--chip-bg); font-size: 13px; font-weight: 800; color: var(--ink); }
+  .wklist-custom input[type="color"] { flex: 0 0 auto; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; border-radius: 10px; }
+  .wklist-custom input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
+  .wklist-custom input[type="color"]::-webkit-color-swatch { border: 1.5px solid var(--chk-bd); border-radius: 9px; }
+  .wklist-reset { flex: 0 0 auto; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1271,6 +1324,8 @@
     openSched: {},
     openEv: {},
     openMemo: {},
+    /* v27: 주간 리스트 ▾ 더보기로 펼친 날짜(화면 상태만 유지 · 저장값 아님) */
+    wkOpen: {},
     sheet: null,
     pendingRestore: null,
     pendingPop: null
@@ -2083,6 +2138,89 @@
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (dow - now.getDay()));
     return ymd(d);
   }
+  /* v27: 주간 리스트 — 주간 일정 탭 선택일 카드(#weeklyList) 바로 아래 일~토 7줄 요약 카드(읽기 전용 · 시간순 · 완료 줄긋기 · 공휴일 배지 · ▾ 더보기) */
+  const WKLIST_TITLE_DEFAULT = '주간 리스트';
+  const WKLIST_BG_DEFAULT = '#F7FAFD';
+  const WKLIST_BG_PRESETS = [
+    { c: '#F7FAFD', n: '기본' },
+    { c: '#FEF5F6', n: '분홍' },
+    { c: '#FFF8EE', n: '살구' },
+    { c: '#FFFBEA', n: '버터' },
+    { c: '#F1FAF4', n: '민트' },
+    { c: '#F0F7FE', n: '하늘' },
+    { c: '#F7F4FE', n: '라벤더' }
+  ];
+  function wklistTitle(){ const v = LS.get('sp_wklist_title'); const t = v ? String(v).trim().slice(0, 20) : ''; return t || WKLIST_TITLE_DEFAULT; }
+  function wklistBg(){ const v = LS.get('sp_wklist_bg'); return isHexColor(v) ? String(v).toLowerCase() : WKLIST_BG_DEFAULT; }
+  /* 그 날짜의 학원 일정(schedOn) + 해당일 일정(calEventsOn) 합침 — 시간 오름차순(시간 없음은 뒤) */
+  function wkItemsFor(ds, dow, cmap){
+    const scheds = schedOn(ds, dow).map(s => ({ kind: 'sched', time: (s.start || ''), timeText: timeRange(s), name: s.name || '일정', done: isSchedDone(ds, s.id) }));
+    const evs = (cmap[ds] || []).map(ev => ({ kind: 'ev', time: (/^\d{2}:\d{2}$/.test(ev.time || '') ? ev.time : ''), timeText: ev.time || '', name: ev.title || '일정', done: isEvDone(ev._key) }));
+    return scheds.concat(evs).sort(function(a, b){ return (a.time || '99:99').localeCompare(b.time || '99:99'); });
+  }
+  function wklistRowHtml(d, cmap){
+    const ds = weekDateForDow(d);
+    const dd = parseYmd(ds);
+    const hol = HOLIDAYS[ds] || '';
+    const items = wkItemsFor(ds, d, cmap);
+    const total = items.length;
+    /* 일요일 & 공휴일 → 빨강 #C93B3B / 토요일 → 파랑 #2861A8 / 평일 → 기본 글자색 */
+    const cls = (hol || d === 0) ? ' sun' : (d === 6 ? ' sat' : '');
+    const open = !!state.wkOpen[ds];
+    const multi = total >= 2;
+    const aria = (dd.getMonth() + 1) + '월 ' + dd.getDate() + '일 ' + DOW_LABEL[d] + '요일' + (hol ? ' ' + hol : '') + ' · 일정 ' + total + '개';
+    let line = '';
+    if (total){
+      const f = items[0];
+      line += '<span class="wk-citem' + (f.done ? ' done' : '') + '"><span class="wk-ctime">' + esc(f.timeText) + '</span><span class="wk-cname">' + esc(f.name) + '</span></span>';
+    }
+    if (hol) line += '<span class="wk-hol-tag">' + esc(hol) + '</span>';
+    let full = '';
+    items.forEach(function(it){
+      full += '<div class="wk-item' + (it.done ? ' done' : '') + '">' + (it.timeText ? '<span class="wk-it">' + esc(it.timeText) + '</span>' : '') + '<span class="wk-in">' + esc(it.name) + '</span></div>';
+    });
+    if (hol) full += '<div class="wk-item wk-holitem"><span class="wk-in wk-holin">' + esc(hol) + '</span></div>';
+    const fid = 'wkfull-' + ds;
+    return '<div class="wk-row' + (open ? ' open' : '') + '" data-date="' + ds + '" data-dow="' + d + '" data-multi="' + (multi ? '1' : '0') + '" role="group" aria-label="' + esc(aria) + '">'
+      + '<div class="wk-day"><span class="wk-date' + cls + '">' + dd.getDate() + '</span><span class="wk-dowbox' + cls + '">' + DOW_LABEL[d] + '</span></div>'
+      + '<span class="wk-vline" aria-hidden="true"></span>'
+      + '<div class="wk-body"><div class="wk-oneline"' + (open ? ' hidden' : '') + '>' + line + '</div>'
+      +   '<div class="wk-full" id="' + esc(fid) + '"' + (open ? '' : ' hidden') + '>' + full + '</div></div>'
+      + '<button type="button" class="wk-more" data-act="wklist-toggle" data-date="' + ds + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + esc(fid) + '" aria-label="' + esc((dd.getMonth() + 1) + '월 ' + dd.getDate() + '일 일정 ' + (open ? '접기' : '더 보기')) + '"' + ((multi || open) ? '' : ' hidden') + '><i class="wk-more-tile" aria-hidden="true">' + chevSVG() + '</i></button>'
+      + '</div>';
+  }
+  function wklistCardHtml(cmap){
+    const rows = DOW_ORDER.map(function(d){ return wklistRowHtml(d, cmap); }).join('');
+    const bg = wklistBg();
+    return '<section class="wk-overview" id="weeklyOverviewCard" style="background:' + esc(bg) + '" aria-label="' + esc(wklistTitle()) + '">'
+      + '<div class="wk-head"><h3 class="wk-title" id="weeklyOverviewTitle">' + esc(wklistTitle()) + '</h3>'
+      + '<button type="button" class="wk-edit" id="btnWklistEdit" data-act="wklist-edit" aria-label="' + esc(wklistTitle()) + ' 제목·배경색 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button></div>'
+      + '<div class="wk-rows" id="weeklyOverviewRows">' + rows + '</div></section>';
+  }
+  /* v27: 한 줄 접힘 상태에서 가로로 넘치는 날은 ▾ 더보기 버튼을 자동으로 보이고 이름을 말줄임으로 맞춤 */
+  function syncWklist(){
+    const card = document.getElementById('weeklyOverviewCard');
+    if (!card) return;
+    $$('.wk-row', card).forEach(function(row){
+      const line = row.querySelector('.wk-oneline');
+      const btn = row.querySelector('.wk-more');
+      if (!line || !btn) return;
+      if (row.classList.contains('open')){ btn.hidden = false; return; }
+      const multi = row.getAttribute('data-multi') === '1';
+      let over = line.scrollWidth > line.clientWidth + 0.5;
+      const show = multi || over;
+      btn.hidden = !show;
+      if (!show || !over) return;
+      const nm = line.querySelector('.wk-cname');
+      if (nm){
+        let t = nm.textContent || '';
+        while (t.length > 1 && line.scrollWidth > line.clientWidth + 0.5){
+          t = t.slice(0, -1);
+          nm.textContent = t + '…';
+        }
+      }
+    });
+  }
   function panelWeeklyHtml(){
     const day = state.schedDay;
     const ds = weekDateForDow(day);
@@ -2126,7 +2264,8 @@
     const eventsBlock = events.length ? '<div id="weeklyEvents">' + events.map(calEventHtml).join('') + '</div>' : '';
     return '<div class="panel-head"><span class="panel-sub" id="weeklyHead">' + dateHead + (weekHol ? ' <span class="dp-hol wk-hol" id="weeklyHoliday">' + esc(weekHol) + '</span>' : '') + (isStarred(ds) ? ' <span class="sub-star" aria-hidden="true">' + starSVG(true) + '</span>' : '') + ' · 일정 ' + total + '개</span><button class="add-btn" id="btnWeeklySchedAdd" data-act="sched-add" data-date="' + ds + '" aria-label="일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
       + '<div class="day-chips" id="dayChips" role="group" aria-label="요일 선택">' + chips + '</div>'
-      + '<div class="sched-list ' + toneCls + '" id="weeklyList">' + schedBlock + eventsBlock + '</div>';
+      + '<div class="sched-list ' + toneCls + '" id="weeklyList">' + schedBlock + eventsBlock + '</div>'
+      + wklistCardHtml(cmap);
   }
   function panelCalendarHtml(){
     const y = state.calY, m = state.calM;
@@ -2215,7 +2354,7 @@
     if (appEl) appEl.style.minHeight = '';
     el.setAttribute('aria-label', labelOf(state.tab).name);
     if (state.tab === 'today') el.innerHTML = panelTodayHtml();
-    else if (state.tab === 'weekly') el.innerHTML = panelWeeklyHtml();
+    else if (state.tab === 'weekly'){ el.innerHTML = panelWeeklyHtml(); syncWklist(); }
     else el.innerHTML = panelCalendarHtml();
   }
 
@@ -2770,7 +2909,37 @@
       renderAll();
     } else if (sh.type === 'wish'){
       saveWishSheet(sh);
+    } else if (sh.type === 'wklist'){
+      saveWklistSheet(sh);
     }
+  }
+  /* v27: 주간 리스트 수정 시트 — 리스트 제목 입력 + 배경색 팔레트(기본 + 파스텔 6색 + 직접 고르기 + 기본색으로) → sp_wklist_title · sp_wklist_bg */
+  function wklistPresetHtml(cur){
+    const c = String(cur || '').toLowerCase();
+    return WKLIST_BG_PRESETS.map(function(p){
+      return '<button type="button" class="wklist-sw" data-act="wklist-pick-bg" data-color="' + p.c + '" aria-pressed="' + (c === p.c.toLowerCase()) + '" aria-label="배경색 ' + p.n + '"><i class="wklist-dot" style="background:' + p.c + '" aria-hidden="true"></i><span class="wklist-swn">' + p.n + '</span></button>';
+    }).join('');
+  }
+  function openWklistSheet(){
+    const t = wklistTitle(), bg = wklistBg();
+    state.sheet = { type: 'wklist', wkTitle: t, wkBg: bg };
+    const body = ''
+      + '<div class="field"><label class="flabel" for="fWkTitle">리스트 제목</label><input id="fWkTitle" class="inp" type="text" maxlength="20" placeholder="' + WKLIST_TITLE_DEFAULT + '" value="' + esc(t) + '"></div>'
+      + '<div class="field"><div class="flabel">배경색</div><div class="wklist-grid" id="fWkBg" role="group" aria-label="주간 리스트 배경색">' + wklistPresetHtml(bg) + '</div>'
+      + '<div class="wklist-custom-row"><label class="wklist-custom" for="fWkBgColor"><span>직접 고르기</span><input id="fWkBgColor" type="color" value="' + esc(isHexColor(bg) ? bg : WKLIST_BG_DEFAULT) + '" aria-label="직접 색 고르기(배경색)"></label>'
+      + '<button type="button" class="btn sm wklist-reset" id="btnWkBgReset" data-act="wklist-reset-bg">기본색으로</button></div>'
+      + '<p class="hint">저장하면 주간 리스트 카드에 바로 보여요 · JSON 백업·복원에도 함께 담겨요</p></div>'
+      + '<p class="form-err" id="sheetErr" role="alert" hidden></p>';
+    const foot = '<button class="btn ghost" data-act="sheet-close">취소</button><button class="btn primary grow" data-act="sheet-save">저장</button>';
+    openSheet(sheetShell('주간 리스트 수정', body, foot));
+  }
+  function saveWklistSheet(sh){
+    const el = $('#fWkTitle');
+    const t = el ? String(el.value || '').trim().slice(0, 20) : '';
+    const bg = isHexColor(sh && sh.wkBg) ? String(sh.wkBg).toLowerCase() : WKLIST_BG_DEFAULT;
+    if (t && t !== WKLIST_TITLE_DEFAULT) LS.set('sp_wklist_title', t); else LS.del('sp_wklist_title');
+    LS.set('sp_wklist_bg', bg);
+    closeSheet(); showToast('주간 리스트를 저장했어요'); renderPanel();
   }
 
   /* v17: 위시리스트 시트 — 이름·메모·날짜(선택) + 날짜를 정하면 '캘린더로 이동(연동)' */
@@ -3181,6 +3350,26 @@
     } else if (act === 'day-pick'){
       state.schedDay = Number(el.dataset.day);
       renderPanel();
+    } else if (act === 'wklist-edit'){
+      openWklistSheet();
+    } else if (act === 'wklist-toggle'){
+      const wds = el.dataset.date || '';
+      if (!wds) return;
+      if (state.wkOpen[wds]) delete state.wkOpen[wds]; else state.wkOpen[wds] = true;
+      renderPanel();
+    } else if (act === 'wklist-pick-bg'){
+      const shw = state.sheet;
+      const col = String(el.dataset.color || '').toLowerCase();
+      if (!shw || shw.type !== 'wklist' || !isHexColor(col)) return;
+      shw.wkBg = col;
+      $$('#fWkBg .wklist-sw').forEach(function(b){ b.setAttribute('aria-pressed', String(String(b.dataset.color).toLowerCase() === col)); });
+      const ci = $('#fWkBgColor'); if (ci) ci.value = col;
+    } else if (act === 'wklist-reset-bg'){
+      const shw2 = state.sheet;
+      if (!shw2 || shw2.type !== 'wklist') return;
+      shw2.wkBg = WKLIST_BG_DEFAULT;
+      $$('#fWkBg .wklist-sw').forEach(function(b){ b.setAttribute('aria-pressed', String(String(b.dataset.color).toLowerCase() === WKLIST_BG_DEFAULT.toLowerCase())); });
+      const ci2 = $('#fWkBgColor'); if (ci2) ci2.value = WKLIST_BG_DEFAULT;
     } else if (act === 'sched-add'){
       /* v26-6: 오늘·주간 일정 ＋ → 캘린더 ＋ 와 같은 '일정 | 학원' 통일 시트(오늘 / 선택한 요일 날짜 기준) */
       openCalAddSheet(el.dataset.date || (state.tab === 'weekly' ? weekDateForDow(state.schedDay) : ymd(new Date())));
@@ -3482,6 +3671,14 @@
       if (isHexColor(col)){
         const sh = state.sheet; if (sh){ sh.badge = 'church'; sh.badgeBg = col; }
         $$('#churchPalette .cps').forEach(b => b.setAttribute('aria-pressed', String(String(b.dataset.color).toLowerCase() === col)));
+      }
+    }
+    /* v27: 주간 리스트 배경색 직접 고르기(input type=color) */
+    if (e.target && e.target.id === 'fWkBgColor'){
+      const col = String(e.target.value || '').toLowerCase();
+      if (isHexColor(col)){
+        const shw = state.sheet; if (shw && shw.type === 'wklist') shw.wkBg = col;
+        $$('#fWkBg .wklist-sw').forEach(function(b){ b.setAttribute('aria-pressed', String(String(b.dataset.color).toLowerCase() === col)); });
       }
     }
     /* v23-7: 직접 색 고르기(input type=color) → 커스텀 색 동그라미로 표시 */
