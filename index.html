@@ -852,6 +852,22 @@
   .seg-btn { min-height: 44px; border-radius: 11px; background: transparent; color: var(--quiet); font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; }
   .seg-btn[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(34 52 79 / .16); }
   .seg-btn:active { transform: scale(.97); }
+  /* v32: 해당일 일정 시트 — 시간(선택) 약 1/3 폭 + 기한 드롭다운(오전/오후/자기전) 나란히 */
+  .cal-time-row { display: grid; grid-template-columns: minmax(108px, 1fr) minmax(0, 1.85fr); gap: 8px; align-items: start; }
+  .cal-time-inp { width: 100%; min-width: 0; padding: 0 8px; font-size: 13.5px; }
+  .ev-slot-wrap { position: relative; min-width: 0; }
+  .ev-slot-btn { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 13px; border: 1.5px solid var(--chk-bd); background: var(--card); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left; }
+  .ev-slot-btn.is-default { color: var(--quiet); font-weight: 700; }
+  .ev-slot-btn:active { transform: scale(.985); }
+  .ev-slot-chev { width: 11px; height: 11px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; color: var(--quiet); transition: transform .16s ease; }
+  .ev-slot-chev svg { width: 11px; height: 11px; display: block; }
+  .ev-slot-btn[aria-expanded="true"] .ev-slot-chev svg { transform: rotate(180deg); }
+  .ev-slot-menu { margin-top: 4px; border-radius: 13px; border: 1.5px solid var(--chk-bd); background: var(--card); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgb(34 52 79 / .12); }
+  .ev-slot-menu[hidden] { display: none; }
+  .ev-slot-opt { width: 100%; min-height: 40px; padding: 0 12px; background: transparent; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; text-align: left; display: flex; align-items: center; justify-content: space-between; }
+  .ev-slot-opt + .ev-slot-opt { border-top: 1px solid rgba(34, 52, 79, .08); }
+  .ev-slot-opt[aria-selected="true"] { background: var(--chip-bg); color: var(--navy); }
+  .ev-slot-opt:active { background: var(--chip-bg); }
   .quick-opt { width: 100%; min-height: 64px; border-radius: 16px; background: var(--sched-bg); border: 1.5px solid var(--sched-bd); display: flex; align-items: center; gap: 12px; padding: 10px 14px; text-align: left; }
   .quick-opt:active { transform: scale(.985); }
   .quick-ico { width: 34px; height: 34px; border-radius: 11px; background: var(--card); color: var(--sched-time); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; flex: 0 0 auto; }
@@ -1130,7 +1146,7 @@
   .wk-toggle[aria-expanded="true"] .iact-tile svg { transform: rotate(180deg); }
   .wk-edit:active .iact-tile, .wk-toggle:active .iact-tile { transform: scale(.94); }
   .wk-rows { border-top: 1px solid rgba(34, 52, 79, .10); }
-  .wk-rows[hidden] { display: none; }
+  .wk-rows[hidden], .wk-overview.collapsed .wk-rows { display: none !important; }
   /* v29-1: 날짜 숫자 삭제 — 슬림 요일 박스(24×24 · 라운드 6px)가 헤더 제목 아이콘과 같은 왼쪽 선(카드 패딩 12px + 2px)에 정렬 */
   /* v30-5: 줄 위아래 간격 축소(전체 세로 길이 슬림화) */
   .wk-row { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 3px 4px 3px 2px; }
@@ -1601,7 +1617,8 @@
     const out = todos.map(t => t);
     todayCalEvents(dateStr).forEach(ev => {
       if (have[ev._id]) return;
-      out.push({ kind: 'ev', id: ev._id, key: ev._key, name: ev.title || '일정', dueTime: /^\d{2}:\d{2}$/.test(ev.time || '') ? ev.time : '', slot: 'am', cycle: 'ev', memo: ev.memo || '' });
+      const evSlot = (SLOT_ORDER.indexOf(ev.slot) >= 0) ? ev.slot : 'am';
+      out.push({ kind: 'ev', id: ev._id, key: ev._key, name: ev.title || '일정', dueTime: /^\d{2}:\d{2}$/.test(ev.time || '') ? ev.time : '', slot: evSlot, cycle: 'ev', memo: ev.memo || '' });
     });
     return out;
   }
@@ -2212,7 +2229,7 @@
     const rows = DOW_ORDER.map(function(d){ return wklistRowHtml(d, cmap); }).join('');
     const bg = wklistBg();
     const expanded = state.wkListExpanded !== false;
-    return '<section class="wk-overview" id="weeklyOverviewCard" style="background:' + esc(bg) + '" aria-label="' + esc(wklistTitle()) + '">'
+    return '<section class="wk-overview' + (expanded ? '' : ' collapsed') + '" id="weeklyOverviewCard" style="background:' + esc(bg) + '" aria-label="' + esc(wklistTitle()) + '">'
       + '<div class="wk-head"><div class="wk-title-row"><span class="wk-title-ico" id="weeklyOverviewIco" aria-hidden="true">' + wklistSVG() + '</span><h3 class="wk-title" id="weeklyOverviewTitle">' + esc(wklistTitle()) + '</h3></div>'
       + '<div class="wk-acts"><button type="button" class="wk-edit" id="btnWklistEdit" data-act="wklist-edit" aria-label="' + esc(wklistTitle()) + ' 제목·배경색 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
       + '<button type="button" class="wk-toggle" id="btnWklistToggle" data-act="wklist-toggle-all" aria-expanded="' + (expanded ? 'true' : 'false') + '" aria-controls="weeklyOverviewRows" aria-label="' + esc(wklistTitle() + (expanded ? ' 목록 접기' : ' 목록 펼치기')) + '"><i class="iact-tile" aria-hidden="true">' + chevSVG() + '</i></button></div></div>'
@@ -2808,12 +2825,28 @@
     /* v23-5/v24-1/2: '교회' 빠른 버튼(작은 원형 · 테두리 0) — 주일예배 11:00 자동 입력 + badge:'church' + 옆 미니 바탕색 팔레트 */
     const isChurch = normCalBadge(d.badge) === 'church';
     const palOpen = !!(state.sheet && state.sheet.churchPal);
+    const evSlot = (SLOT_ORDER.indexOf(d.slot) >= 0) ? d.slot : 'am';
+    const evSlotSet = !!(state.sheet ? state.sheet.evSlotSet : d.slotSet);
+    const slotOpen = !!(state.sheet && state.sheet.evSlotOpen);
     return ''
       + '<p class="sheet-sub">' + esc(fmtMD(date)) + ' ' + DOW_LABEL[dowOf(date)] + '요일</p>'
       + '<div class="cal-quick" id="calQuick"><button type="button" class="church-btn" id="btnChurch" data-act="pick-church" aria-pressed="' + isChurch + '" aria-label="교회 일정 빠른 입력(주일예배 11:00) · 배지 바탕색 고르기"><i class="church-face" aria-hidden="true">교회</i></button>'
       + '<div class="church-palette" id="churchPalette" role="group" aria-label="교회 배지 바탕색 팔레트"' + (palOpen ? '' : ' hidden') + '>' + churchPaletteHtml(d.badgeBg) + '</div></div>'
       + '<div class="field"><label class="flabel" for="fTitle">일정 이름</label><input id="fTitle" class="inp" type="text" maxlength="30" placeholder="예: 수학 시험" value="' + esc(d.title) + '"></div>'
-      + '<div class="field"><label class="flabel" for="fTime">시간 (선택)</label><input id="fTime" class="inp" type="time" value="' + esc(d.time || '') + '"></div>'
+      + '<div class="cal-time-row">'
+      +   '<div class="field"><label class="flabel" for="fTime">시간 (선택)</label><input id="fTime" class="inp cal-time-inp" type="time" value="' + esc(d.time || '') + '"></div>'
+      +   '<div class="field"><div class="flabel">기한</div>'
+      +     '<div class="ev-slot-wrap" id="evSlotWrap">'
+      +       '<button type="button" class="ev-slot-btn' + (evSlotSet ? '' : ' is-default') + '" id="fEvSlot" data-act="ev-slot-toggle" aria-expanded="' + (slotOpen ? 'true' : 'false') + '" aria-controls="fEvSlotMenu" aria-haspopup="listbox" data-slot="' + evSlot + '">'
+      +         '<span id="fEvSlotLabel">' + SLOT_NAME[evSlot] + '</span>'
+      +         '<span class="ev-slot-chev" aria-hidden="true">' + chevSVG() + '</span>'
+      +       '</button>'
+      +       '<div class="ev-slot-menu" id="fEvSlotMenu" role="listbox" aria-label="기한 선택"' + (slotOpen ? '' : ' hidden') + '>'
+      +         SLOT_ORDER.map(sk => '<button type="button" class="ev-slot-opt" role="option" data-act="pick-ev-slot" data-slot="' + sk + '" aria-selected="' + (evSlot === sk && evSlotSet) + '">' + SLOT_NAME[sk] + '</button>').join('')
+      +       '</div>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
       + '<div class="field"><label class="flabel" for="fMemo">메모 (선택)</label><textarea id="fMemo" class="inp ta" rows="2" maxlength="120" placeholder="예: 교재 챙기기">' + esc(d.memo || '') + '</textarea></div>'
       + '<p class="form-err" id="sheetErr" role="alert" hidden></p>';
   }
@@ -2822,12 +2855,20 @@
     openCalSheet(null, dateStr || state.calSel || ymd(new Date()), mode || 'cal');
   }
   function openCalSheet(key, date, mode){
-    let d = { title: '', time: '', memo: '', badge: 'auto', badgeBg: CHURCH_BG_DEFAULT };
-    if (key){ try { d = Object.assign(d, JSON.parse(LS.get(key))); } catch(e){} }
+    let d = { title: '', time: '', memo: '', badge: 'auto', badgeBg: CHURCH_BG_DEFAULT, slot: 'am', slotSet: false };
+    if (key){
+      try {
+        const parsed = JSON.parse(LS.get(key));
+        d = Object.assign(d, parsed);
+        if (SLOT_ORDER.indexOf(parsed.slot) >= 0) d.slotSet = true;
+      } catch(e){}
+    }
+    const initSlot = d.time ? (slotForClock(d.time) || 'am') : (SLOT_ORDER.indexOf(d.slot) >= 0 ? d.slot : 'am');
+    d.slot = initSlot;
     date = date || state.calSel || ymd(new Date());
     if (key) mode = 'cal';
     if (mode !== 'sched') mode = 'cal';
-    state.sheet = { type: 'calSheet', mode: mode, key: key || null, date: date, startDate: '', endDate: '', pick: '', pickY: 0, pickM: 0, periodErr: '', badge: normCalBadge(d.badge), badgeBg: normChurchBg(d.badgeBg), churchPal: false, color: 'peach', hwDueDate: '', hwDueTime: '', hwDueSlot: '', duePick: '', duePickY: 0, duePickM: 0 };
+    state.sheet = { type: 'calSheet', mode: mode, key: key || null, date: date, startDate: '', endDate: '', pick: '', pickY: 0, pickM: 0, periodErr: '', badge: normCalBadge(d.badge), badgeBg: normChurchBg(d.badgeBg), churchPal: false, color: 'peach', hwDueDate: '', hwDueTime: '', hwDueSlot: '', duePick: '', duePickY: 0, duePickM: 0, evSlot: initSlot, evSlotSet: !!d.slotSet, evSlotOpen: false };
     const sdow = dowOf(date);
     let body = '';
     if (mode === 'sched'){
@@ -2920,7 +2961,8 @@
       let key = sh.key;
       if (!key){ key = 'sp_cal_' + sh.date + '_' + rid('e_'); }
       const badgeBg = normChurchBg(sh.badgeBg);
-      LS.set(key, JSON.stringify({ title: title, time: time, memo: memo, badge: badge, badgeBg: badgeBg }));
+      const evSlot = (SLOT_ORDER.indexOf(sh.evSlot) >= 0) ? sh.evSlot : 'am';
+      LS.set(key, JSON.stringify({ title: title, time: time, memo: memo, badge: badge, badgeBg: badgeBg, slot: evSlot }));
       closeSheet(); showToast(sh.key ? '해당일 일정을 수정했어요' : '해당일 일정을 추가했어요');
       renderAll();
     } else if (sh.type === 'wish'){
@@ -3529,13 +3571,34 @@
         shc.badge = 'church';
         shc.churchPal = !(wasPressed && shc.churchPal);
         if (!isHexColor(shc.badgeBg)) shc.badgeBg = CHURCH_BG_DEFAULT;
+        shc.evSlot = 'am'; shc.evSlotSet = true;
       }
+      const evb = $('#fEvSlot'), evl = $('#fEvSlotLabel');
+      if (evb){ evb.dataset.slot = 'am'; evb.classList.remove('is-default'); }
+      if (evl) evl.textContent = SLOT_NAME.am;
+      $$('#fEvSlotMenu .ev-slot-opt').forEach(b => b.setAttribute('aria-selected', String(b.dataset.slot === 'am')));
       $$('#calQuick .church-btn').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
       const pal = $('#churchPalette');
       if (pal && shc){
         pal.innerHTML = churchPaletteHtml(shc.badgeBg);
         pal.hidden = !shc.churchPal;
       }
+    } else if (act === 'ev-slot-toggle'){
+      /* v32: 해당일 일정 '기한' 드롭다운 펼치기/접기 */
+      const shs = state.sheet; if (!shs || shs.type !== 'calSheet') return;
+      shs.evSlotOpen = !shs.evSlotOpen;
+      el.setAttribute('aria-expanded', String(shs.evSlotOpen));
+      const mn = $('#fEvSlotMenu'); if (mn) mn.hidden = !shs.evSlotOpen;
+    } else if (act === 'pick-ev-slot'){
+      /* v32: 해당일 일정 '기한' 옵션(오전/오후/자기전) 선택 */
+      const shs = state.sheet; if (!shs || shs.type !== 'calSheet') return;
+      const sk = SLOT_ORDER.indexOf(el.dataset.slot) >= 0 ? el.dataset.slot : 'am';
+      shs.evSlot = sk; shs.evSlotSet = true; shs.evSlotOpen = false;
+      const btn = $('#fEvSlot'), lbl = $('#fEvSlotLabel'), mn = $('#fEvSlotMenu');
+      if (btn){ btn.dataset.slot = sk; btn.classList.remove('is-default'); btn.setAttribute('aria-expanded', 'false'); }
+      if (lbl) lbl.textContent = SLOT_NAME[sk];
+      if (mn) mn.hidden = true;
+      $$('#fEvSlotMenu .ev-slot-opt').forEach(b => b.setAttribute('aria-selected', String(b.dataset.slot === sk)));
     } else if (act === 'pick-church-bg'){
       /* v24-2: 팔레트 스와치 → 교회 배지 동그라미 바탕색 선택 */
       const shc = state.sheet; if (!shc) return;
@@ -3667,6 +3730,21 @@
       state.catName = v;
       LS.set('sp_cat_name', v);
       renderHero();
+    }
+    /* v32: 해당일 일정 시간 입력 → '기한' 자동 연동 */
+    if (e.target && e.target.id === 'fTime'){
+      const sh = state.sheet;
+      const v = e.target.value || '';
+      if (sh && sh.type === 'calSheet' && /^\d{2}:\d{2}$/.test(v)){
+        const sk = slotForClock(v);
+        if (sk){
+          sh.evSlot = sk; sh.evSlotSet = true;
+          const btn = $('#fEvSlot'), lbl = $('#fEvSlotLabel');
+          if (btn){ btn.dataset.slot = sk; btn.classList.remove('is-default'); }
+          if (lbl) lbl.textContent = SLOT_NAME[sk];
+          $$('#fEvSlotMenu .ev-slot-opt').forEach(b => b.setAttribute('aria-selected', String(b.dataset.slot === sk)));
+        }
+      }
     }
     /* v23-4: 숙제 마감 시간(시계) 입력 → 시간대 칩 해제(상호 배타) */
     if (e.target && e.target.id === 'fHwDueTime'){
