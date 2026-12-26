@@ -1032,7 +1032,7 @@
   /* v55: 오늘 일정이 2개 이상이면 한 박스 안에 노트선으로 한 줄씩 구분 (1개는 기존 개별 박스 그대로) */
   #todayEvents.multi { border: 1.5px solid var(--sched-bd); border-radius: 14px; background: var(--sched-bg); padding: 2px 10px; overflow: hidden; }
   #todayEvents.multi .cal-event { position: relative; border: 0; border-radius: 0; background: transparent; margin-bottom: 0; padding: 0; min-height: 36px; }
-  #todayEvents.multi .cal-event + .cal-event { border-top: 1.5px solid var(--memo-line); }
+  #todayEvents.multi .cal-event + .cal-event { border-top: 1.5px solid var(--sched-bd); }
   #todayEvents.multi .cal-event .iact, #todayEvents.multi .cal-event .chk-btn { height: 36px; }
   .cat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .cat-btn { min-height: 74px; border-radius: 16px; background: var(--chip-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; }
