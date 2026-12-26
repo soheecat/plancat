@@ -949,12 +949,12 @@
   #fWeekDays .wd-opt .dow-face { width: 28px; height: 28px; border-radius: 50%; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
   /* v24-3/v25-3: 학원 일정 추가/수정(일~토) + 할일 매주(월~일) 요일 칩 — 7열 균등 한 줄 고정(320px에서도 '토'가 다음 줄로 내려가지 않음 · gap 4px · 시트 여백 안쪽까지 -2px 사용)
      v25-3: 슬림 — 44px 투명 터치 래퍼 그대로 + 안쪽 .dow-face만 32px 알약(글자 13px/12.5px·라운드 9px) · 위아래 -6px 마진으로 시각 간격 정리 */
-  .chips.dow-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: -6px -2px; }
-  .chips.dow-grid .chip { min-width: 0; width: 100%; padding: 0; min-height: 44px; font-size: 13px; background: transparent; color: var(--quiet); }
+  .chips.dow-grid { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 8px; margin: -6px 0; }
+  .chips.dow-grid .chip { flex: 0 0 auto; min-width: 0; width: 34px; padding: 0; min-height: 44px; font-size: 13px; background: transparent; color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; }
   .chips.dow-grid .chip[aria-pressed="true"] { background: transparent; color: var(--quiet); }
-  .chips.dow-grid .chip .dow-face { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 32px; border-radius: 9px; background: var(--chip-bg); color: var(--quiet); font-style: normal; font-weight: 800; font-size: 13px; line-height: 1; }
+  .chips.dow-grid .chip .dow-face { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 30px; border-radius: 9px; background: var(--chip-bg); color: var(--quiet); font-style: normal; font-weight: 800; font-size: 13px; line-height: 1; }
   .chips.dow-grid .chip[aria-pressed="true"] .dow-face { background: var(--navy); color: var(--on-navy); }
-  @media (max-width: 374px){ .chips.dow-grid .chip .dow-face { font-size: 12.5px; } }
+  @media (max-width: 374px){ .chips.dow-grid { gap: 6px; } .chips.dow-grid .chip, .chips.dow-grid .chip .dow-face { width: 32px; font-size: 12.5px; } }
   /* v19/v23-6: 캘린더 배지 아이콘 선택 — 둥근 동그라미(36px) · 44×44 터치 래퍼 · gap 8px · 왼쪽 정렬 */
   .chips.badge-chips { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
   .badge-opt { flex: 0 0 auto; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border-radius: 50%; background: transparent; display: inline-flex; align-items: center; justify-content: center; }
