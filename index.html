@@ -374,16 +374,16 @@
   .date-pill { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; background: #FFFFFF; color: var(--pill-fg); font-size: 14px; font-weight: 400; padding: 3px 10px; line-height: 1.35; border-radius: 999px; border: 1.5px solid rgba(34, 52, 79, .14); box-shadow: 0 1px 2px rgb(34 52 79 / .05); white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; }
   .date-pill.urgent { background: var(--rose-pill-bg); color: var(--rose-pill-fg); border-color: rgba(166, 50, 50, .32); }
   /* v10: 손그림 타원 말풍선(SVG) — 고양이 얼굴 윤곽선(#3C2F26)과 같은 펜슬 질감, 오른쪽 꼬리는 고양이 얼굴을 향함 · 5단계 고정 크기 */
-  /* v18 / v41-2: 말풍선 살짝 확대(96×62) + 테두리 안쪽 안전 여백 확보 + 7자 이상 2줄 자동 분할 */
-  .cat-bubble { position: absolute; right: 112px; top: -6px; width: 96px; height: 62px; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+  /* v18 / v41-2 / v42: 말풍선 확대(108×68) + 진한 회색 테두리(#4B5563) + 넉넉한 안쪽 여백·줄간격 + 오른쪽 정렬 */
+  .cat-bubble { position: absolute; right: 106px; top: -6px; width: 108px; height: 68px; pointer-events: none; display: flex; align-items: center; justify-content: center; }
   .cat-bubble .bubble-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
   .cat-bubble .bubble-fill { fill: #FFFDF9; }
-  .cat-bubble .bubble-line, .cat-bubble .bubble-tail { fill: none; stroke: #3C2F26; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .cat-bubble .bubble-ink { fill: none; stroke: #3C2F26; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .3; }
-  .cat-bubble span { position: relative; display: block; max-width: 100%; font-size: 10.5px; font-weight: 800; line-height: 1.24; color: #3C2F26; text-align: center; white-space: pre-line; word-break: break-all; overflow-wrap: anywhere; padding: 0 13px 0 7px; }
+  .cat-bubble .bubble-line, .cat-bubble .bubble-tail { fill: none; stroke: #4B5563; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cat-bubble .bubble-ink { fill: none; stroke: #4B5563; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .22; }
+  .cat-bubble span { position: relative; display: block; max-width: 100%; font-size: 11.5px; font-weight: 800; line-height: 1.42; color: #374151; text-align: center; white-space: pre; word-break: keep-all; padding: 2px 17px 2px 11px; }
   @media (max-width: 374px) {
-    .cat-bubble { right: 108px; top: -5px; width: 84px; height: 56px; }
-    .cat-bubble span { font-size: 9.8px; letter-spacing: -.3px; padding: 0 11px 0 6px; }
+    .cat-bubble { right: 102px; top: -5px; width: 96px; height: 62px; }
+    .cat-bubble span { font-size: 10.5px; line-height: 1.38; letter-spacing: -.3px; padding: 2px 14px 2px 9px; }
   }
   .pv-tag { position: absolute; top: 5px; right: 14px; display: inline-block; background: var(--card); color: var(--pill-fg); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
   /* v17: 히어로 진행 막대(끝이 둥근 #heroBar) + 그 바로 아래 줄 '오늘 할일 완료 X/Y' */
@@ -397,7 +397,7 @@
   .stage-urgent .hero-prog-txt, .stage-panic .hero-prog-txt { color: var(--rose-meta); }
   .hero-prog-txt b { font-weight: 900; color: var(--hero-meta-b); }
   .stage-urgent .hero-prog-txt b, .stage-panic .hero-prog-txt b { color: var(--rose-meta-b); }
-  .cat-col { width: 122px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; }
+  .cat-col { width: 122px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; margin-right: -10px; }
   .cat-wrap { width: 122px; min-height: 44px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 20px; cursor: pointer; }
   .cat-wrap svg { width: 100%; height: auto; display: block; }
   .catname { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 13.5px; font-weight: 400; line-height: 1.2; color: var(--hero-ink); max-width: 122px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
@@ -3176,8 +3176,8 @@
       + '<div class="field catname-field"><label class="flabel" for="fCatName">고양이 이름 <span class="fhint">히어로 얼굴 아래에 작게 보여요 · 비우면 숨김</span></label><input id="fCatName" class="inp cat-name-inp" type="text" maxlength="12" placeholder="예: 냥냥이, 소희냥" value="' + esc(state.catName) + '"></div>'
       /* v26-7 / v40-2: 마감 알림 설명을 제목 옆으로 이동 + 문구 간소화 */
       + '<div class="notify-field" id="notifyField"><div class="notify-row"><div class="notify-label-wrap"><span class="notify-title" id="notifyTitle">마감 알림</span><span class="notify-hint-inline" id="notifyHint">앱이 열린 동안 15분전, 10분전, 정각에 알림</span></div><button type="button" class="notify-switch" id="notifySwitch" role="switch" data-act="notify-toggle" aria-checked="' + (state.notifyOn ? 'true' : 'false') + '" aria-labelledby="notifyTitle"><i class="notify-track" aria-hidden="true"><i class="notify-knob" aria-hidden="true"></i></i></button></div></div>'
-      /* v37-3: 마감 알림 아래 말풍선 입력 (전체 폭 · 최대 10자 제한으로 말풍선 테두리 넘침 방지) */
-      + '<div class="field bubble-field"><label class="flabel" for="fCatBubble">말풍선 입력 <span class="fhint">최대 10자 · 비우면 기본 문구</span></label><input id="fCatBubble" class="inp cat-bubble-inp" type="text" maxlength="10" placeholder="예: 파이팅이다냥! (최대 10자)" value="' + esc(state.bubbleText || '') + '"></div>'
+      /* v37-3 / v42-1: 마감 알림 아래 말풍선 입력 (폭 66% · 최대 10자 절대 제한 + 실시간 글자수) */
+      + '<div class="field bubble-field"><label class="flabel" for="fCatBubble">말풍선 입력 <span class="fhint" id="catBubbleCount">(' + Array.from(state.bubbleText || '').length + '/10) · 비우면 기본 문구</span></label><input id="fCatBubble" class="inp cat-bubble-inp" type="text" maxlength="10" placeholder="예: 파이팅이다냥!" value="' + esc(state.bubbleText || '') + '"></div>'
       /* v18: 고양이 이름 바로 아래 — 고양이 얼굴 표정 미리보기(5단계 칩 + 실제 얼굴 SVG) */
       + '<h3 class="set-h">고양이 표정 미리보기</h3>'
       + '<div class="pv-box" id="previewBox">' + previewBoxHtml() + '</div>'
@@ -3776,9 +3776,11 @@
       const raw = e.target.value || '';
       const chars = Array.from(raw);
       const clamped = chars.length > 10 ? chars.slice(0, 10).join('') : raw;
-      if (!e.isComposing && chars.length > 10) e.target.value = clamped;
+      if (chars.length > 10) e.target.value = clamped;
       const v = clamped.trim();
       state.bubbleText = v;
+      const cnt = document.getElementById('catBubbleCount');
+      if (cnt) cnt.textContent = '(' + Array.from(v).length + '/10) · 비우면 기본 문구';
       if (v) LS.set('sp_bubble_text', v); else LS.del('sp_bubble_text');
       renderHero();
     }
@@ -3847,6 +3849,15 @@
     if (!$('#sheet').hidden) closeSheet();
     else if (!$('#settingsModal').hidden) closeSettings();
   });
+  document.addEventListener('beforeinput', function(e){
+    if (e.target && e.target.id === 'fCatBubble'){
+      const t = e.inputType || '';
+      if (t.indexOf('delete') === 0) return;
+      const selLen = Math.max(0, (e.target.selectionEnd || 0) - (e.target.selectionStart || 0));
+      const curLen = Array.from(e.target.value || '').length - selLen;
+      if (curLen >= 10 && t !== 'insertCompositionText') e.preventDefault();
+    }
+  });
   document.addEventListener('compositionend', function(e){
     if (e.target && e.target.id === 'fCatBubble'){
       const chars = Array.from(e.target.value || '');
@@ -3854,6 +3865,8 @@
       if (chars.length > 10) e.target.value = clamped;
       const v = clamped.trim();
       state.bubbleText = v;
+      const cnt = document.getElementById('catBubbleCount');
+      if (cnt) cnt.textContent = '(' + Array.from(v).length + '/10) · 비우면 기본 문구';
       if (v) LS.set('sp_bubble_text', v); else LS.del('sp_bubble_text');
       renderHero();
     }
