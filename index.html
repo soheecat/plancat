@@ -430,11 +430,14 @@
   .badge { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
   .badge-pink { background: var(--pink-bg); color: var(--pink-fg); }
   .badge-butter { background: var(--amber-bg); color: var(--amber-fg); }
-  /* v6: 오늘의 할일 ＋ 버튼 — 44px 터치 영역 안에 30×30 정사각 타일 */
+  /* v6 / v49: 모든 ＋ 추가 버튼·상단 설정 버튼 타일 = 할일 수정·삭제 버튼과 동일 크기(24×24, 라운드 7px) */
   .add-btn { width: 44px; height: 44px; border-radius: 13px; background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 0; }
-  .add-btn .add-tile { width: 30px; height: 30px; border-radius: 9px; background: var(--chip-bg); color: var(--ink); font-size: 18px; font-weight: 800; font-style: normal; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
-  /* v20: 타일 안 SVG 아이콘(상단 설정 연필) = 할일 수정 연필과 같은 15×15 */
-  .add-btn .add-tile svg { width: 15px; height: 15px; display: block; }
+  .add-btn .add-tile { width: 24px; height: 24px; border-radius: 7px; background: var(--chip-bg); color: var(--ink); font-size: 15px; font-weight: 800; font-style: normal; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .add-btn .add-tile svg { width: 13px; height: 13px; display: block; }
+  .wish-head-acts { display: flex; align-items: center; gap: 0; flex: 0 0 auto; margin-right: -10px; }
+  .wish-head-acts .add-btn { width: 28px; height: 44px; }
+  .wish-head-acts .add-tile { border: 1.5px solid var(--chk-bd); background: var(--card); }
+  .wish-head-acts .btn-wish-add .add-tile { border: 0; background: var(--chip-bg); }
   .add-btn:active .add-tile { transform: scale(.94); }
   .todo-list { display: flex; flex-direction: column; }
   /* v17: 오늘의 할일 시간대 구간(오전·오후·자기전) + 마감 지남(미완료) 상단 고정 구간 */
@@ -2497,18 +2500,23 @@
       + '</div>'
       + (confirmed ? todoConfirmBarHtml('이 위시를 지울까냥?') : '');
   }
+  function wishStyleTitle(){ const v = LS.get('sp_wish_title'); const t = v ? String(v).trim().slice(0, 20) : ''; return t || labelOf('wish').name; }
+  function wishStyleBg(){ const v = LS.get('sp_wish_bg'); return isHexColor(v) ? String(v).toLowerCase() : ''; }
   function renderWish(){
     const el = document.getElementById('wishCard'); if (!el) return;
     state.wishes = loadWishes();
     const lw = labelOf('wish');
+    const wTitle = wishStyleTitle();
+    const wBg = wishStyleBg();
     const wishIcoHtml = (lw.icon !== LABEL_DEFS.wish.icon) ? '<span class="area-ico" aria-hidden="true">' + esc(lw.icon) + '</span>' : wishTitleSVG();
     const rows = state.wishes.length
       ? state.wishes.map(wishRowHtml).join('')
-      : emptyCardHtml(lw.name + '가 비어 있다냥!');
-    el.innerHTML = '<div class="wish-card" id="wishBox">'
-      /* v20: '0개' 분홍 알약 → '오늘의 할일'과 같은 붉은 (완료/전체) 형식 · 위시는 완료 상태가 없어 (0/N) */
-      + '<div class="wish-head"><div class="wish-title-row"><span class="wish-pin" aria-hidden="true">' + wishIcoHtml + '</span><h2 class="wish-title">' + esc(lw.name) + '</h2><span class="mid-count" id="wishCount">(0/' + state.wishes.length + ')</span></div>'
-      + '<button class="add-btn" id="btnWishAdd" data-act="wish-add" aria-label="위시리스트 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
+      : emptyCardHtml(wTitle + '가 비어 있다냥!');
+    el.innerHTML = '<div class="wish-card" id="wishBox"' + (wBg ? ' style="background:' + esc(wBg) + '"' : '') + '>'
+      /* v20 / v49: 수정(연필) 버튼 + 추가(＋) 버튼, 24×24 타일 통일 */
+      + '<div class="wish-head"><div class="wish-title-row"><span class="wish-pin" aria-hidden="true">' + wishIcoHtml + '</span><h2 class="wish-title">' + esc(wTitle) + '</h2><span class="mid-count" id="wishCount">(0/' + state.wishes.length + ')</span></div>'
+      + '<div class="wish-head-acts"><button type="button" class="add-btn" id="btnWishStyle" data-act="wish-style-edit" aria-label="' + esc(wTitle) + ' 제목·배경색 수정"><i class="add-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
+      + '<button type="button" class="add-btn btn-wish-add" id="btnWishAdd" data-act="wish-add" aria-label="' + esc(wTitle) + ' 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div></div>'
       + '<div class="wish-list" id="wishList">' + rows + '</div></div>';
   }
 
@@ -3031,24 +3039,35 @@
       return '<button type="button" class="wklist-sw" data-act="wklist-pick-bg" data-color="' + p.c + '" aria-pressed="' + (c === p.c.toLowerCase()) + '" aria-label="배경색 ' + p.n + '"><i class="wklist-dot" style="background:' + p.c + '" aria-hidden="true"></i><span class="wklist-swn">' + p.n + '</span></button>';
     }).join('');
   }
-  function openWklistSheet(){
-    const t = wklistTitle(), bg = wklistBg();
-    state.sheet = { type: 'wklist', wkTitle: t, wkBg: bg };
+  function openWklistSheet(target){
+    const isWish = target === 'wish';
+    const defTitle = isWish ? labelOf('wish').name : WKLIST_TITLE_DEFAULT;
+    const t = isWish ? wishStyleTitle() : wklistTitle();
+    const bg = isWish ? (wishStyleBg() || WKLIST_BG_DEFAULT) : wklistBg();
+    state.sheet = { type: 'wklist', wkTarget: isWish ? 'wish' : 'wklist', wkTitle: t, wkBg: bg };
     const body = ''
-      + '<div class="field"><label class="flabel" for="fWkTitle">리스트 제목</label><input id="fWkTitle" class="inp" type="text" maxlength="20" placeholder="' + WKLIST_TITLE_DEFAULT + '" value="' + esc(t) + '"></div>'
-      + '<div class="field"><div class="flabel">배경색</div><div class="wklist-grid" id="fWkBg" role="group" aria-label="주간 리스트 배경색">' + wklistPresetHtml(bg) + '</div>'
+      + '<div class="field"><label class="flabel" for="fWkTitle">리스트 제목</label><input id="fWkTitle" class="inp" type="text" maxlength="20" placeholder="' + esc(defTitle) + '" value="' + esc(t) + '"></div>'
+      + '<div class="field"><div class="flabel">배경색</div><div class="wklist-grid" id="fWkBg" role="group" aria-label="' + esc(defTitle) + ' 배경색">' + wklistPresetHtml(bg) + '</div>'
       + '<div class="wklist-custom-row"><label class="wklist-custom" for="fWkBgColor"><span>직접 고르기</span><span class="wklist-rainbow" aria-hidden="true"><input id="fWkBgColor" type="color" value="' + esc(isHexColor(bg) ? bg : WKLIST_BG_DEFAULT) + '" aria-label="직접 색 고르기(배경색)"></span></label></div></div>'
       + '<p class="form-err" id="sheetErr" role="alert" hidden></p>';
     const foot = '<button class="btn ghost" data-act="sheet-close">취소</button><button class="btn primary grow" data-act="sheet-save">저장</button>';
-    openSheet(sheetShell('주간 리스트 수정', body, foot));
+    openSheet(sheetShell(isWish ? '위시리스트 수정' : '주간 리스트 수정', body, foot));
   }
   function saveWklistSheet(sh){
+    const isWish = sh && sh.wkTarget === 'wish';
     const el = $('#fWkTitle');
     const t = el ? String(el.value || '').trim().slice(0, 20) : '';
     const bg = isHexColor(sh && sh.wkBg) ? String(sh.wkBg).toLowerCase() : WKLIST_BG_DEFAULT;
-    if (t && t !== WKLIST_TITLE_DEFAULT) LS.set('sp_wklist_title', t); else LS.del('sp_wklist_title');
-    LS.set('sp_wklist_bg', bg);
-    closeSheet(); showToast('주간 리스트를 저장했어요'); renderPanel();
+    if (isWish){
+      const defTitle = labelOf('wish').name;
+      if (t && t !== defTitle) LS.set('sp_wish_title', t); else LS.del('sp_wish_title');
+      if (bg && bg !== WKLIST_BG_DEFAULT) LS.set('sp_wish_bg', bg); else LS.del('sp_wish_bg');
+      closeSheet(); showToast('위시리스트를 저장했어요'); renderWish();
+    } else {
+      if (t && t !== WKLIST_TITLE_DEFAULT) LS.set('sp_wklist_title', t); else LS.del('sp_wklist_title');
+      LS.set('sp_wklist_bg', bg);
+      closeSheet(); showToast('주간 리스트를 저장했어요'); renderPanel();
+    }
   }
 
   /* v17: 위시리스트 시트 — 이름·메모·날짜(선택) + 날짜를 정하면 '캘린더로 이동(연동)' */
@@ -3468,7 +3487,9 @@
       state.schedDay = Number(el.dataset.day);
       renderPanel();
     } else if (act === 'wklist-edit'){
-      openWklistSheet();
+      openWklistSheet('wklist');
+    } else if (act === 'wish-style-edit'){
+      openWklistSheet('wish');
     } else if (act === 'wklist-toggle-all'){
       /* v34-3: 주간 리스트 접기/펼치기 시 minHeight 유지 + keepY 고정으로 탭·화면이 위로/아래로 튀지 않게 */
       const keepY = window.scrollY;
