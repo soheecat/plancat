@@ -1005,7 +1005,8 @@
   .bubble-field { margin-top: 8px; }
   .inp.cat-bubble-inp { width: 100%; height: 38px; min-height: 38px; padding: 0 11px; border-radius: 11px; font-size: 14px; }
   .todo-item { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-  .todo-item.dragging { opacity: .88; background: var(--card); border-radius: 12px; box-shadow: 0 8px 22px rgb(34 52 79 / .22); z-index: 30; transform: scale(1.015); transition: none; }
+  .todo-item.dragging { opacity: .88; background: var(--card); border-radius: 12px; box-shadow: 0 8px 22px rgb(34 52 79 / .22); z-index: 30; transform: scale(1.015); transition: none; touch-action: none; }
+  body.todo-dragging { touch-action: none; overscroll-behavior: contain; }
   .todo-item.drag-over::before { content: ""; position: absolute; left: 4px; right: 4px; top: -1.5px; height: 3px; border-radius: 99px; background: var(--navy); pointer-events: none; z-index: 10; }
   .slot-group.drag-slot-over .slot-head { background: var(--pill-bg); border-radius: 8px; padding-left: 4px; padding-right: 4px; }
   #todaySchedList:empty { display: none; }
@@ -1481,8 +1482,9 @@
       dueTime: /^\d{2}:\d{2}$/.test(o.dueTime || '') ? o.dueTime : '',
       /* v16: 매주 반복 요일(예: [1,3,5] = 월·수·금, 0=일) — days 없는 기존 매주 할일은 빈 배열 → 매일 표시(하위 호환) */
       days: (['daily','weekly','once'].indexOf(o.cycle) >= 0 ? o.cycle : 'daily') === 'weekly' && Array.isArray(o.days) ? Array.from(new Set(o.days.map(Number).filter(n => n >= 0 && n <= 6))).sort((a, b) => a - b) : [],
-      /* v17: 시간대 구간(am 오전 / pm 오후 / night 자기전) — slot 없는 기존 저장값은 오전(am)으로 호환 */
-      slot: ['am','pm','night'].indexOf(o.slot) >= 0 ? o.slot : 'am'
+      /* v17 / v38: 시간대 구간(am 오전 / pm 오후 / night 자기전) + 드래그로 직접 옮긴 경우 slotManual 보존 */
+      slot: ['am','pm','night'].indexOf(o.slot) >= 0 ? o.slot : 'am',
+      slotManual: !!o.slotManual
     };
   }
   function schedSubject(s){
@@ -3826,9 +3828,9 @@
   $('#sheetScrim').addEventListener('click', closeSheet);
   $('#settingsModal').addEventListener('click', function(e){ if (e.target === this) closeSettings(); });
 
-  /* v37-4: 오늘의 할일 길게 눌러 드래그 순서 변경 + 다른 시간대(오전/오후/자기전)로 옮기면 기한 자동 수정 */
+  /* v37-4 / v38: 오늘의 할일 길게 눌러 드래그 순서 변경 + 다른 시간대(오전/오후/자기전)로 옮기면 기한 자동 수정(Android 터치 스크롤 충돌 차단 + slotManual 보존) */
   (function initTodoDrag(){
-    let timer = null, dragging = null, dragId = '', dragIsEv = false, dragKey = '', dragFromSlot = '';
+    let timer = null, dragging = null, dragId = '', dragIsEv = false, dragKey = '', dragFromSlot = '', activePointerId = null;
     let overRow = null, overSlotEl = null, startY = 0, active = false;
     function clearMarks(){
       if (overRow){ overRow.classList.remove('drag-over'); overRow = null; }
@@ -3837,8 +3839,13 @@
     function cleanup(){
       if (timer){ clearTimeout(timer); timer = null; }
       clearMarks();
-      if (dragging){ dragging.classList.remove('dragging'); dragging = null; }
-      active = false; dragId = ''; dragIsEv = false; dragKey = ''; dragFromSlot = '';
+      if (dragging){
+        if (activePointerId !== null){ try { dragging.releasePointerCapture(activePointerId); } catch(err){} }
+        dragging.classList.remove('dragging');
+        dragging = null;
+      }
+      document.body.classList.remove('todo-dragging');
+      active = false; dragId = ''; dragIsEv = false; dragKey = ''; dragFromSlot = ''; activePointerId = null;
     }
     function updateSlotForItem(isEv, id, key, targetSlot){
       if (SLOT_ORDER.indexOf(targetSlot) < 0) return false;
@@ -3871,32 +3878,11 @@
       }
       return false;
     }
-    document.addEventListener('pointerdown', function(e){
-      if (e.button && e.button !== 0) return;
-      const item = e.target.closest ? e.target.closest('#boardCard .todo-item') : null;
-      if (!item) return;
-      if (e.target.closest('button, input, textarea, .confirm-bar')) return;
-      const grp = item.closest('.slot-group');
-      const fromSlot = grp ? grp.dataset.slot : '';
-      if (!fromSlot || fromSlot === 'overdue') return;
-      startY = e.clientY;
-      dragId = item.dataset.id || '';
-      dragIsEv = item.dataset.kind === 'ev';
-      dragKey = item.dataset.key || '';
-      dragFromSlot = fromSlot;
-      timer = setTimeout(function(){
-        timer = null; active = true; dragging = item;
-        item.classList.add('dragging');
-        if (navigator.vibrate) try { navigator.vibrate(18); } catch(err){}
-      }, 220);
-    }, { passive: true });
-    document.addEventListener('pointermove', function(e){
-      if (timer && Math.abs(e.clientY - startY) > 10){ clearTimeout(timer); timer = null; return; }
+    function updateHit(x, y){
       if (!active || !dragging) return;
-      e.preventDefault();
       clearMarks();
       dragging.style.pointerEvents = 'none';
-      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const el = document.elementFromPoint(x, y);
       dragging.style.pointerEvents = '';
       if (!el) return;
       const row = el.closest ? el.closest('#boardCard .todo-item') : null;
@@ -3911,7 +3897,52 @@
       const grp = el.closest ? el.closest('#boardCard .slot-group') : null;
       if (grp && grp.dataset.slot !== 'overdue'){
         overSlotEl = grp; overSlotEl.classList.add('drag-slot-over');
+        return;
       }
+      /* 그룹 바깥 살짝 위/아래로 끌었을 때도 가장 가까운 시간대 그룹을 잡아줌 */
+      const groups = Array.from(document.querySelectorAll('#boardCard .slot-group')).filter(g => g.dataset.slot && g.dataset.slot !== 'overdue');
+      let best = null, bestDist = Infinity;
+      groups.forEach(function(g){
+        const r = g.getBoundingClientRect();
+        const dist = y < r.top ? r.top - y : (y > r.bottom ? y - r.bottom : 0);
+        if (dist < bestDist){ bestDist = dist; best = g; }
+      });
+      if (best && bestDist <= 60){
+        overSlotEl = best; overSlotEl.classList.add('drag-slot-over');
+      }
+    }
+    document.addEventListener('pointerdown', function(e){
+      if (e.button && e.button !== 0) return;
+      const item = e.target.closest ? e.target.closest('#boardCard .todo-item') : null;
+      if (!item) return;
+      if (e.target.closest('button, input, textarea, .confirm-bar')) return;
+      const grp = item.closest('.slot-group');
+      const fromSlot = grp ? grp.dataset.slot : '';
+      if (!fromSlot || fromSlot === 'overdue') return;
+      startY = e.clientY;
+      activePointerId = e.pointerId != null ? e.pointerId : null;
+      dragId = item.dataset.id || '';
+      dragIsEv = item.dataset.kind === 'ev';
+      dragKey = item.dataset.key || '';
+      dragFromSlot = fromSlot;
+      timer = setTimeout(function(){
+        timer = null; active = true; dragging = item;
+        item.classList.add('dragging');
+        document.body.classList.add('todo-dragging');
+        if (activePointerId !== null){ try { item.setPointerCapture(activePointerId); } catch(err){} }
+        if (navigator.vibrate) try { navigator.vibrate(18); } catch(err){}
+      }, 180);
+    }, { passive: true });
+    document.addEventListener('pointermove', function(e){
+      if (timer && Math.abs(e.clientY - startY) > 10){ clearTimeout(timer); timer = null; return; }
+      if (!active || !dragging) return;
+      e.preventDefault();
+      updateHit(e.clientX, e.clientY);
+    }, { passive: false });
+    document.addEventListener('touchmove', function(e){
+      if (!active || !dragging) return;
+      e.preventDefault();
+      if (e.touches && e.touches[0]) updateHit(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: false });
     function onEnd(){
       if (!active || !dragging){ cleanup(); return; }
@@ -3946,7 +3977,9 @@
       }
     }
     document.addEventListener('pointerup', onEnd);
+    document.addEventListener('touchend', onEnd);
     document.addEventListener('pointercancel', cleanup);
+    document.addEventListener('touchcancel', cleanup);
   })();
 
   /* ---------- 시작 ---------- */
