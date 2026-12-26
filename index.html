@@ -897,6 +897,10 @@
   .swatch i { width: 32px; height: 32px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgb(34 52 79 / .10); }
   .swatch[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
   .swatch:active i { transform: scale(.94); }
+  .swatch-list { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  .swatch-rainbow { position: relative; cursor: pointer; flex: 0 0 auto; }
+  .swatch-rainbow i { background: conic-gradient(from 0deg, #FF5C5C, #FFD15C, #5ED97B, #4EC5F1, #6C7BFF, #D76BFF, #FF5C5C); box-shadow: inset 0 0 0 1px rgb(34 52 79 / .18), 0 1px 2px rgb(34 52 79 / .10); }
+  .swatch-rainbow input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
   /* v23-7: 색 선택 팔레트 — 프리셋 파스텔 스와치 + 직접 고르기(input type=color) */
   .color-palette { margin-top: 4px; padding: 8px 8px 6px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--sched-bd); box-shadow: var(--shadow); animation: memoIn .18s ease-out; }
   .cp-title { margin: 0 2px 4px; font-size: 12px; font-weight: 800; color: var(--quiet); }
@@ -2778,8 +2782,7 @@
     const fresh = tmp.firstElementChild;
     if (fresh) el.replaceWith(fresh);
   }
-  /* v23-7: 색깔 스와치(순수 색 동그라미) + 색 선택 팔레트(프리셋 파스텔 + 직접 고르기 input type=color) */
-  const PALETTE_COLORS = ['#F7C9C9','#FBD9B5','#FBEFB0','#CDE8D2','#BFE0F2','#CFD4F5','#E3D2F2','#F6CCE0','#C9E7E4','#D9D4C7'];
+  /* v23-7/v67: 색깔 스와치(순수 색 동그라미) + 오른쪽 무지개 직접 고르기 원 (팔레트 박스 제거) */
   function swatchesHtml(cur){
     let h = COLOR_KEYS.map(k => '<button type="button" class="swatch" data-act="pick-color" data-color="' + k + '" aria-pressed="' + (cur === k) + '" aria-label="' + COLORS[k].name + '"><i class="pc-' + k + '"></i></button>').join('');
     if (COLOR_KEYS.indexOf(cur) < 0 && isHexColor(cur)){
@@ -2787,21 +2790,22 @@
     }
     return h;
   }
-  function paletteHtml(cur){
-    const hex = isHexColor(cur) ? cur : '#E08B3C';
-    return '<div class="color-palette" id="colorPalette" hidden>'
-      + '<div class="cp-title">원하는 색을 골라요</div>'
-      + '<div class="cp-grid" role="group" aria-label="색 선택 팔레트">'
-      + PALETTE_COLORS.map(c => '<button type="button" class="cp-sw" data-act="pick-palette-color" data-color="' + c + '" aria-pressed="' + (String(cur).toLowerCase() === c.toLowerCase()) + '" aria-label="팔레트 색 ' + c + '"><i style="background:' + c + '"></i></button>').join('')
-      + '</div>'
-      + '<label class="cp-custom" for="fColorCustom">직접 고르기<input id="fColorCustom" type="color" value="' + hex + '" aria-label="직접 색 고르기"></label>'
-      + '<button type="button" class="cp-close" data-act="color-palette-close">팔레트 닫기</button>'
-      + '</div>';
-  }
   function colorFieldHtml(color){
     const cur = normColor(color, 'peach');
-    return '<div class="field"><div class="flabel">색깔</div><div class="chips swatches" id="fColors">' + swatchesHtml(cur) + '</div>' + paletteHtml(cur) + '</div>';
+    const hex = isHexColor(cur) ? cur : '#D8E9FA';
+    return '<div class="field"><div class="flabel">색깔</div><div class="chips swatches" id="fColors">'
+      + '<span class="swatch-list" id="fColorList">' + swatchesHtml(cur) + '</span>'
+      + '<label class="swatch swatch-rainbow" for="fColorCustom" aria-label="직접 색 고르기"><i aria-hidden="true"></i><input id="fColorCustom" type="color" value="' + hex + '" aria-label="직접 색 고르기"></label>'
+      + '</div></div>';
   }
+  /* v67: 캘린더 배지 → 기본 색깔 · 기본 과목 이름 매핑 */
+  const BADGE_DEFAULTS = {
+    eng:  { color: 'sky',      name: '영어학원' },
+    math: { color: 'rose',     name: '수학학원' },
+    han:  { color: 'lavender', name: '한우리' },
+    zoom: { color: '#fff0b8',  name: '줌' }
+  };
+  const AUTO_BADGE_NAMES = Object.keys(BADGE_DEFAULTS).map(k => BADGE_DEFAULTS[k].name);
   /* v23-4: 숙제 마감 기준 — 슬림 박스(마감 날짜 + 시간(시계) / 오전·오후·자기전 칩) */
   function dueFieldHtml(){
     const sh = state.sheet || {};
@@ -3689,20 +3693,16 @@
     } else if (act === 'toggle-chip'){
       el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     } else if (act === 'pick-color'){
-      /* v23-7: 색 동그라미 탭 → 그 색 선택 + 색 선택 팔레트 열기 (프리셋 선택 시 커스텀 색 동그라미는 정리) */
+      /* v67: 색 동그라미 탭 → 바로 그 색 선택 (팝업 팔레트 제거) */
       const col = el.dataset.color || 'peach';
+      const fcl = $('#fColorList') || $('#fColors');
       if (COLOR_KEYS.indexOf(col) >= 0){
-        const fcs = $('#fColors'); if (fcs) fcs.innerHTML = swatchesHtml(col);
+        if (fcl) fcl.innerHTML = swatchesHtml(col);
       } else {
         $$('#fColors .swatch').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
       }
       const shc = state.sheet; if (shc) shc.color = normColor(col, shc.color || 'peach');
-      const pal = $('#colorPalette');
-      if (pal){
-        pal.hidden = false;
-        $$('#colorPalette .cp-sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.color.toLowerCase() === String(col).toLowerCase())));
-        const ci = $('#fColorCustom'); if (ci && isHexColor(col)) ci.value = col;
-      }
+      const ci = $('#fColorCustom'); if (ci && isHexColor(col)) ci.value = col;
     } else if (act === 'pick-palette-color'){
       const col = el.dataset.color || '';
       if (!isHexColor(col)) return;
@@ -3784,9 +3784,26 @@
       shd.hwDueDate = ''; shd.hwDueTime = ''; shd.hwDueSlot = ''; shd.duePick = '';
       refreshDueField();
     } else if (act === 'pick-badge'){
+      const bkey = normCalBadge(el.dataset.badge);
       $$('#fBadge .badge-opt').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
       const shb = state.sheet;
-      if (shb) shb.badge = normCalBadge(el.dataset.badge);
+      if (shb) shb.badge = bkey;
+      /* v67: 학원 배지(영/수/한/줌) 누르면 캘린더 색과 동일하게 자동 선택 + 비어 있거나 기본 이름이면 과목명 자동 입력 */
+      const def = BADGE_DEFAULTS[bkey];
+      if (def){
+        if (shb) shb.color = def.color;
+        const fcl = $('#fColorList'); if (fcl) fcl.innerHTML = swatchesHtml(def.color);
+        const ci = $('#fColorCustom'); if (ci && isHexColor(def.color)) ci.value = def.color;
+        const nameInp = $('#fName');
+        if (nameInp && shb && shb.type === 'sched'){
+          const curName = nameInp.value.trim();
+          if (!curName || AUTO_BADGE_NAMES.indexOf(curName) >= 0){
+            nameInp.value = def.name;
+            shb.name = def.name;
+            const err = $('#sheetErr'); if (err && !err.hidden) err.hidden = true;
+          }
+        }
+      }
     } else if (act === 'pick-due'){
       $$('#fDueType .dueopt').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
       const t = el.dataset.due;
@@ -3928,13 +3945,12 @@
         $$('#fWkBg .wklist-sw').forEach(function(b){ b.setAttribute('aria-pressed', String(String(b.dataset.color).toLowerCase() === col)); });
       }
     }
-    /* v23-7: 직접 색 고르기(input type=color) → 커스텀 색 동그라미로 표시 */
+    /* v23-7/v67: 직접 색 고르기(input type=color) → 커스텀 색 동그라미만 갱신(무지개 picker 유지) */
     if (e.target && e.target.id === 'fColorCustom'){
       const col = e.target.value || '';
       if (isHexColor(col)){
         const sh = state.sheet; if (sh) sh.color = col.toLowerCase();
-        const fcs = $('#fColors'); if (fcs) fcs.innerHTML = swatchesHtml(col.toLowerCase());
-        $$('#colorPalette .cp-sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.color.toLowerCase() === col.toLowerCase())));
+        const fcl = $('#fColorList'); if (fcl) fcl.innerHTML = swatchesHtml(col.toLowerCase());
       }
     }
     /* v17: 위시리스트 날짜를 정하면 '캘린더로 이동(연동)' 버튼을 보여줌 */
