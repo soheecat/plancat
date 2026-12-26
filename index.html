@@ -822,6 +822,11 @@
   .cal-event .ev-memo { display: none; }
   .cal-event.open .ev-memo { display: block; margin-top: -8px; animation: memoIn .18s ease-out; }
   @keyframes memoIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+  .cal-event .ev-chk { width: 26px; height: 34px; flex: 0 0 26px; display: inline-flex; align-items: center; justify-content: flex-start; padding: 0; background: transparent; }
+  .cal-event .ev-chk i { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--chk-bd); background: var(--card); display: flex; align-items: center; justify-content: center; color: #FFFFFF; }
+  .cal-event .ev-chk i svg { width: 13px; height: 13px; opacity: 0; display: block; }
+  .cal-event .ev-chk.on i { background: var(--navy); border-color: var(--navy); }
+  .cal-event .ev-chk.on i svg { opacity: 1; }
   .ev-actions { display: flex; align-items: center; gap: 0; flex: 0 0 auto; }
   .cal-event .ev-actions .iact { width: 34px; height: 44px; border-radius: 10px; background: transparent; padding: 0; }
   .cal-event .ev-actions .iact .iact-tile { width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--chk-bd); background: var(--card); color: var(--sched-time); display: flex; align-items: center; justify-content: center; }
@@ -1157,7 +1162,7 @@
 
   /* v24-8: 일정 카드 [✎][×][☐] 3버튼이 카드 테두리 밖으로 나오지 않게 카드 안쪽에 쏙 — 타일 24×24 · 라운드 7px · 시각 간격 4px · 터치 높이 44px 유지(래퍼 폭 28px) · 카드 오른쪽 여백 8px */
   .sched-card.manage, .sched-card:not(.manage), .cal-event { padding-right: 8px; }
-  .sched-card .sched-actions, .cal-event .ev-actions { margin-right: 0; gap: 4px; }
+  .sched-card .sched-actions, .cal-event .ev-actions { margin-right: 0; gap: 0; }
   .sched-card.manage .sched-actions .iact, .sched-card:not(.manage) .sched-actions .iact, .cal-event .ev-actions .iact { width: 28px; height: 44px; border-radius: 9px; }
   .sched-card.manage .sched-actions .chk-btn, .sched-card:not(.manage) .sched-actions .chk-btn, .cal-event .ev-actions .chk-btn { width: 28px; height: 44px; }
   .sched-card.manage .sched-actions .iact .iact-tile, .sched-card:not(.manage) .sched-actions .iact .iact-tile, .cal-event .ev-actions .iact .iact-tile,
@@ -2224,11 +2229,12 @@
       ? '<button type="button" class="ev-toggle" data-act="ev-detail" data-key="' + esc(ev._key) + '" aria-expanded="' + (evOpen ? 'true' : 'false') + '" aria-controls="' + esc(memoId) + '" aria-label="' + esc(evName) + ' 메모 ' + (evOpen ? '접기' : '펼치기') + '"><span class="ev-title">' + esc(ev.title || '') + '</span><span class="ev-chev" aria-hidden="true">' + chevSVG() + '</span></button>'
       : '<div class="ev-title">' + esc(ev.title || '') + '</div>';
     return '<div class="cal-event' + (evDone ? ' done' : '') + (evOpen ? ' open' : '') + '" data-key="' + esc(ev._key) + '" data-date="' + esc(ev._key.slice(7, 17)) + '">'
+      + '<button type="button" class="ev-chk' + (evDone ? ' on' : '') + '" data-act="ev-toggle" data-key="' + esc(ev._key) + '" aria-pressed="' + evDone + '" aria-label="' + esc(evName) + ' 완료 체크"><i aria-hidden="true">' + checkSVG() + '</i></button>'
       + (ev.time ? '<span class="time-pill ev-time">' + esc(ev.time) + '</span>' : '')
       + '<div class="ev-main">' + titleHtml
       + (ev.memo ? '<div class="ev-memo" id="' + esc(memoId) + '">' + esc(ev.memo) + '</div>' : '')
       + '</div>'
-      + '<div class="ev-actions"><button class="iact" data-act="cal-edit" data-key="' + esc(ev._key) + '" aria-label="' + esc(evName) + ' 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button><button class="iact danger" data-act="cal-del" data-key="' + esc(ev._key) + '" aria-label="' + esc(evName) + ' 삭제"><i class="iact-tile" aria-hidden="true">' + xSVG() + '</i></button><button class="chk-btn ' + (evDone ? 'on' : '') + '" data-act="ev-toggle" data-key="' + esc(ev._key) + '" aria-pressed="' + evDone + '" aria-label="' + esc(evName) + ' 완료 체크"><i aria-hidden="true">' + checkSVG() + '</i></button></div>'
+      + '<div class="ev-actions"><button class="iact" data-act="cal-edit" data-key="' + esc(ev._key) + '" aria-label="' + esc(evName) + ' 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button><button class="iact danger" data-act="cal-del" data-key="' + esc(ev._key) + '" aria-label="' + esc(evName) + ' 삭제"><i class="iact-tile" aria-hidden="true">' + xSVG() + '</i></button></div>'
       + '</div>';
   }
   function panelTodayHtml(){
