@@ -354,42 +354,47 @@
   .icon-btn:active { transform: scale(.95); }
   .icon-btn svg { width: 22px; height: 22px; display: block; }
 
-  /* 히어로 (모든 표정·미리보기에서 박스 높이 고정) — v9: 세로 슬림화(상태 문구는 말풍선으로 이동) */
-  /* v17: 히어로 단순화 — 마감 시간/카운트다운 문구 삭제, 진행 막대 + 그 아래 '오늘 할일 완료 X/Y' */
+  /* v45: 맨 위 히어로 2개 박스 분리 — 날짜·완료현황 박스 / 고양이·말풍선 박스 (카드 간격 14px = 아래 카드들과 동일) */
   .hero {
-    background: var(--hero-bg);
-    border-radius: 24px;
-    padding: 8px 18px 8px;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
     margin-bottom: 14px;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     height: auto;
   }
-  .hero.stage-urgent, .hero.stage-panic { background: var(--rose-hero); }
-  /* v18: 히어로 박스 높이 자동 유동(height: auto) — 내용에 맞춰 늘고 줄어듦 */
-  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: auto; position: relative; }
-  .hero-left { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 2px 0 4px; }
+  .hero.stage-urgent, .hero.stage-panic { background: transparent; }
+  .hero-split { display: flex; align-items: stretch; gap: 14px; }
+  .hero-box { background: var(--hero-bg); border-radius: 22px; min-width: 0; position: relative; }
+  .hero.stage-urgent .hero-box, .hero.stage-panic .hero-box { background: var(--rose-hero); }
+  .hero-left-box { flex: 1 1 0; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 10px 12px 10px; gap: 8px; }
+  .hero-right-box { flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; padding: 6px 6px 6px 10px; gap: 0; overflow: hidden; }
   /* v9: 날짜 알약만 남긴 슬림 슬롯(28px) — 표정이 바뀌어도 배지 y좌표 0px 고정 */
   .date-row { display: flex; align-items: center; justify-content: flex-start; height: 28px; min-height: 28px; margin-bottom: 2px; }
-  .date-pill { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; background: #FFFFFF; color: var(--pill-fg); font-size: 14px; font-weight: 400; padding: 3px 10px; line-height: 1.35; border-radius: 999px; border: 1.5px solid rgba(34, 52, 79, .14); box-shadow: 0 1px 2px rgb(34 52 79 / .05); white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; }
+  .date-pill { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; background: #FFFFFF; color: var(--pill-fg); font-size: 13.5px; font-weight: 400; padding: 3px 9px; line-height: 1.35; border-radius: 999px; border: 1.5px solid rgba(34, 52, 79, .14); box-shadow: 0 1px 2px rgb(34 52 79 / .05); white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; }
   .date-pill.urgent { background: var(--rose-pill-bg); color: var(--rose-pill-fg); border-color: rgba(166, 50, 50, .32); }
-  /* v10: 손그림 타원 말풍선(SVG) — 고양이 얼굴 윤곽선(#3C2F26)과 같은 펜슬 질감, 오른쪽 꼬리는 고양이 얼굴을 향함 · 5단계 고정 크기 */
-  /* v18 / v41-2 / v42: 말풍선 확대(108×68) + 진한 회색 테두리(#4B5563) + 넉넉한 안쪽 여백·줄간격 + 오른쪽 정렬 */
-  .cat-bubble { position: absolute; right: 106px; top: -6px; width: 108px; height: 68px; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+  /* v45: 말풍선은 오른쪽 고양이 박스 안 왼쪽에 자연스럽게 배치 + 살짝 안쪽 배치 */
+  .cat-bubble { position: relative; width: 102px; height: 64px; flex: 0 0 auto; pointer-events: none; display: flex; align-items: center; justify-content: center; align-self: flex-start; margin-top: 2px; margin-right: -4px; }
   .cat-bubble .bubble-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
   .cat-bubble .bubble-fill { fill: #FFFDF9; }
   .cat-bubble .bubble-line, .cat-bubble .bubble-tail { fill: none; stroke: #4B5563; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .cat-bubble .bubble-ink { fill: none; stroke: #4B5563; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .22; }
-  .cat-bubble span { position: relative; display: block; max-width: 100%; font-size: 11.5px; font-weight: 800; line-height: 1.42; color: #374151; text-align: center; white-space: pre; word-break: keep-all; padding: 2px 17px 2px 11px; }
+  .cat-bubble span { position: relative; display: block; max-width: 100%; font-size: 11px; font-weight: 800; line-height: 1.42; color: #374151; text-align: center; white-space: pre; word-break: keep-all; padding: 2px 15px 2px 10px; }
   @media (max-width: 374px) {
-    .cat-bubble { right: 102px; top: -5px; width: 96px; height: 62px; }
-    .cat-bubble span { font-size: 10.5px; line-height: 1.38; letter-spacing: -.3px; padding: 2px 14px 2px 9px; }
+    .hero-split { gap: 10px; }
+    .hero-left-box { padding: 9px 10px; }
+    .hero-right-box { padding: 5px 4px 5px 8px; }
+    .cat-bubble { width: 88px; height: 58px; margin-right: -4px; }
+    .cat-bubble span { font-size: 10px; line-height: 1.38; letter-spacing: -.3px; padding: 2px 13px 2px 8px; }
+    .cat-col { width: 96px; }
+    .cat-wrap { width: 96px; }
   }
   .pv-tag { position: absolute; top: 5px; right: 14px; display: inline-block; background: var(--card); color: var(--pill-fg); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
   /* v17: 히어로 진행 막대(끝이 둥근 #heroBar) + 그 바로 아래 줄 '오늘 할일 완료 X/Y' */
   .hero-prog { display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
-  /* v18: 진행 막대 길이를 절반(50%)으로 줄이고 왼쪽 정렬 — 바로 아래 '오늘 할일 완료 X/Y' 문구와 왼쪽선 맞춤 */
-  .hero-bar { flex: 0 0 auto; min-width: 0; align-self: flex-start; width: 50%; height: 9px; border-radius: 999px; background: var(--card); border: 1px solid rgba(34, 52, 79, .14); overflow: hidden; }
+  /* v45: 분리된 왼쪽 박스 안에서 진행 막대 가로 100% 깔끔하게 채움 */
+  .hero-bar { flex: 0 0 auto; min-width: 0; align-self: stretch; width: 100%; height: 9px; border-radius: 999px; background: var(--card); border: 1px solid rgba(34, 52, 79, .14); overflow: hidden; }
   .hero-bar > i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--navy); transition: width .28s ease; }
   .hero.stage-urgent .hero-bar > i, .hero.stage-panic .hero-bar > i { background: var(--rose-big); }
   .hero.stage-done .hero-bar > i { background: var(--done-big); }
@@ -397,8 +402,8 @@
   .stage-urgent .hero-prog-txt, .stage-panic .hero-prog-txt { color: var(--rose-meta); }
   .hero-prog-txt b { font-weight: 900; color: var(--hero-meta-b); }
   .stage-urgent .hero-prog-txt b, .stage-panic .hero-prog-txt b { color: var(--rose-meta-b); }
-  .cat-col { width: 122px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; margin-right: -10px; }
-  .cat-wrap { width: 122px; min-height: 44px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 20px; cursor: pointer; }
+  .cat-col { width: 108px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; margin-right: 0; }
+  .cat-wrap { width: 108px; min-height: 44px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 20px; cursor: pointer; }
   .cat-wrap svg { width: 100%; height: auto; display: block; }
   .catname { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 13.5px; font-weight: 400; line-height: 1.2; color: var(--hero-ink); max-width: 122px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
   .cat-wrap:active { transform: scale(.96); }
@@ -2106,20 +2111,23 @@
     const catNameHtml = state.catName ? '<div class="catname" id="heroCatName">' + esc(state.catName) + '</div>' : '';
     $('#heroCard').innerHTML = '<div class="hero stage-' + info.stage + '" id="hero">'
       + pvTag
-      + '<div class="hero-top">'
-      +   '<div class="cat-bubble" id="heroBubble" role="status">'
-      +   '<svg class="bubble-svg" viewBox="0 0 100 52" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
-      +     '<path class="bubble-fill" d="M91.6 19.8 C90 10.2 69 3.4 48 3.4 C26.5 3.4 4.6 10.4 4.2 26 C3.8 41.4 26.5 48.6 48 48.6 C68.5 48.6 86.4 44.2 90.4 36.2 C92.2 34.6 96.6 32.8 99.2 30.8 C96.8 28.4 93.4 24.4 91.6 19.8 Z"/>'
-      +     '<path class="bubble-line" vector-effect="non-scaling-stroke" d="M91.6 19.8 C90 10.2 69 3.4 48 3.4 C26.5 3.4 4.6 10.4 4.2 26 C3.8 41.4 26.5 48.6 48 48.6 C68.5 48.6 86.4 44.2 90.4 36.2"/>'
-      +     '<path class="bubble-tail" vector-effect="non-scaling-stroke" d="M90.4 36.2 C92.2 34.6 96.6 32.8 99.2 30.8 C96.8 28.4 93.4 24.4 91.6 19.8"/>'
-      +     '<path class="bubble-ink" vector-effect="non-scaling-stroke" d="M7.6 21.6 C10.2 12.4 28.6 6.2 47.4 6.0 C62.4 5.9 77.6 9.2 85.6 14.4"/>'
-      +   '</svg>'
-      +   '<span id="heroStatus">' + esc(info.customBubble ? formatBubbleText(info.status) : info.status) + '</span></div>'
-      +   '<div class="hero-left">'
-      +   '<div class="date-row"><span class="' + pillCls + '" id="heroBadge"><span id="pillText">' + esc(info.pill) + '</span></span></div>'
-      +   '<div class="hero-prog"><div class="hero-bar" id="heroBar" role="progressbar" aria-label="오늘 할일 완료율" aria-valuemin="0" aria-valuemax="' + Math.max(1, info.totalCount) + '" aria-valuenow="' + info.doneCount + '"><i id="heroBarFill" style="width:' + heroPct(info) + '%"></i></div>'
-      +   '<span class="hero-prog-txt" id="metaSub">' + info.meta2Html + '</span></div></div>'
-      +   '<div class="cat-col"><button type="button" class="cat-wrap" id="heroCat" role="button" data-act="settings-open" data-mode="cat" aria-label="설정 열기 (고양이 표정 미리보기·테마)" title="톡톡 누르면 설정이 열려요">' + catFaceSVG(state.cat, info.stage, holidayDecorFor(ymd(new Date()))) + '</button>' + catNameHtml + '</div>'
+      + '<div class="hero-split">'
+      +   '<div class="hero-box hero-left-box">'
+      +     '<div class="date-row"><span class="' + pillCls + '" id="heroBadge"><span id="pillText">' + esc(info.pill) + '</span></span></div>'
+      +     '<div class="hero-prog"><div class="hero-bar" id="heroBar" role="progressbar" aria-label="오늘 할일 완료율" aria-valuemin="0" aria-valuemax="' + Math.max(1, info.totalCount) + '" aria-valuenow="' + info.doneCount + '"><i id="heroBarFill" style="width:' + heroPct(info) + '%"></i></div>'
+      +     '<span class="hero-prog-txt" id="metaSub">' + info.meta2Html + '</span></div>'
+      +   '</div>'
+      +   '<div class="hero-box hero-right-box">'
+      +     '<div class="cat-bubble" id="heroBubble" role="status">'
+      +     '<svg class="bubble-svg" viewBox="0 0 100 52" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+      +       '<path class="bubble-fill" d="M91.6 19.8 C90 10.2 69 3.4 48 3.4 C26.5 3.4 4.6 10.4 4.2 26 C3.8 41.4 26.5 48.6 48 48.6 C68.5 48.6 86.4 44.2 90.4 36.2 C92.2 34.6 96.6 32.8 99.2 30.8 C96.8 28.4 93.4 24.4 91.6 19.8 Z"/>'
+      +       '<path class="bubble-line" vector-effect="non-scaling-stroke" d="M91.6 19.8 C90 10.2 69 3.4 48 3.4 C26.5 3.4 4.6 10.4 4.2 26 C3.8 41.4 26.5 48.6 48 48.6 C68.5 48.6 86.4 44.2 90.4 36.2"/>'
+      +       '<path class="bubble-tail" vector-effect="non-scaling-stroke" d="M90.4 36.2 C92.2 34.6 96.6 32.8 99.2 30.8 C96.8 28.4 93.4 24.4 91.6 19.8"/>'
+      +       '<path class="bubble-ink" vector-effect="non-scaling-stroke" d="M7.6 21.6 C10.2 12.4 28.6 6.2 47.4 6.0 C62.4 5.9 77.6 9.2 85.6 14.4"/>'
+      +     '</svg>'
+      +     '<span id="heroStatus">' + esc(info.customBubble ? formatBubbleText(info.status) : info.status) + '</span></div>'
+      +     '<div class="cat-col"><button type="button" class="cat-wrap" id="heroCat" role="button" data-act="settings-open" data-mode="cat" aria-label="설정 열기 (고양이 표정 미리보기·테마)" title="톡톡 누르면 설정이 열려요">' + catFaceSVG(state.cat, info.stage, holidayDecorFor(ymd(new Date()))) + '</button>' + catNameHtml + '</div>'
+      +   '</div>'
       + '</div>'
       + '</div>';
   }
