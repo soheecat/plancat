@@ -1611,13 +1611,23 @@
   function schedOn(dateStr, dow){ return state.sched.filter(s => s.days.indexOf(dow) >= 0 && inPeriod(s, dateStr) && !isSkipped(dateStr, s.id)).sort(byStart); }
   function catNameFromLS(){ const v = LS.get('sp_cat_name'); return v ? String(v).trim().slice(0, 12) : ''; }
   function bubbleTextFromLS(){ const v = LS.get('sp_bubble_text'); return v ? String(v).trim().slice(0, 10) : ''; }
-  /* v41-2: 말풍선 문구 줄바꿈 — 6자 이하 가운데 1줄 · 7자 이상은 반으로 나눠 균형 있게 2줄 */
+  /* v41-2 / v44: 말풍선 문구 시각 폭 기준 자동 줄바꿈 — 한글 1칸 / ASCII·문장부호 0.55칸 계산, 7.2칸 이하는 가운데 1줄 · 초과 시 반반 2줄 */
+  function bubbleCharWidth(ch){
+    const cp = ch.codePointAt(0) || 0;
+    return cp <= 0x7f ? 0.55 : 1;
+  }
   function formatBubbleText(raw){
     const s = String(raw || '').trim();
     if (!s || s.indexOf('\n') >= 0) return s;
     const chars = Array.from(s);
-    if (chars.length < 7) return s;
-    const mid = Math.ceil(chars.length / 2);
+    const totalW = chars.reduce(function(sum, ch){ return sum + bubbleCharWidth(ch); }, 0);
+    if (totalW <= 7.2) return s;
+    let acc = 0, mid = Math.ceil(chars.length / 2);
+    for (let i = 0; i < chars.length; i++){
+      acc += bubbleCharWidth(chars[i]);
+      if (acc >= totalW / 2){ mid = i + 1; break; }
+    }
+    mid = Math.max(1, Math.min(chars.length - 1, mid));
     return chars.slice(0, mid).join('') + '\n' + chars.slice(mid).join('');
   }
   function loadTodoOrder(){
