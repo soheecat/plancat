@@ -374,16 +374,16 @@
   .date-pill { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; background: #FFFFFF; color: var(--pill-fg); font-size: 14px; font-weight: 400; padding: 3px 10px; line-height: 1.35; border-radius: 999px; border: 1.5px solid rgba(34, 52, 79, .14); box-shadow: 0 1px 2px rgb(34 52 79 / .05); white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; }
   .date-pill.urgent { background: var(--rose-pill-bg); color: var(--rose-pill-fg); border-color: rgba(166, 50, 50, .32); }
   /* v10: 손그림 타원 말풍선(SVG) — 고양이 얼굴 윤곽선(#3C2F26)과 같은 펜슬 질감, 오른쪽 꼬리는 고양이 얼굴을 향함 · 5단계 고정 크기 */
-  /* v18: 말풍선 축소 + 정원에 가깝게 (86×46 → 70×58) */
-  .cat-bubble { position: absolute; right: 118px; top: -4px; width: 70px; height: 58px; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+  /* v18 / v41-2: 말풍선 살짝 확대(96×62) + 테두리 안쪽 안전 여백 확보 + 7자 이상 2줄 자동 분할 */
+  .cat-bubble { position: absolute; right: 112px; top: -6px; width: 96px; height: 62px; pointer-events: none; display: flex; align-items: center; justify-content: center; }
   .cat-bubble .bubble-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
   .cat-bubble .bubble-fill { fill: #FFFDF9; }
   .cat-bubble .bubble-line, .cat-bubble .bubble-tail { fill: none; stroke: #3C2F26; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .cat-bubble .bubble-ink { fill: none; stroke: #3C2F26; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .3; }
-  .cat-bubble span { position: relative; display: block; font-size: 11px; font-weight: 800; line-height: 1.22; color: #3C2F26; text-align: center; white-space: pre-line; word-break: keep-all; padding: 0 8px 0 2px; }
+  .cat-bubble span { position: relative; display: block; max-width: 100%; font-size: 10.5px; font-weight: 800; line-height: 1.24; color: #3C2F26; text-align: center; white-space: pre-line; word-break: break-all; overflow-wrap: anywhere; padding: 0 13px 0 7px; }
   @media (max-width: 374px) {
-    .cat-bubble { top: -4px; width: 66px; height: 54px; }
-    .cat-bubble span { font-size: 10.5px; letter-spacing: -.3px; padding: 0 7px 0 1px; }
+    .cat-bubble { right: 108px; top: -5px; width: 84px; height: 56px; }
+    .cat-bubble span { font-size: 9.8px; letter-spacing: -.3px; padding: 0 11px 0 6px; }
   }
   .pv-tag { position: absolute; top: 5px; right: 14px; display: inline-block; background: var(--card); color: var(--pill-fg); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
   /* v17: 히어로 진행 막대(끝이 둥근 #heroBar) + 그 바로 아래 줄 '오늘 할일 완료 X/Y' */
@@ -1008,7 +1008,8 @@
   /* v40-3: 말풍선 입력 라벨을 다른 설정 헤드(.set-h)와 동일한 Jua 폰트로 통일 */
   .bubble-field .flabel { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14.5px; font-weight: 400; color: var(--quiet); }
   .bubble-field .flabel .fhint { font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; }
-  .inp.cat-bubble-inp { width: 100%; height: 38px; min-height: 38px; padding: 0 11px; border-radius: 11px; font-size: 14px; }
+  /* v41-1: 말풍선 입력창 길이 1/3 축소(100% → 66%) */
+  .inp.cat-bubble-inp { width: 66%; min-width: 170px; max-width: 100%; height: 38px; min-height: 38px; padding: 0 11px; border-radius: 11px; font-size: 14px; }
   .todo-item { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .todo-item.dragging { opacity: .88; background: var(--card); border-radius: 12px; box-shadow: 0 8px 22px rgb(34 52 79 / .22); z-index: 30; transform: scale(1.015); transition: none; touch-action: none; }
   body.todo-dragging { touch-action: none; overscroll-behavior: contain; }
@@ -1610,6 +1611,15 @@
   function schedOn(dateStr, dow){ return state.sched.filter(s => s.days.indexOf(dow) >= 0 && inPeriod(s, dateStr) && !isSkipped(dateStr, s.id)).sort(byStart); }
   function catNameFromLS(){ const v = LS.get('sp_cat_name'); return v ? String(v).trim().slice(0, 12) : ''; }
   function bubbleTextFromLS(){ const v = LS.get('sp_bubble_text'); return v ? String(v).trim().slice(0, 10) : ''; }
+  /* v41-2: 말풍선 문구 줄바꿈 — 6자 이하 가운데 1줄 · 7자 이상은 반으로 나눠 균형 있게 2줄 */
+  function formatBubbleText(raw){
+    const s = String(raw || '').trim();
+    if (!s || s.indexOf('\n') >= 0) return s;
+    const chars = Array.from(s);
+    if (chars.length < 7) return s;
+    const mid = Math.ceil(chars.length / 2);
+    return chars.slice(0, mid).join('') + '\n' + chars.slice(mid).join('');
+  }
   function loadTodoOrder(){
     const raw = LS.get('sp_todo_order');
     if (!raw) return {};
@@ -2055,22 +2065,22 @@
     }
     const undone = items.filter(x => !x.done);
     const undoneDue = undone.filter(x => x.due).sort((a, b) => a.due - b.due);
-    /* v25-2 / v37-3: 사용자 말풍선 문구(sp_bubble_text) 최우선 → 없으면 공휴일 인사 → 없으면 단계별 기본 문구 */
+    /* v25-2 / v37-3 / v41-2: 사용자 말풍선 문구(sp_bubble_text) 최우선 → 없으면 공휴일 인사 → 없으면 단계별 기본 문구 */
     const customBubble = state.bubbleText ? String(state.bubbleText).trim() : '';
     const hGreet = holidayGreetFor(dateStr);
     if (undoneDue.length){
       const stage = stageFromMs(undoneDue[0].due.getTime() - now.getTime());
       const late = (stage === 'urgent' || stage === 'panic');
       const pill = stage === 'urgent' ? '할일 마감 임박!' : stage === 'panic' ? '마감 시간 지남!' : dateLabel;
-      return Object.assign(base, { preview: false, stage: stage, pill: pill, pillUrgent: late, status: customBubble || hGreet || STAGE_MSG[stage] });
+      return Object.assign(base, { preview: false, stage: stage, pill: pill, pillUrgent: late, status: customBubble || hGreet || STAGE_MSG[stage], customBubble: !!customBubble });
     }
     if (undone.length){
-      return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: customBubble || hGreet || STAGE_MSG.relax });
+      return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: customBubble || hGreet || STAGE_MSG.relax, customBubble: !!customBubble });
     }
     if (items.length){
-      return Object.assign(base, { preview: false, stage: 'done', pill: dateLabel, pillUrgent: false, status: customBubble || hGreet || STAGE_MSG.done });
+      return Object.assign(base, { preview: false, stage: 'done', pill: dateLabel, pillUrgent: false, status: customBubble || hGreet || STAGE_MSG.done, customBubble: !!customBubble });
     }
-    return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: customBubble || hGreet || STAGE_MSG.relax });
+    return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: customBubble || hGreet || STAGE_MSG.relax, customBubble: !!customBubble });
   }
 
   /* v16: 히어로 진행 막대 채움 비율(0~100) */
@@ -2094,7 +2104,7 @@
       +     '<path class="bubble-tail" vector-effect="non-scaling-stroke" d="M90.4 36.2 C92.2 34.6 96.6 32.8 99.2 30.8 C96.8 28.4 93.4 24.4 91.6 19.8"/>'
       +     '<path class="bubble-ink" vector-effect="non-scaling-stroke" d="M7.6 21.6 C10.2 12.4 28.6 6.2 47.4 6.0 C62.4 5.9 77.6 9.2 85.6 14.4"/>'
       +   '</svg>'
-      +   '<span id="heroStatus">' + esc(info.status) + '</span></div>'
+      +   '<span id="heroStatus">' + esc(info.customBubble ? formatBubbleText(info.status) : info.status) + '</span></div>'
       +   '<div class="hero-left">'
       +   '<div class="date-row"><span class="' + pillCls + '" id="heroBadge"><span id="pillText">' + esc(info.pill) + '</span></span></div>'
       +   '<div class="hero-prog"><div class="hero-bar" id="heroBar" role="progressbar" aria-label="오늘 할일 완료율" aria-valuemin="0" aria-valuemax="' + Math.max(1, info.totalCount) + '" aria-valuenow="' + info.doneCount + '"><i id="heroBarFill" style="width:' + heroPct(info) + '%"></i></div>'
@@ -3763,7 +3773,11 @@
       renderHero();
     }
     if (e.target && e.target.id === 'fCatBubble'){
-      const v = (e.target.value || '').trim().slice(0, 10);
+      const raw = e.target.value || '';
+      const chars = Array.from(raw);
+      const clamped = chars.length > 10 ? chars.slice(0, 10).join('') : raw;
+      if (!e.isComposing && chars.length > 10) e.target.value = clamped;
+      const v = clamped.trim();
       state.bubbleText = v;
       if (v) LS.set('sp_bubble_text', v); else LS.del('sp_bubble_text');
       renderHero();
@@ -3832,6 +3846,17 @@
     if (e.key !== 'Escape') return;
     if (!$('#sheet').hidden) closeSheet();
     else if (!$('#settingsModal').hidden) closeSettings();
+  });
+  document.addEventListener('compositionend', function(e){
+    if (e.target && e.target.id === 'fCatBubble'){
+      const chars = Array.from(e.target.value || '');
+      const clamped = chars.length > 10 ? chars.slice(0, 10).join('') : (e.target.value || '');
+      if (chars.length > 10) e.target.value = clamped;
+      const v = clamped.trim();
+      state.bubbleText = v;
+      if (v) LS.set('sp_bubble_text', v); else LS.del('sp_bubble_text');
+      renderHero();
+    }
   });
   $('#sheetScrim').addEventListener('click', closeSheet);
   $('#settingsModal').addEventListener('click', function(e){ if (e.target === this) closeSettings(); });
