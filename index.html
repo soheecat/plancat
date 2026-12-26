@@ -881,6 +881,9 @@
   .ta { resize: vertical; min-height: 60px; line-height: 1.4; }
   /* v35: 해당일 일정 시트 — 일정 이름·시간·기한 버튼·메모 모두 36px 한 줄 높이 통일 + 일정 이름 반 폭 + 기한 오른쪽 간격 확보 */
   .inp.cal-title-inp { width: 50%; min-width: 140px; max-width: 100%; height: 36px; min-height: 36px; padding: 0 11px; border-radius: 11px; font-size: 14px; }
+  /* v73: 학원 일정 추가/수정 입력창 높이를 일정 탭(36px·라운드 11px)과 동일하게 통일 */
+  #fName.inp, #fStart.inp, #fEnd.inp { height: 36px; min-height: 36px; padding: 0 11px; border-radius: 11px; font-size: 14px; }
+  #fHw.inp { min-height: 36px; padding: 7px 11px; border-radius: 11px; font-size: 14px; line-height: 1.4; }
   .cal-time-row { display: grid; grid-template-columns: minmax(112px, 1fr) minmax(0, 1.5fr); gap: 18px; align-items: start; }
   .inp.cal-time-inp { width: 100%; min-width: 0; height: 36px; min-height: 36px; padding: 0 8px; border-radius: 11px; font-size: 13.5px; }
   .ev-slot-row { display: flex; flex-wrap: nowrap; gap: 4px; align-items: center; height: 36px; min-height: 36px; }
@@ -972,14 +975,14 @@
   .due-extra .inp { width: auto; flex: 1 1 auto; max-width: 160px; }
   /* v14: 학원 일정 적용 기간(선택) — 시작일/끝일 버튼 + 시트 안 작은 미니 캘린더 */
   .period-row { display: flex; align-items: center; gap: 6px; }
-  .period-btn { flex: 1 1 0; min-width: 0; min-height: 46px; border-radius: 13px; border: 1.5px solid var(--input-bd); background: var(--card); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 8px; }
+  .period-btn { flex: 1 1 0; min-width: 0; height: 36px; min-height: 36px; border-radius: 11px; border: 1.5px solid var(--input-bd); background: var(--card); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 8px; }
   .period-btn .period-k { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--quiet); }
   .period-btn .period-v { flex: 0 1 auto; min-width: 0; font-size: 13px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .period-btn[aria-expanded="true"] { border-color: var(--navy); box-shadow: 0 0 0 2px var(--pill-bg); }
   .period-btn[aria-expanded="true"] .period-k { color: var(--pill-fg); }
   .period-btn:active { transform: scale(.98); }
   .period-tilde { flex: 0 0 auto; font-size: 15px; font-weight: 800; color: var(--quiet); }
-  .period-clear { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: var(--chip-bg); color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; }
+  .period-clear { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 11px; background: var(--chip-bg); color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; }
   .period-clear svg { width: 16px; height: 16px; display: block; }
   .period-clear:active { transform: scale(.94); }
   .period-err { margin: 2px 2px 0; font-size: 12px; font-weight: 800; color: var(--red-fg); }
