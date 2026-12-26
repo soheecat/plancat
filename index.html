@@ -1088,7 +1088,7 @@
   .wish-list { display: flex; flex-direction: column; }
   .wish-item { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 2px 0; height: auto; }
   .wish-item::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; border-bottom: 1.5px solid var(--memo-line); pointer-events: none; }
-  .wish-main { flex: 1 1 auto; min-width: 0; padding: 4px 0 4px 4px; }
+  .wish-main { flex: 1 1 auto; min-width: 0; padding: 4px 0 4px 0; }
   /* v48: 위시리스트 메모를 날짜 옆 같은 줄로 이동 + 진한 회색(#4B5563)으로 제목과 구별 */
   .wish-line { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; }
   .wish-name { flex: 0 0 auto; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; white-space: nowrap; }
@@ -1096,7 +1096,7 @@
   .wish-memo { flex: 1 1 auto; min-width: 0; margin-top: 0; font-size: 12.5px; font-weight: 600; color: #4B5563; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wish-item.done .wish-name, .wish-item.done .wish-memo { text-decoration: line-through; opacity: .52; }
   .wish-item.done .wish-date { opacity: .55; }
-  .wish-chk { width: 32px; height: 44px; flex: 0 0 32px; display: inline-flex; align-items: center; justify-content: flex-start; padding: 0; background: transparent; cursor: pointer; }
+  .wish-chk { width: 26px; height: 44px; flex: 0 0 26px; display: inline-flex; align-items: center; justify-content: flex-start; padding: 0; background: transparent; cursor: pointer; }
   .wish-chk i { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--chk-bd); background: var(--card); display: flex; align-items: center; justify-content: center; color: #FFFFFF; }
   .wish-chk i svg { width: 13px; height: 13px; opacity: 0; display: block; }
   .wish-chk[aria-checked="true"] i { background: var(--navy); border-color: var(--navy); }
@@ -3107,7 +3107,7 @@
     state.sheet = { type: 'wish', id: id || null };
     const moveHtml = id
       ? '<div class="wish-move-wrap" id="wishMoveWrap"' + (d.date ? '' : ' hidden') + '>'
-        + '<button type="button" class="btn wish-move-btn" id="btnWishMove" data-act="wish-move">캘린더로 이동(연동)</button>'
+        + '<button type="button" class="btn wish-move-btn" id="btnWishMove" data-act="wish-move">캘린더로 이동(연동)및 저장</button>'
         + '<p class="hint">날짜를 정하고 누르면 그 날의 캘린더 일정으로 옮겨요. 오늘 날짜면 오늘의 할일에도 함께 보여요.</p></div>'
       : '';
     const body = ''
