@@ -993,9 +993,9 @@
   .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
   .modal-head h2 { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 22px; font-weight: 400; color: var(--ink); }
   .set-h { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14.5px; font-weight: 400; color: var(--quiet); margin: 12px 2px 6px; }
-  /* v37-1/2/3: 고양이 설정 테마 4개 1줄 슬림화 + 이름 반폭·높이 축소 + 말풍선 입력 + 오늘의 할일 드래그 정렬 + 오늘 일정 간격 축소 */
-  .theme-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-  .theme-btn { min-height: 38px; border-radius: 11px; background: var(--chip-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 2px; }
+  /* v40-1: 테마 색 옵션 박스 가로 폭 최소화 */
+  .theme-grid { display: flex; flex-wrap: nowrap; gap: 6px; justify-content: flex-start; }
+  .theme-btn { flex: 0 0 auto; min-width: 56px; min-height: 36px; border-radius: 11px; background: var(--chip-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 8px; }
   .theme-btn.on { box-shadow: inset 0 0 0 2px var(--navy); background: var(--pill-bg); }
   .theme-sw { width: 28px; height: 14px; border-radius: 5px; display: flex; overflow: hidden; border: 1px solid var(--line); flex: 0 0 auto; }
   .theme-sw i { flex: 1 1 0; display: block; }
@@ -1005,12 +1005,16 @@
   .theme-btn.on .theme-name em { color: var(--pill-fg); }
   .inp.cat-name-inp { width: 50%; min-width: 140px; max-width: 100%; height: 34px; min-height: 34px; padding: 0 10px; border-radius: 10px; font-size: 13.5px; }
   .bubble-field { margin-top: 8px; }
+  /* v40-3: 말풍선 입력 라벨을 다른 설정 헤드(.set-h)와 동일한 Jua 폰트로 통일 */
+  .bubble-field .flabel { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14.5px; font-weight: 400; color: var(--quiet); }
+  .bubble-field .flabel .fhint { font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; }
   .inp.cat-bubble-inp { width: 100%; height: 38px; min-height: 38px; padding: 0 11px; border-radius: 11px; font-size: 14px; }
   .todo-item { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .todo-item.dragging { opacity: .88; background: var(--card); border-radius: 12px; box-shadow: 0 8px 22px rgb(34 52 79 / .22); z-index: 30; transform: scale(1.015); transition: none; touch-action: none; }
   body.todo-dragging { touch-action: none; overscroll-behavior: contain; }
-  /* v39-1: 드래그 이동 기준선 진한 갈색 */
-  .todo-item.drag-over::before { content: ""; position: absolute; left: 4px; right: 4px; top: -1.5px; height: 3px; border-radius: 99px; background: #5C3A21; pointer-events: none; z-index: 10; }
+  /* v39-1 / v40-4: 드래그 이동 기준선(진한 갈색) — 대상 줄 위(before) · 아래(after) 모두 표시 */
+  .todo-item.drag-over-before::before { content: ""; position: absolute; left: 4px; right: 4px; top: -1.5px; height: 3px; border-radius: 99px; background: #5C3A21; pointer-events: none; z-index: 10; }
+  .todo-item.drag-over-after::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: -1.5px; height: 3px; border-radius: 99px; background: #5C3A21; pointer-events: none; z-index: 10; }
   .slot-group.drag-slot-over .slot-head { background: var(--pill-bg); border-radius: 8px; padding-left: 4px; padding-right: 4px; }
   #todaySchedList:empty { display: none; }
   .panel-head + #todayEvents { margin-top: 2px; }
@@ -1092,9 +1096,11 @@
   .due-toast .dt-close { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: var(--chip-bg); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
   .due-toast .dt-close:active { transform: scale(.94); }
   @keyframes dueToastIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
-  .notify-field { margin-top: 12px; padding: 0 2px; }
-  .notify-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
-  .notify-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 400; color: var(--ink); }
+  .notify-field { margin-top: 10px; padding: 0 2px; }
+  .notify-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; }
+  .notify-label-wrap { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex: 1 1 auto; flex-wrap: wrap; }
+  .notify-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14.5px; font-weight: 400; color: var(--quiet); flex: 0 0 auto; }
+  .notify-hint-inline { font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 11px; font-weight: 600; color: var(--faint); line-height: 1.25; }
   .notify-switch { flex: 0 0 auto; width: 56px; height: 44px; padding: 0; border-radius: 999px; background: transparent; display: inline-flex; align-items: center; justify-content: center; }
   .notify-track { position: relative; display: block; width: 52px; height: 30px; border-radius: 999px; background: var(--chip-bg); box-shadow: inset 0 0 0 1.5px var(--line); transition: background .18s ease; }
   .notify-knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px rgb(34 52 79 / .28); transition: transform .18s ease, background .18s ease; }
@@ -3158,9 +3164,8 @@
       + '<h3 class="set-h">고양이 친구</h3>'
       + '<div class="cat-grid" id="catGrid">' + CATS.map(c => '<button class="cat-btn ' + (state.cat === c.k ? 'on' : '') + '" data-act="set-cat" data-cat="' + c.k + '" aria-pressed="' + (state.cat === c.k) + '"><span class="cat-btn-img">' + catFaceSVG(c.k, 'relax') + '</span><span class="cat-btn-name">' + c.name + '</span></button>').join('') + '</div>'
       + '<div class="field catname-field"><label class="flabel" for="fCatName">고양이 이름 <span class="fhint">히어로 얼굴 아래에 작게 보여요 · 비우면 숨김</span></label><input id="fCatName" class="inp cat-name-inp" type="text" maxlength="12" placeholder="예: 냥냥이, 소희냥" value="' + esc(state.catName) + '"></div>'
-      /* v26-7: 마감 알림 ON/OFF 스위치 + 안내 1줄 (앱을 열어 둔 동안 15분·10분 전·정각에 알려 줘요) */
-      + '<div class="notify-field" id="notifyField"><div class="notify-row"><span class="notify-title" id="notifyTitle">마감 알림</span><button type="button" class="notify-switch" id="notifySwitch" role="switch" data-act="notify-toggle" aria-checked="' + (state.notifyOn ? 'true' : 'false') + '" aria-labelledby="notifyTitle"><i class="notify-track" aria-hidden="true"><i class="notify-knob" aria-hidden="true"></i></i></button></div>'
-      + '<p class="notify-hint" id="notifyHint">앱을 열어 둔 동안 15분·10분 전·정각에 알려 줘요</p></div>'
+      /* v26-7 / v40-2: 마감 알림 설명을 제목 옆으로 이동 + 문구 간소화 */
+      + '<div class="notify-field" id="notifyField"><div class="notify-row"><div class="notify-label-wrap"><span class="notify-title" id="notifyTitle">마감 알림</span><span class="notify-hint-inline" id="notifyHint">앱이 열린 동안 15분전, 10분전, 정각에 알림</span></div><button type="button" class="notify-switch" id="notifySwitch" role="switch" data-act="notify-toggle" aria-checked="' + (state.notifyOn ? 'true' : 'false') + '" aria-labelledby="notifyTitle"><i class="notify-track" aria-hidden="true"><i class="notify-knob" aria-hidden="true"></i></i></button></div></div>'
       /* v37-3: 마감 알림 아래 말풍선 입력 (전체 폭 · 최대 10자 제한으로 말풍선 테두리 넘침 방지) */
       + '<div class="field bubble-field"><label class="flabel" for="fCatBubble">말풍선 입력 <span class="fhint">최대 10자 · 비우면 기본 문구</span></label><input id="fCatBubble" class="inp cat-bubble-inp" type="text" maxlength="10" placeholder="예: 파이팅이다냥! (최대 10자)" value="' + esc(state.bubbleText || '') + '"></div>'
       /* v18: 고양이 이름 바로 아래 — 고양이 얼굴 표정 미리보기(5단계 칩 + 실제 얼굴 SVG) */
@@ -3834,9 +3839,10 @@
   /* v37-4 / v38: 오늘의 할일 길게 눌러 드래그 순서 변경 + 다른 시간대(오전/오후/자기전)로 옮기면 기한 자동 수정(Android 터치 스크롤 충돌 차단 + slotManual 보존) */
   (function initTodoDrag(){
     let timer = null, dragging = null, dragId = '', dragIsEv = false, dragKey = '', dragFromSlot = '', activePointerId = null;
-    let overRow = null, overSlotEl = null, startY = 0, active = false;
+    let overRow = null, overPos = 'before', overSlotEl = null, startY = 0, active = false;
     function clearMarks(){
-      if (overRow){ overRow.classList.remove('drag-over'); overRow = null; }
+      if (overRow){ overRow.classList.remove('drag-over-before', 'drag-over-after'); overRow = null; }
+      overPos = 'before';
       if (overSlotEl){ overSlotEl.classList.remove('drag-slot-over'); overSlotEl = null; }
     }
     function cleanup(){
@@ -3892,7 +3898,9 @@
       if (row && row !== dragging){
         const rg = row.closest('.slot-group');
         if (rg && rg.dataset.slot !== 'overdue'){
-          overRow = row; overRow.classList.add('drag-over');
+          const rr = row.getBoundingClientRect();
+          overPos = (y >= rr.top + rr.height / 2) ? 'after' : 'before';
+          overRow = row; overRow.classList.add(overPos === 'after' ? 'drag-over-after' : 'drag-over-before');
           overSlotEl = rg; overSlotEl.classList.add('drag-slot-over');
         }
         return;
@@ -3950,6 +3958,7 @@
     function onEnd(){
       if (!active || !dragging){ cleanup(); return; }
       const targetRow = overRow;
+      const targetPos = overPos;
       const targetGrp = overSlotEl;
       const movedId = dragId, movedIsEv = dragIsEv, movedKey = dragKey, fromSlot = dragFromSlot;
       const targetSlot = targetGrp ? targetGrp.dataset.slot : fromSlot;
@@ -3960,7 +3969,7 @@
         let insertIdx = filtered.length;
         if (targetRow && targetRow.dataset.id){
           const idx = filtered.indexOf(targetRow.dataset.id);
-          if (idx >= 0) insertIdx = idx;
+          if (idx >= 0) insertIdx = (targetPos === 'after') ? idx + 1 : idx;
         }
         filtered.splice(insertIdx, 0, movedId);
         const ord = Object.assign({}, state.todoOrder || {});
