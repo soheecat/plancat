@@ -831,6 +831,10 @@
   .sched-card:not(.manage) > .chk-btn { width: 26px; height: 34px; flex: 0 0 26px; justify-content: flex-start; padding: 0; }
   .sched-card:not(.manage) > .chk-btn i { width: 24px; height: 24px; border-radius: 7px; }
   .sched-card:not(.manage) > .chk-btn i svg { width: 13px; height: 13px; }
+  /* v75: 주간 일정 관리 카드 체크박스도 왼쪽 이동(24×24 · 라운드 7px 통일) */
+  .sched-card.manage .manage-top > .chk-btn { width: 26px; height: 34px; flex: 0 0 26px; justify-content: flex-start; padding: 0; }
+  .sched-card.manage .manage-top > .chk-btn i { width: 24px; height: 24px; border-radius: 7px; }
+  .sched-card.manage .manage-top > .chk-btn i svg { width: 13px; height: 13px; }
   .ev-actions { display: flex; align-items: center; gap: 0; flex: 0 0 auto; }
   .cal-event .ev-actions .iact { width: 34px; height: 44px; border-radius: 10px; background: transparent; padding: 0; }
   .cal-event .ev-actions .iact .iact-tile { width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--chk-bd); background: var(--card); color: var(--sched-time); display: flex; align-items: center; justify-content: center; }
@@ -2091,10 +2095,10 @@
       : '<div class="manage-toggle">' + inner + '</div>';
     return '<article class="sched-card manage' + (mDone ? ' done' : '') + (open && hasDetail ? ' open' : '') + '" data-id="' + esc(s.id) + '" data-date="' + esc(dateStr) + '">'
       + '<div class="manage-top">'
+      + '<button class="chk-btn ' + (mDone ? 'on' : '') + '" data-act="sched-toggle" data-date="' + esc(dateStr) + '" data-id="' + esc(s.id) + '" aria-pressed="' + mDone + '" aria-label="' + esc(s.name) + ' 완료 체크"><i aria-hidden="true">' + checkSVG() + '</i></button>'
       + titleHtml
       + '<div class="sched-actions"><button class="iact" data-act="sched-edit" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
-      + '<button class="iact danger" data-act="sched-del-ask" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 삭제"><i class="iact-tile" aria-hidden="true">' + xSVG() + '</i></button>'
-      + '<button class="chk-btn ' + (mDone ? 'on' : '') + '" data-act="sched-toggle" data-date="' + esc(dateStr) + '" data-id="' + esc(s.id) + '" aria-pressed="' + mDone + '" aria-label="' + esc(s.name) + ' 완료 체크"><i aria-hidden="true">' + checkSVG() + '</i></button></div></div>'
+      + '<button class="iact danger" data-act="sched-del-ask" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 삭제"><i class="iact-tile" aria-hidden="true">' + xSVG() + '</i></button></div></div>'
       + (open && hasDetail ? '<div class="manage-detail" id="' + detailId + '">' + detailBody + '</div>' : '')
       + (state.confirmKind === 'sched' && state.confirmId === s.id ? confirmBarHtml('이 일정을 지울까냥?') : '')
       + '</article>';
