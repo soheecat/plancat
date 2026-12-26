@@ -3795,11 +3795,11 @@
         const fcl = $('#fColorList'); if (fcl) fcl.innerHTML = swatchesHtml(def.color);
         const ci = $('#fColorCustom'); if (ci && isHexColor(def.color)) ci.value = def.color;
         const nameInp = $('#fName');
-        if (nameInp && shb && shb.type === 'sched'){
+        if (nameInp){
           const curName = nameInp.value.trim();
           if (!curName || AUTO_BADGE_NAMES.indexOf(curName) >= 0){
             nameInp.value = def.name;
-            shb.name = def.name;
+            if (shb) shb.name = def.name;
             const err = $('#sheetErr'); if (err && !err.hidden) err.hidden = true;
           }
         }
