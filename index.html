@@ -1094,6 +1094,13 @@
   .wish-name { flex: 0 0 auto; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; white-space: nowrap; }
   .wish-date { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--pill-fg); background: var(--pill-bg); border-radius: 999px; padding: 1px 8px; line-height: 1.35; white-space: nowrap; }
   .wish-memo { flex: 1 1 auto; min-width: 0; margin-top: 0; font-size: 12.5px; font-weight: 600; color: #4B5563; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wish-item.done .wish-name, .wish-item.done .wish-memo { text-decoration: line-through; opacity: .52; }
+  .wish-item.done .wish-date { opacity: .55; }
+  .wish-chk { width: 32px; height: 44px; flex: 0 0 32px; display: inline-flex; align-items: center; justify-content: flex-start; padding: 0; background: transparent; cursor: pointer; }
+  .wish-chk i { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--chk-bd); background: var(--card); display: flex; align-items: center; justify-content: center; color: #FFFFFF; }
+  .wish-chk i svg { width: 13px; height: 13px; opacity: 0; display: block; }
+  .wish-chk[aria-checked="true"] i { background: var(--navy); border-color: var(--navy); }
+  .wish-chk[aria-checked="true"] i svg { opacity: 1; }
   .wish-actions { margin-right: 2px; }
   .wish-item .confirm-bar { flex: 1 1 100%; }
   .wish-move-wrap { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
@@ -1567,6 +1574,7 @@
       name: String(o.name || '위시'),
       memo: String(o.memo || ''),
       date: /^\d{4}-\d{2}-\d{2}$/.test(o.date || '') ? o.date : '',
+      done: !!o.done,
       created: Number(o.created) || 0
     };
   }
@@ -1574,11 +1582,18 @@
     const out = [];
     for (const k of Object.keys(LS.allSp())){
       if (k.indexOf('sp_wish_') !== 0) continue;
+      if (k === 'sp_wish_title' || k === 'sp_wish_bg') continue;
       const id = k.slice('sp_wish_'.length);
       if (LS.get('sp_deleted_' + id) === '1') continue;
-      try { const o = JSON.parse(LS.get(k)); o.id = id; out.push(normalizeWish(o)); } catch(e){}
+      try { const o = JSON.parse(LS.get(k)); if (o && typeof o === 'object') { o.id = id; out.push(normalizeWish(o)); } } catch(e){}
     }
-    out.sort((a, b) => (a.created - b.created));
+    /* v53: 미완료 먼저 → 날짜 있는 것 오름차순 → 날짜 없음 뒤 → 생성순 */
+    out.sort((a, b) => {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      if (a.date && b.date) return a.date.localeCompare(b.date) || (a.created - b.created);
+      if (a.date !== b.date) return a.date ? -1 : 1;
+      return a.created - b.created;
+    });
     return out;
   }
   function calMapAll(){
@@ -2493,7 +2508,9 @@
     const confirmed = state.confirmKind === 'wish' && state.confirmId === w.id;
     const wd = w.date ? parseYmd(w.date) : null;
     const dateHtml = wd ? '<span class="wish-date">' + (wd.getMonth() + 1) + '/' + wd.getDate() + '</span>' : '';
-    return '<div class="wish-item" data-id="' + esc(w.id) + '">'
+    const isDone = w.date ? (LS.get('sp_done_' + w.date + '_' + w.id) === '1' || !!w.done) : !!w.done;
+    return '<div class="wish-item' + (isDone ? ' done' : '') + '" data-id="' + esc(w.id) + '">'
+      + '<button type="button" class="wish-chk" role="checkbox" aria-checked="' + (isDone ? 'true' : 'false') + '" data-act="wish-toggle" data-id="' + esc(w.id) + '" aria-label="' + esc(w.name) + (isDone ? ' 완료 취소' : ' 완료 체크') + '"><i aria-hidden="true">' + checkSVG() + '</i></button>'
       + '<div class="wish-main"><div class="wish-line"><span class="wish-name">' + esc(w.name) + '</span>' + dateHtml
       + (w.memo ? '<span class="wish-memo">' + esc(w.memo) + '</span>' : '') + '</div></div>'
       + '<div class="todo-actions wish-actions"><button class="iact" data-act="wish-edit" data-id="' + esc(w.id) + '" aria-label="' + esc(w.name) + ' 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
@@ -2524,9 +2541,10 @@
     const rows = state.wishes.length
       ? state.wishes.map(wishRowHtml).join('')
       : emptyCardHtml(wTitle + '가 비어 있다냥!');
+    const doneWishN = state.wishes.filter(w => w.date ? (LS.get('sp_done_' + w.date + '_' + w.id) === '1' || !!w.done) : !!w.done).length;
     el.innerHTML = '<div class="wish-card" id="wishBox"' + (wBg ? ' style="background:' + esc(wBg) + ';--memo-line:' + esc(wLine) + '"' : '') + '>'
-      /* v20 / v49: 수정(연필) 버튼 + 추가(＋) 버튼, 24×24 타일 통일 */
-      + '<div class="wish-head"><div class="wish-title-row"><span class="wish-pin" aria-hidden="true">' + wishIcoHtml + '</span><h2 class="wish-title">' + esc(wTitle) + '</h2><span class="mid-count" id="wishCount">(0/' + state.wishes.length + ')</span></div>'
+      /* v20 / v49 / v53: 체크 연동 (완료/전체) + 수정(연필) + 추가(＋) */
+      + '<div class="wish-head"><div class="wish-title-row"><span class="wish-pin" aria-hidden="true">' + wishIcoHtml + '</span><h2 class="wish-title">' + esc(wTitle) + '</h2><span class="mid-count" id="wishCount">(' + doneWishN + '/' + state.wishes.length + ')</span></div>'
       + '<div class="wish-head-acts"><button type="button" class="add-btn" id="btnWishStyle" data-act="wish-style-edit" aria-label="' + esc(wTitle) + ' 제목·배경색 수정"><i class="add-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
       + '<button type="button" class="add-btn btn-wish-add" id="btnWishAdd" data-act="wish-add" aria-label="' + esc(wTitle) + ' 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div></div>'
       + '<div class="wish-list" id="wishList">' + rows + '</div></div>';
@@ -3100,6 +3118,14 @@
     const foot = '<button class="btn ghost" data-act="sheet-close">취소</button><button class="btn primary grow" data-act="sheet-save">' + (id ? '수정 저장' : '추가') + '</button>';
     openSheet(sheetShell(id ? '위시리스트 수정' : '위시리스트 추가', body, foot));
   }
+  function syncWishToCal(id, obj, prevDate){
+    if (prevDate && prevDate !== obj.date) LS.del('sp_cal_' + prevDate + '_' + id);
+    if (obj.date){
+      LS.set('sp_cal_' + obj.date + '_' + id, JSON.stringify({ title: obj.name, time: '', memo: obj.memo || '', wishId: id }));
+      if (obj.done) LS.set('sp_done_' + obj.date + '_' + id, '1');
+      else LS.del('sp_done_' + obj.date + '_' + id);
+    }
+  }
   function saveWishSheet(sh){
     const name = $('#fName').value.trim();
     const memo = ($('#fMemo').value || '').trim();
@@ -3107,10 +3133,13 @@
     if (!name) return showFormErr('위시 이름을 적어 주세요');
     if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return showFormErr('날짜를 다시 골라 주세요');
     let id = sh.id;
-    const obj = { name: name, memo: memo, date: date };
+    const prev = id ? state.wishes.find(x => x.id === id) : null;
+    const obj = { name: name, memo: memo, date: date, done: prev ? !!prev.done : false };
     if (!id){ id = rid('w_'); obj.created = Date.now(); }
-    else { const prev = state.wishes.find(x => x.id === id); obj.created = prev ? prev.created : 0; }
+    else { obj.created = prev ? prev.created : 0; }
     LS.set('sp_wish_' + id, JSON.stringify(obj));
+    /* v53: 날짜가 있으면 캘린더·주간·오늘 일정에도 자동 연동 */
+    syncWishToCal(id, obj, prev ? prev.date : '');
     closeSheet(); showToast(sh.id ? '위시를 수정했어요' : '위시를 추가했어요');
     renderAll();
   }
@@ -3561,6 +3590,20 @@
       state.confirmId = el.dataset.id; state.confirmKind = 'todo'; renderBoard();
     } else if (act === 'wish-add'){
       openWishSheet(null);
+    } else if (act === 'wish-toggle'){
+      const wid = el.dataset.id;
+      const w = state.wishes.find(x => x.id === wid);
+      if (w){
+        const curDone = w.date ? (LS.get('sp_done_' + w.date + '_' + wid) === '1' || !!w.done) : !!w.done;
+        const nextDone = !curDone;
+        w.done = nextDone;
+        LS.set('sp_wish_' + wid, JSON.stringify({ name: w.name, memo: w.memo, date: w.date, done: nextDone, created: w.created }));
+        if (w.date){
+          if (nextDone) LS.set('sp_done_' + w.date + '_' + wid, '1');
+          else LS.del('sp_done_' + w.date + '_' + wid);
+        }
+        renderAll();
+      }
     } else if (act === 'wish-edit'){
       openWishSheet(el.dataset.id);
     } else if (act === 'wish-del-ask'){
