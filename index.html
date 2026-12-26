@@ -2862,7 +2862,7 @@
       + periodFieldHtml()
       /* v23-3: '숙제 내용 (선택)' → '숙제 및 메모' (별도 메모 입력칸 삭제 · 기존 hw+memo 합쳐 표시) */
       + '<div class="field"><label class="flabel" for="fHw">숙제 및 메모</label><textarea id="fHw" class="inp ta" rows="2" maxlength="200" placeholder="예: 단어 뜻/스펠링 암기 · 5문장 해석">' + esc(schedMemoText(d)) + '</textarea></div>'
-      + dueFieldHtml()
+      /* v72: 숙제 마감 기준 입력칸 일단 숨김 (기존 저장값·함수는 유지) */
       + '<p class="form-err" id="sheetErr" role="alert" hidden></p>';
   }
   function openSchedSheet(id){
@@ -3007,8 +3007,8 @@
     /* v23-4: 숙제 마감 날짜·시간(시계)·시간대 칩 — 시간(시계)과 칩은 상호 배타 · 기존 dueType/dueMin/dueTime은 그대로 보존 */
     const hwDueDate = (sh && sh.hwDueDate) || '';
     const dueTimeEl = $('#fHwDueTime');
-    const hwDueTime = (dueTimeEl && /^\d{2}:\d{2}$/.test(dueTimeEl.value || '')) ? dueTimeEl.value : '';
-    const hwDueSlot = hwDueTime ? '' : pressedVal('#fDueSlot .due-slot', 'slot', '');
+    const hwDueTime = dueTimeEl ? (/^\d{2}:\d{2}$/.test(dueTimeEl.value || '') ? dueTimeEl.value : '') : ((sh && sh.hwDueTime) || '');
+    const hwDueSlot = hwDueTime ? '' : ($('#fDueSlot') ? pressedVal('#fDueSlot .due-slot', 'slot', '') : ((sh && sh.hwDueSlot) || ''));
     const prev = (sh && sh.id) ? state.sched.find(x => x.id === sh.id) : null;
     const dueType = prev ? prev.dueType : 'start';
     const dueMin = prev ? prev.dueMin : 30;
