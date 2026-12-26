@@ -827,6 +827,10 @@
   .cal-event .ev-chk i svg { width: 13px; height: 13px; opacity: 0; display: block; }
   .cal-event .ev-chk.on i { background: var(--navy); border-color: var(--navy); }
   .cal-event .ev-chk.on i svg { opacity: 1; }
+  /* v74: 캘린더·오늘 학원 일정 카드 체크박스도 왼쪽 이동(24×24 · 라운드 7px 통일) */
+  .sched-card:not(.manage) > .chk-btn { width: 26px; height: 34px; flex: 0 0 26px; justify-content: flex-start; padding: 0; }
+  .sched-card:not(.manage) > .chk-btn i { width: 24px; height: 24px; border-radius: 7px; }
+  .sched-card:not(.manage) > .chk-btn i svg { width: 13px; height: 13px; }
   .ev-actions { display: flex; align-items: center; gap: 0; flex: 0 0 auto; }
   .cal-event .ev-actions .iact { width: 34px; height: 44px; border-radius: 10px; background: transparent; padding: 0; }
   .cal-event .ev-actions .iact .iact-tile { width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--chk-bd); background: var(--card); color: var(--sched-time); display: flex; align-items: center; justify-content: center; }
@@ -2041,11 +2045,11 @@
       ? '<button type="button" class="ev-toggle" data-act="sched-memo" data-key="' + esc(memoKey) + '" aria-expanded="' + (memoOpen ? 'true' : 'false') + '" aria-controls="' + esc(memoId) + '" aria-label="' + esc(s.name) + ' 메모 ' + (memoOpen ? '접기' : '펼치기') + '"><span class="sched-name ev-title">' + esc(s.name) + '</span><span class="ev-chev" aria-hidden="true">' + chevSVG() + '</span></button>'
       : '<span class="sched-name">' + esc(s.name) + '</span>';
     return '<article class="sched-card ' + (done ? 'done ' : '') + (skipAsk ? 'asking ' : '') + (memoOpen ? 'open ' : '') + '" data-id="' + esc(s.id) + '" data-date="' + esc(dateStr) + '">'
+      + '<button class="chk-btn ' + (done ? 'on' : '') + '" data-act="sched-toggle" data-date="' + esc(dateStr) + '" data-id="' + esc(s.id) + '" aria-pressed="' + done + '" aria-label="' + esc(s.name) + ' 숙제 완료 체크"><i aria-hidden="true">' + checkSVG() + '</i></button>'
       + '<div class="sched-body"><span class="time-pill">' + esc(timeRange(s)) + '</span>' + titleHtml + '</div>'
       + '<div class="sched-actions">'
       + '<button class="iact" data-act="sched-edit" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
       + '<button class="iact danger" data-act="sched-card-del-ask" data-id="' + esc(s.id) + '" data-date="' + esc(dateStr) + '" aria-label="' + esc(s.name) + ' 삭제"><i class="iact-tile" aria-hidden="true">' + xSVG() + '</i></button>'
-      + '<button class="chk-btn ' + (done ? 'on' : '') + '" data-act="sched-toggle" data-date="' + esc(dateStr) + '" data-id="' + esc(s.id) + '" aria-pressed="' + done + '" aria-label="' + esc(s.name) + ' 숙제 완료 체크"><i aria-hidden="true">' + checkSVG() + '</i></button>'
       + '</div>'
       + (memoText ? '<div class="ev-memo" id="' + esc(memoId) + '">' + esc(memoText) + '</div>' : '')
       + (skipAsk ? skipConfirmBarHtml(s.id, dateStr) : '')
