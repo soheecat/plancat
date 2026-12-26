@@ -2503,17 +2503,28 @@
   }
   function wishStyleTitle(){ const v = LS.get('sp_wish_title'); const t = v ? String(v).trim().slice(0, 20) : ''; return t || labelOf('wish').name; }
   function wishStyleBg(){ const v = LS.get('sp_wish_bg'); return isHexColor(v) ? String(v).toLowerCase() : ''; }
+  function darkenHexForLine(hex){
+    if (!isHexColor(hex)) return '';
+    const h = String(hex).slice(1);
+    const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    const k = 0.84;
+    const rr = Math.max(0, Math.round(r * k)).toString(16).padStart(2, '0');
+    const gg = Math.max(0, Math.round(g * k)).toString(16).padStart(2, '0');
+    const bb = Math.max(0, Math.round(b * k)).toString(16).padStart(2, '0');
+    return '#' + rr + gg + bb;
+  }
   function renderWish(){
     const el = document.getElementById('wishCard'); if (!el) return;
     state.wishes = loadWishes();
     const lw = labelOf('wish');
     const wTitle = wishStyleTitle();
     const wBg = wishStyleBg();
+    const wLine = wBg ? darkenHexForLine(wBg) : '';
     const wishIcoHtml = (lw.icon !== LABEL_DEFS.wish.icon) ? '<span class="area-ico" aria-hidden="true">' + esc(lw.icon) + '</span>' : wishTitleSVG();
     const rows = state.wishes.length
       ? state.wishes.map(wishRowHtml).join('')
       : emptyCardHtml(wTitle + '가 비어 있다냥!');
-    el.innerHTML = '<div class="wish-card" id="wishBox"' + (wBg ? ' style="background:' + esc(wBg) + '"' : '') + '>'
+    el.innerHTML = '<div class="wish-card" id="wishBox"' + (wBg ? ' style="background:' + esc(wBg) + ';--memo-line:' + esc(wLine) + '"' : '') + '>'
       /* v20 / v49: 수정(연필) 버튼 + 추가(＋) 버튼, 24×24 타일 통일 */
       + '<div class="wish-head"><div class="wish-title-row"><span class="wish-pin" aria-hidden="true">' + wishIcoHtml + '</span><h2 class="wish-title">' + esc(wTitle) + '</h2><span class="mid-count" id="wishCount">(0/' + state.wishes.length + ')</span></div>'
       + '<div class="wish-head-acts"><button type="button" class="add-btn" id="btnWishStyle" data-act="wish-style-edit" aria-label="' + esc(wTitle) + ' 제목·배경색 수정"><i class="add-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
