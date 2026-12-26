@@ -926,7 +926,9 @@
   #fWeekDaysWrap { margin-top: 6px; }
   .wd-hint { display: block; margin: 0 2px 4px; font-size: 11.5px; font-weight: 700; color: var(--faint); }
   .chips.weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
-  .chips.weekdays .chip { min-width: 0; width: 100%; padding: 0; }
+  .chips.weekdays .chip { min-width: 0; width: 100%; padding: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center; }
+  /* v39-2: 할일 매주 요일 선택 — 작은 동그라미(28×28px) */
+  #fWeekDays .wd-opt .dow-face { width: 28px; height: 28px; border-radius: 50%; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
   /* v24-3/v25-3: 학원 일정 추가/수정(일~토) + 할일 매주(월~일) 요일 칩 — 7열 균등 한 줄 고정(320px에서도 '토'가 다음 줄로 내려가지 않음 · gap 4px · 시트 여백 안쪽까지 -2px 사용)
      v25-3: 슬림 — 44px 투명 터치 래퍼 그대로 + 안쪽 .dow-face만 32px 알약(글자 13px/12.5px·라운드 9px) · 위아래 -6px 마진으로 시각 간격 정리 */
   .chips.dow-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: -6px -2px; }
@@ -941,12 +943,12 @@
   .badge-opt .badge-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--chip-bg); color: var(--quiet); font-style: normal; font-weight: 800; font-size: 13px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
   .badge-opt[aria-pressed="true"] .badge-circle { background: var(--navy); color: var(--on-navy); }
   .badge-opt:active .badge-circle { transform: scale(.94); }
-  /* v15: 할일 마감 시간 (선택) — 시간 입력 + 작은 × 초기화(터치 44px) */
-  .todo-due-row { display: flex; align-items: center; gap: 6px; }
-  .todo-due-row .inp { flex: 1 1 auto; max-width: 170px; width: auto; }
-  .todo-due-clear { width: 44px; height: 44px; border-radius: 12px; background: transparent; color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-  .todo-due-clear > i { width: 28px; height: 28px; border-radius: 8px; background: var(--chip-bg); display: inline-flex; align-items: center; justify-content: center; }
-  .todo-due-clear svg { width: 14px; height: 14px; display: block; }
+  /* v15 / v39-3: 할일 마감 시간 (선택) — 세로 높이 슬림화(34px) + 삭제 × 타일 다른 탭과 동일 규격(24×24 · 라운드 7px · 아이콘 13px) */
+  .todo-due-row { display: flex; align-items: center; gap: 4px; }
+  .todo-due-row .inp { flex: 1 1 auto; max-width: 170px; width: auto; height: 34px; min-height: 34px; padding: 0 10px; border-radius: 10px; font-size: 13.5px; }
+  .todo-due-clear { width: 32px; height: 34px; border-radius: 9px; background: transparent; color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .todo-due-clear > i { width: 24px; height: 24px; border-radius: 7px; background: var(--chip-bg); display: inline-flex; align-items: center; justify-content: center; }
+  .todo-due-clear svg { width: 13px; height: 13px; display: block; }
   .todo-due-clear:active > i { transform: scale(.94); }
   .due-extra { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--quiet); }
   .due-extra .inp { width: auto; flex: 1 1 auto; max-width: 160px; }
@@ -1007,7 +1009,8 @@
   .todo-item { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .todo-item.dragging { opacity: .88; background: var(--card); border-radius: 12px; box-shadow: 0 8px 22px rgb(34 52 79 / .22); z-index: 30; transform: scale(1.015); transition: none; touch-action: none; }
   body.todo-dragging { touch-action: none; overscroll-behavior: contain; }
-  .todo-item.drag-over::before { content: ""; position: absolute; left: 4px; right: 4px; top: -1.5px; height: 3px; border-radius: 99px; background: var(--navy); pointer-events: none; z-index: 10; }
+  /* v39-1: 드래그 이동 기준선 진한 갈색 */
+  .todo-item.drag-over::before { content: ""; position: absolute; left: 4px; right: 4px; top: -1.5px; height: 3px; border-radius: 99px; background: #5C3A21; pointer-events: none; z-index: 10; }
   .slot-group.drag-slot-over .slot-head { background: var(--pill-bg); border-radius: 8px; padding-left: 4px; padding-right: 4px; }
   #todaySchedList:empty { display: none; }
   .panel-head + #todayEvents { margin-top: 2px; }
