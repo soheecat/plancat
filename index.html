@@ -293,8 +293,9 @@
 
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; overflow-anchor: none; }
   body {
+    overflow-anchor: none;
     margin: 0;
     background: var(--ground);
     color: var(--ink);
@@ -852,22 +853,14 @@
   .seg-btn { min-height: 44px; border-radius: 11px; background: transparent; color: var(--quiet); font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; }
   .seg-btn[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(34 52 79 / .16); }
   .seg-btn:active { transform: scale(.97); }
-  /* v32: 해당일 일정 시트 — 시간(선택) 약 1/3 폭 + 기한 드롭다운(오전/오후/자기전) 나란히 */
+  /* v33: 해당일 일정 시트 — 일정 이름 반 폭 + 시간(선택) 1/3 폭 + 기한 슬림 둥근 네모 버튼 3개(오전/오후/자기전) */
+  .cal-title-inp { width: 50%; min-width: 140px; max-width: 100%; }
   .cal-time-row { display: grid; grid-template-columns: minmax(108px, 1fr) minmax(0, 1.85fr); gap: 8px; align-items: start; }
   .cal-time-inp { width: 100%; min-width: 0; padding: 0 8px; font-size: 13.5px; }
-  .ev-slot-wrap { position: relative; min-width: 0; }
-  .ev-slot-btn { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 13px; border: 1.5px solid var(--chk-bd); background: var(--card); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left; }
-  .ev-slot-btn.is-default { color: var(--quiet); font-weight: 700; }
-  .ev-slot-btn:active { transform: scale(.985); }
-  .ev-slot-chev { width: 11px; height: 11px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; color: var(--quiet); transition: transform .16s ease; }
-  .ev-slot-chev svg { width: 11px; height: 11px; display: block; }
-  .ev-slot-btn[aria-expanded="true"] .ev-slot-chev svg { transform: rotate(180deg); }
-  .ev-slot-menu { margin-top: 4px; border-radius: 13px; border: 1.5px solid var(--chk-bd); background: var(--card); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgb(34 52 79 / .12); }
-  .ev-slot-menu[hidden] { display: none; }
-  .ev-slot-opt { width: 100%; min-height: 40px; padding: 0 12px; background: transparent; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; text-align: left; display: flex; align-items: center; justify-content: space-between; }
-  .ev-slot-opt + .ev-slot-opt { border-top: 1px solid rgba(34, 52, 79, .08); }
-  .ev-slot-opt[aria-selected="true"] { background: var(--chip-bg); color: var(--navy); }
-  .ev-slot-opt:active { background: var(--chip-bg); }
+  .ev-slot-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; align-items: center; min-height: 46px; }
+  .ev-slot-chip { height: 34px; padding: 0 4px; border-radius: 9px; border: 1.5px solid var(--chk-bd); background: var(--card); color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .ev-slot-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+  .ev-slot-chip:active { transform: scale(.96); }
   .quick-opt { width: 100%; min-height: 64px; border-radius: 16px; background: var(--sched-bg); border: 1.5px solid var(--sched-bd); display: flex; align-items: center; gap: 12px; padding: 10px 14px; text-align: left; }
   .quick-opt:active { transform: scale(.985); }
   .quick-ico { width: 34px; height: 34px; border-radius: 11px; background: var(--card); color: var(--sched-time); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; flex: 0 0 auto; }
@@ -1627,10 +1620,10 @@
     return isTodoDone(t, dateStr);
   }
   /* v17: 할일 시간대 구간 — 마감 시간이 있으면 그 시간에 따라 자동 배치, 없으면 시트에서 고른 slot */
-  /* v24-4/5: 오전 00:00~11:59 · 오후 12:00~19:00 · 자기전 19:01~22:00 (22:01~23:59도 자기전) */
+  /* v33-3: 오전 07:00~11:59(00:00~06:59도 오전) · 오후 12:00~19:00 · 자기전 19:01~22:00(22:01~23:59도 자기전) */
   const SLOT_ORDER = ['am','pm','night'];
   const SLOT_NAME = { am: '오전', pm: '오후', night: '자기전' };
-  const SLOT_RANGE = { am: '00:00~11:59', pm: '12:00~19:00', night: '19:01~22:00' };
+  const SLOT_RANGE = { am: '07:00~11:59', pm: '12:00~19:00', night: '19:01~22:00' };
   function slotForClock(hhmm){
     const m = /^(\d{2}):(\d{2})$/.exec(String(hhmm || ''));
     if (!m) return '';
@@ -2698,7 +2691,7 @@
     const dd = sh.hwDueDate || '', dt = sh.hwDueTime || '', dsl = sh.hwDueSlot || '';
     let html = '<div class="field due-field" id="dueField">'
       + '<div class="due-top"><div class="flabel">숙제 마감 기준</div>'
-      + '<div class="chips due-slots" id="fDueSlot" role="group" aria-label="숙제 마감 시간대 (오전 00:00~11:59 · 오후 12:00~19:00 · 자기전 19:01~22:00)">'
+      + '<div class="chips due-slots" id="fDueSlot" role="group" aria-label="숙제 마감 시간대 (오전 07:00~11:59 · 오후 12:00~19:00 · 자기전 19:01~22:00)">'
       + SLOT_ORDER.map(sk => '<button type="button" class="chip due-slot" data-act="pick-due-slot" data-slot="' + sk + '" aria-pressed="' + (dsl === sk) + '">' + SLOT_NAME[sk] + '</button>').join('')
       + '</div></div>'
       + '<div class="due-row">'
@@ -2826,24 +2819,16 @@
     const isChurch = normCalBadge(d.badge) === 'church';
     const palOpen = !!(state.sheet && state.sheet.churchPal);
     const evSlot = (SLOT_ORDER.indexOf(d.slot) >= 0) ? d.slot : 'am';
-    const evSlotSet = !!(state.sheet ? state.sheet.evSlotSet : d.slotSet);
-    const slotOpen = !!(state.sheet && state.sheet.evSlotOpen);
     return ''
       + '<p class="sheet-sub">' + esc(fmtMD(date)) + ' ' + DOW_LABEL[dowOf(date)] + '요일</p>'
       + '<div class="cal-quick" id="calQuick"><button type="button" class="church-btn" id="btnChurch" data-act="pick-church" aria-pressed="' + isChurch + '" aria-label="교회 일정 빠른 입력(주일예배 11:00) · 배지 바탕색 고르기"><i class="church-face" aria-hidden="true">교회</i></button>'
       + '<div class="church-palette" id="churchPalette" role="group" aria-label="교회 배지 바탕색 팔레트"' + (palOpen ? '' : ' hidden') + '>' + churchPaletteHtml(d.badgeBg) + '</div></div>'
-      + '<div class="field"><label class="flabel" for="fTitle">일정 이름</label><input id="fTitle" class="inp" type="text" maxlength="30" placeholder="예: 수학 시험" value="' + esc(d.title) + '"></div>'
+      + '<div class="field"><label class="flabel" for="fTitle">일정 이름</label><input id="fTitle" class="inp cal-title-inp" type="text" maxlength="30" placeholder="예: 수학 시험" value="' + esc(d.title) + '"></div>'
       + '<div class="cal-time-row">'
       +   '<div class="field"><label class="flabel" for="fTime">시간 (선택)</label><input id="fTime" class="inp cal-time-inp" type="time" value="' + esc(d.time || '') + '"></div>'
       +   '<div class="field"><div class="flabel">기한</div>'
-      +     '<div class="ev-slot-wrap" id="evSlotWrap">'
-      +       '<button type="button" class="ev-slot-btn' + (evSlotSet ? '' : ' is-default') + '" id="fEvSlot" data-act="ev-slot-toggle" aria-expanded="' + (slotOpen ? 'true' : 'false') + '" aria-controls="fEvSlotMenu" aria-haspopup="listbox" data-slot="' + evSlot + '">'
-      +         '<span id="fEvSlotLabel">' + SLOT_NAME[evSlot] + '</span>'
-      +         '<span class="ev-slot-chev" aria-hidden="true">' + chevSVG() + '</span>'
-      +       '</button>'
-      +       '<div class="ev-slot-menu" id="fEvSlotMenu" role="listbox" aria-label="기한 선택"' + (slotOpen ? '' : ' hidden') + '>'
-      +         SLOT_ORDER.map(sk => '<button type="button" class="ev-slot-opt" role="option" data-act="pick-ev-slot" data-slot="' + sk + '" aria-selected="' + (evSlot === sk && evSlotSet) + '">' + SLOT_NAME[sk] + '</button>').join('')
-      +       '</div>'
+      +     '<div class="ev-slot-row" id="fEvSlots" role="group" aria-label="기한 (오전 07:00~11:59 · 오후 12:00~19:00 · 자기전 19:01~22:00)">'
+      +       SLOT_ORDER.map(sk => '<button type="button" class="ev-slot-chip" data-act="pick-ev-slot" data-slot="' + sk + '" aria-pressed="' + (evSlot === sk) + '">' + SLOT_NAME[sk] + '</button>').join('')
       +     '</div>'
       +   '</div>'
       + '</div>'
@@ -3313,18 +3298,18 @@
     if (!el) return;
     const act = el.dataset.act;
     if (act === 'tab'){
+      /* v33-5: 모든 탭 전환 시 현재 스크롤 위치 및 탭 바 위치 그대로 고정 */
       const keepY = window.scrollY;
+      const appEl = document.querySelector('.app');
       state.tab = el.dataset.tab;
       try { sessionStorage.setItem('sp_tab', state.tab); } catch(err){}
+      if (appEl) appEl.style.minHeight = '';
       renderTabs(); renderPanel();
-      /* 탭 전환 시 스크롤 위치 고정: 짧은 탭으로 바뀌어도 문서 높이를 확보한 뒤 scrollY 복원 */
-      const appEl = document.querySelector('.app');
       if (appEl){
         const need = keepY + window.innerHeight;
-        const deficit = need - document.documentElement.scrollHeight;
-        if (deficit > 0) appEl.style.minHeight = Math.ceil(need) + 'px';
+        if (document.documentElement.scrollHeight < need) appEl.style.minHeight = Math.ceil(need) + 'px';
       }
-      if (Math.abs(window.scrollY - keepY) > 0.5) window.scrollTo(0, keepY);
+      window.scrollTo({ top: keepY, left: 0, behavior: 'instant' });
     } else if (act === 'quick-add'){ openQuickSheet(); }
     else if (act === 'quick-sched'){ openSchedSheet(null); }
     else if (act === 'quick-todo'){ openTodoSheet(null); }
@@ -3411,9 +3396,22 @@
     } else if (act === 'wklist-edit'){
       openWklistSheet();
     } else if (act === 'wklist-toggle-all'){
-      /* v31: 헤더 ▾ 더보기 — 제목·버튼만 남기고 목록 전체 접기 ⇄ 다시 펼치기(기본 펼쳐짐) */
+      /* v31/v33-4: 헤더 ▾ 더보기 — 목록 접기/펼치기 시 헤더 위치가 움직이지 않도록 스크롤·높이 고정 */
+      const keepY = window.scrollY;
+      const oldCard = document.getElementById('weeklyOverviewCard');
+      const oldTop = oldCard ? oldCard.getBoundingClientRect().top : null;
+      const appEl = document.querySelector('.app');
       state.wkListExpanded = !(state.wkListExpanded !== false);
+      if (appEl) appEl.style.minHeight = '';
       renderPanel();
+      const newCard = document.getElementById('weeklyOverviewCard');
+      const delta = (oldTop !== null && newCard) ? (newCard.getBoundingClientRect().top - oldTop) : 0;
+      const targetY = Math.max(0, keepY + delta);
+      if (appEl){
+        const need = targetY + window.innerHeight;
+        if (document.documentElement.scrollHeight < need) appEl.style.minHeight = Math.ceil(need) + 'px';
+      }
+      window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
     } else if (act === 'wklist-pick-bg'){
       const shw = state.sheet;
       const col = String(el.dataset.color || '').toLowerCase();
@@ -3573,32 +3571,19 @@
         if (!isHexColor(shc.badgeBg)) shc.badgeBg = CHURCH_BG_DEFAULT;
         shc.evSlot = 'am'; shc.evSlotSet = true;
       }
-      const evb = $('#fEvSlot'), evl = $('#fEvSlotLabel');
-      if (evb){ evb.dataset.slot = 'am'; evb.classList.remove('is-default'); }
-      if (evl) evl.textContent = SLOT_NAME.am;
-      $$('#fEvSlotMenu .ev-slot-opt').forEach(b => b.setAttribute('aria-selected', String(b.dataset.slot === 'am')));
+      $$('#fEvSlots .ev-slot-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.slot === 'am')));
       $$('#calQuick .church-btn').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
       const pal = $('#churchPalette');
       if (pal && shc){
         pal.innerHTML = churchPaletteHtml(shc.badgeBg);
         pal.hidden = !shc.churchPal;
       }
-    } else if (act === 'ev-slot-toggle'){
-      /* v32: 해당일 일정 '기한' 드롭다운 펼치기/접기 */
-      const shs = state.sheet; if (!shs || shs.type !== 'calSheet') return;
-      shs.evSlotOpen = !shs.evSlotOpen;
-      el.setAttribute('aria-expanded', String(shs.evSlotOpen));
-      const mn = $('#fEvSlotMenu'); if (mn) mn.hidden = !shs.evSlotOpen;
     } else if (act === 'pick-ev-slot'){
-      /* v32: 해당일 일정 '기한' 옵션(오전/오후/자기전) 선택 */
+      /* v33-2: 해당일 일정 '기한' 슬림 둥근 네모 버튼(오전/오후/자기전) 선택 */
       const shs = state.sheet; if (!shs || shs.type !== 'calSheet') return;
       const sk = SLOT_ORDER.indexOf(el.dataset.slot) >= 0 ? el.dataset.slot : 'am';
-      shs.evSlot = sk; shs.evSlotSet = true; shs.evSlotOpen = false;
-      const btn = $('#fEvSlot'), lbl = $('#fEvSlotLabel'), mn = $('#fEvSlotMenu');
-      if (btn){ btn.dataset.slot = sk; btn.classList.remove('is-default'); btn.setAttribute('aria-expanded', 'false'); }
-      if (lbl) lbl.textContent = SLOT_NAME[sk];
-      if (mn) mn.hidden = true;
-      $$('#fEvSlotMenu .ev-slot-opt').forEach(b => b.setAttribute('aria-selected', String(b.dataset.slot === sk)));
+      shs.evSlot = sk; shs.evSlotSet = true;
+      $$('#fEvSlots .ev-slot-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.slot === sk)));
     } else if (act === 'pick-church-bg'){
       /* v24-2: 팔레트 스와치 → 교회 배지 동그라미 바탕색 선택 */
       const shc = state.sheet; if (!shc) return;
@@ -3731,7 +3716,7 @@
       LS.set('sp_cat_name', v);
       renderHero();
     }
-    /* v32: 해당일 일정 시간 입력 → '기한' 자동 연동 */
+    /* v32/v33: 해당일 일정 시간 입력 → '기한' 버튼 자동 연동 */
     if (e.target && e.target.id === 'fTime'){
       const sh = state.sheet;
       const v = e.target.value || '';
@@ -3739,10 +3724,7 @@
         const sk = slotForClock(v);
         if (sk){
           sh.evSlot = sk; sh.evSlotSet = true;
-          const btn = $('#fEvSlot'), lbl = $('#fEvSlotLabel');
-          if (btn){ btn.dataset.slot = sk; btn.classList.remove('is-default'); }
-          if (lbl) lbl.textContent = SLOT_NAME[sk];
-          $$('#fEvSlotMenu .ev-slot-opt').forEach(b => b.setAttribute('aria-selected', String(b.dataset.slot === sk)));
+          $$('#fEvSlots .ev-slot-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.slot === sk)));
         }
       }
     }
