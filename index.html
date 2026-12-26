@@ -857,9 +857,9 @@
   .cal-title-inp { width: 50%; min-width: 140px; max-width: 100%; }
   .cal-time-row { display: grid; grid-template-columns: minmax(108px, 1fr) minmax(0, 1.85fr); gap: 8px; align-items: start; }
   .cal-time-inp { width: 100%; min-width: 0; padding: 0 8px; font-size: 13.5px; }
-  .ev-slot-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; align-items: center; min-height: 46px; }
-  .ev-slot-chip { height: 34px; padding: 0 4px; border-radius: 9px; border: 1.5px solid var(--chk-bd); background: var(--card); color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
-  .ev-slot-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+  .ev-slot-row { display: flex; flex-wrap: nowrap; gap: 4px; align-items: center; min-height: 46px; }
+  .ev-slot-chip { flex: 0 0 auto; height: 28px; padding: 0 8px; border-radius: 8px; border: 1.5px solid var(--chk-bd); background: var(--card); color: var(--quiet); font-family: inherit; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .ev-slot-chip[aria-pressed="true"] { background: var(--day-sel-bg, #DCE8F6); border-color: var(--day-sel-bd, #9AB7D6); color: var(--navy); }
   .ev-slot-chip:active { transform: scale(.96); }
   .quick-opt { width: 100%; min-height: 64px; border-radius: 16px; background: var(--sched-bg); border: 1.5px solid var(--sched-bd); display: flex; align-items: center; gap: 12px; padding: 10px 14px; text-align: left; }
   .quick-opt:active { transform: scale(.985); }
@@ -2347,7 +2347,6 @@
         + '<span class="' + numCls + '">' + d + '</span>'
         + (hol ? '<span class="cal-hol">' + esc(hol) + '</span>' : '')
         + badges
-        + (allDone ? '<span class="cal-stamp on" aria-hidden="true">' + pawSVG() + '</span>' : '')
         + '</button>');
     }
     const sel = state.calSel;
@@ -3298,12 +3297,16 @@
     if (!el) return;
     const act = el.dataset.act;
     if (act === 'tab'){
-      /* v33-5: 모든 탭 전환 시 현재 스크롤 위치 및 탭 바 위치 그대로 고정 */
+      /* v34-3: 탭 전환 시 minHeight를 미리 지우지 않고 유지해 현재 스크롤·탭 위치를 그대로 고정 */
       const keepY = window.scrollY;
       const appEl = document.querySelector('.app');
       state.tab = el.dataset.tab;
       try { sessionStorage.setItem('sp_tab', state.tab); } catch(err){}
-      if (appEl) appEl.style.minHeight = '';
+      if (appEl){
+        const need = keepY + window.innerHeight;
+        const curMin = parseFloat(appEl.style.minHeight) || 0;
+        if (curMin < need) appEl.style.minHeight = Math.ceil(need) + 'px';
+      }
       renderTabs(); renderPanel();
       if (appEl){
         const need = keepY + window.innerHeight;
@@ -3396,22 +3399,21 @@
     } else if (act === 'wklist-edit'){
       openWklistSheet();
     } else if (act === 'wklist-toggle-all'){
-      /* v31/v33-4: 헤더 ▾ 더보기 — 목록 접기/펼치기 시 헤더 위치가 움직이지 않도록 스크롤·높이 고정 */
+      /* v34-3: 주간 리스트 접기/펼치기 시 minHeight 유지 + keepY 고정으로 탭·화면이 위로/아래로 튀지 않게 */
       const keepY = window.scrollY;
-      const oldCard = document.getElementById('weeklyOverviewCard');
-      const oldTop = oldCard ? oldCard.getBoundingClientRect().top : null;
       const appEl = document.querySelector('.app');
       state.wkListExpanded = !(state.wkListExpanded !== false);
-      if (appEl) appEl.style.minHeight = '';
-      renderPanel();
-      const newCard = document.getElementById('weeklyOverviewCard');
-      const delta = (oldTop !== null && newCard) ? (newCard.getBoundingClientRect().top - oldTop) : 0;
-      const targetY = Math.max(0, keepY + delta);
       if (appEl){
-        const need = targetY + window.innerHeight;
+        const need = keepY + window.innerHeight;
+        const curMin = parseFloat(appEl.style.minHeight) || 0;
+        if (curMin < need) appEl.style.minHeight = Math.ceil(need) + 'px';
+      }
+      renderPanel();
+      if (appEl){
+        const need = keepY + window.innerHeight;
         if (document.documentElement.scrollHeight < need) appEl.style.minHeight = Math.ceil(need) + 'px';
       }
-      window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
+      window.scrollTo({ top: keepY, left: 0, behavior: 'instant' });
     } else if (act === 'wklist-pick-bg'){
       const shw = state.sheet;
       const col = String(el.dataset.color || '').toLowerCase();
