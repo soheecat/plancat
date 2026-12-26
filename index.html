@@ -1168,8 +1168,9 @@
   .wk-rows { border-top: 1px solid rgba(34, 52, 79, .10); }
   .wk-rows[hidden], .wk-overview.collapsed .wk-rows { display: none !important; }
   /* v29-1: 날짜 숫자 삭제 — 슬림 요일 박스(24×24 · 라운드 6px)가 헤더 제목 아이콘과 같은 왼쪽 선(카드 패딩 12px + 2px)에 정렬 */
-  /* v30-5: 줄 위아래 간격 축소(전체 세로 길이 슬림화) */
-  .wk-row { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 3px 4px 3px 2px; }
+  /* v30-5 / v46: 줄 위아래 간격 축소 + 줄 클릭 시 위 날짜 박스 연동 */
+  .wk-row { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 3px 4px 3px 2px; cursor: pointer; }
+  .wk-row:active { opacity: .82; }
   .wk-row + .wk-row { border-top: 1px solid rgba(34, 52, 79, .10); }
   /* v30-4: 선택된 요일 줄 테두리선(box-shadow/border) 제거 — 배경색만 깔끔하게 */
   .wk-row.sel { border-radius: 8px; background: var(--day-sel-bg); border: 0; box-shadow: none; }
@@ -2275,7 +2276,7 @@
     });
     if (hol && !total) full += '<div class="wk-item wk-holitem">' + holTag + '</div>';
     const fid = 'wkfull-' + ds;
-    return '<div class="wk-row' + (open ? ' open' : '') + (sel ? ' sel' : '') + (sel && ds === todayStr ? ' today' : '') + '" data-date="' + ds + '" data-dow="' + d + '" role="group" aria-label="' + esc(aria) + '"' + (sel ? ' aria-current="true"' : '') + '>'
+    return '<div class="wk-row' + (open ? ' open' : '') + (sel ? ' sel' : '') + (sel && ds === todayStr ? ' today' : '') + '" data-act="day-pick" data-day="' + d + '" data-date="' + ds + '" data-dow="' + d + '" role="button" tabindex="0" aria-label="' + esc(aria) + '"' + (sel ? ' aria-current="true"' : '') + '>'
       + '<div class="wk-day"><span class="wk-dowbox' + cls + '">' + DOW_LABEL[d] + '</span></div>'
       + '<span class="wk-vline" aria-hidden="true"></span>'
       + '<div class="wk-body"><div class="wk-oneline"' + (open ? ' hidden' : '') + '>' + line + '</div>'
