@@ -2065,8 +2065,8 @@
     }
     const undone = items.filter(x => !x.done);
     const undoneDue = undone.filter(x => x.due).sort((a, b) => a.due - b.due);
-    /* v25-2 / v37-3 / v41-2: 사용자 말풍선 문구(sp_bubble_text) 최우선 → 없으면 공휴일 인사 → 없으면 단계별 기본 문구 */
-    const customBubble = state.bubbleText ? String(state.bubbleText).trim() : '';
+    /* v25-2 / v37-3 / v41-2 / v43: 사용자 말풍선 문구(sp_bubble_text) 최우선 + formatBubbleText를 computeToday에 적용(tickToday 1초 갱신에도 2줄 유지!) */
+    const customBubble = state.bubbleText ? formatBubbleText(state.bubbleText) : '';
     const hGreet = holidayGreetFor(dateStr);
     if (undoneDue.length){
       const stage = stageFromMs(undoneDue[0].due.getTime() - now.getTime());
@@ -2519,7 +2519,7 @@
     if (info.stage !== currentHeroStage){ renderHero(); syncTodoWarn(); return; }
     if (tickCount % 20 === 0){ renderHero(); syncTodoWarn(); return; }
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-    set('heroStatus', info.status); set('pillText', info.pill);
+    set('heroStatus', info.customBubble ? formatBubbleText(info.status) : info.status); set('pillText', info.pill);
     syncHeroBar(info);
     syncTodoWarn();
   }
