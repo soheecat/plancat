@@ -991,15 +991,26 @@
   .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
   .modal-head h2 { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 22px; font-weight: 400; color: var(--ink); }
   .set-h { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 14.5px; font-weight: 400; color: var(--quiet); margin: 12px 2px 6px; }
-  .theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .theme-btn { min-height: 54px; border-radius: 16px; background: var(--chip-bg); display: flex; align-items: center; gap: 8px; padding: 0 10px; }
+  /* v37-1/2/3: 고양이 설정 테마 4개 1줄 슬림화 + 이름 반폭·높이 축소 + 말풍선 입력 + 오늘의 할일 드래그 정렬 + 오늘 일정 간격 축소 */
+  .theme-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .theme-btn { min-height: 38px; border-radius: 11px; background: var(--chip-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 2px; }
   .theme-btn.on { box-shadow: inset 0 0 0 2px var(--navy); background: var(--pill-bg); }
-  .theme-sw { width: 42px; height: 28px; border-radius: 9px; display: flex; overflow: hidden; border: 1.5px solid var(--line); flex: 0 0 auto; }
+  .theme-sw { width: 28px; height: 14px; border-radius: 5px; display: flex; overflow: hidden; border: 1px solid var(--line); flex: 0 0 auto; }
   .theme-sw i { flex: 1 1 0; display: block; }
-  .theme-name { font-weight: 800; font-size: 13.5px; color: var(--ink); }
+  .theme-name { font-weight: 800; font-size: 11.5px; line-height: 1.1; color: var(--ink); white-space: nowrap; }
   .theme-btn.on .theme-name { color: var(--pill-fg); }
-  .theme-name em { font-style: normal; font-size: 11px; font-weight: 800; color: var(--quiet); }
+  .theme-name em { font-style: normal; font-size: 10px; font-weight: 800; color: var(--quiet); }
   .theme-btn.on .theme-name em { color: var(--pill-fg); }
+  .inp.cat-name-inp { width: 50%; min-width: 140px; max-width: 100%; height: 34px; min-height: 34px; padding: 0 10px; border-radius: 10px; font-size: 13.5px; }
+  .bubble-field { margin-top: 8px; }
+  .inp.cat-bubble-inp { width: 100%; height: 38px; min-height: 38px; padding: 0 11px; border-radius: 11px; font-size: 14px; }
+  .todo-item { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .todo-item.dragging { opacity: .88; background: var(--card); border-radius: 12px; box-shadow: 0 8px 22px rgb(34 52 79 / .22); z-index: 30; transform: scale(1.015); transition: none; }
+  .todo-item.drag-over::before { content: ""; position: absolute; left: 4px; right: 4px; top: -1.5px; height: 3px; border-radius: 99px; background: var(--navy); pointer-events: none; z-index: 10; }
+  .slot-group.drag-slot-over .slot-head { background: var(--pill-bg); border-radius: 8px; padding-left: 4px; padding-right: 4px; }
+  #todaySchedList:empty { display: none; }
+  .panel-head + #todayEvents { margin-top: 2px; }
+  #todaySchedList + #todayEvents { margin-top: 6px; }
   .cat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .cat-btn { min-height: 74px; border-radius: 16px; background: var(--chip-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; }
   .cat-btn.on { box-shadow: inset 0 0 0 2px var(--navy); background: var(--pill-bg); }
@@ -1587,6 +1598,13 @@
   /* 그 날짜에 실제로 있는 학원 일정 (그 날만 빼기 sp_skip_<날짜>_<id> 제외 · 적용 기간 밖 제외) */
   function schedOn(dateStr, dow){ return state.sched.filter(s => s.days.indexOf(dow) >= 0 && inPeriod(s, dateStr) && !isSkipped(dateStr, s.id)).sort(byStart); }
   function catNameFromLS(){ const v = LS.get('sp_cat_name'); return v ? String(v).trim().slice(0, 12) : ''; }
+  function bubbleTextFromLS(){ const v = LS.get('sp_bubble_text'); return v ? String(v).trim().slice(0, 10) : ''; }
+  function loadTodoOrder(){
+    const raw = LS.get('sp_todo_order');
+    if (!raw) return {};
+    try { const o = JSON.parse(raw); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch(e){ return {}; }
+  }
+  function saveTodoOrder(map){ try { LS.set('sp_todo_order', JSON.stringify(map || {})); } catch(e){} }
   function isTodoDone(t, dateStr){
     if (t.cycle === 'daily') return LS.get('sp_tdone_' + dateStr + '_' + t.id) === '1';
     if (t.cycle === 'weekly') return LS.get('sp_tdone_w' + weekMondayStr(dateStr) + '_' + t.id) === '1';
@@ -1611,7 +1629,7 @@
     todayCalEvents(dateStr).forEach(ev => {
       if (have[ev._id]) return;
       const evSlot = (SLOT_ORDER.indexOf(ev.slot) >= 0) ? ev.slot : 'am';
-      out.push({ kind: 'ev', id: ev._id, key: ev._key, name: ev.title || '일정', dueTime: /^\d{2}:\d{2}$/.test(ev.time || '') ? ev.time : '', slot: evSlot, cycle: 'ev', memo: ev.memo || '' });
+      out.push({ kind: 'ev', id: ev._id, key: ev._key, name: ev.title || '일정', dueTime: /^\d{2}:\d{2}$/.test(ev.time || '') ? ev.time : '', slot: evSlot, slotManual: !!ev.slotManual, cycle: 'ev', memo: ev.memo || '' });
     });
     return out;
   }
@@ -1633,6 +1651,7 @@
     return 'night';
   }
   function slotForTodo(t){
+    if (t && t.slotManual && SLOT_ORDER.indexOf(t.slot) >= 0) return t.slot;
     if (t && t.dueTime){
       const k = slotForClock(t.dueTime);
       if (k) return k;
@@ -2025,21 +2044,22 @@
     }
     const undone = items.filter(x => !x.done);
     const undoneDue = undone.filter(x => x.due).sort((a, b) => a.due - b.due);
-    /* v25-2: 오늘이 공휴일이면 말풍선 문구를 공휴일 인사(happy new year! · ㄱ ㄴ ㄷ · 새해 복! 등)로 (미리보기는 표정 문구 그대로) */
+    /* v25-2 / v37-3: 사용자 말풍선 문구(sp_bubble_text) 최우선 → 없으면 공휴일 인사 → 없으면 단계별 기본 문구 */
+    const customBubble = state.bubbleText ? String(state.bubbleText).trim() : '';
     const hGreet = holidayGreetFor(dateStr);
     if (undoneDue.length){
       const stage = stageFromMs(undoneDue[0].due.getTime() - now.getTime());
       const late = (stage === 'urgent' || stage === 'panic');
       const pill = stage === 'urgent' ? '할일 마감 임박!' : stage === 'panic' ? '마감 시간 지남!' : dateLabel;
-      return Object.assign(base, { preview: false, stage: stage, pill: pill, pillUrgent: late, status: hGreet || STAGE_MSG[stage] });
+      return Object.assign(base, { preview: false, stage: stage, pill: pill, pillUrgent: late, status: customBubble || hGreet || STAGE_MSG[stage] });
     }
     if (undone.length){
-      return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: hGreet || STAGE_MSG.relax });
+      return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: customBubble || hGreet || STAGE_MSG.relax });
     }
     if (items.length){
-      return Object.assign(base, { preview: false, stage: 'done', pill: dateLabel, pillUrgent: false, status: hGreet || STAGE_MSG.done });
+      return Object.assign(base, { preview: false, stage: 'done', pill: dateLabel, pillUrgent: false, status: customBubble || hGreet || STAGE_MSG.done });
     }
-    return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: hGreet || STAGE_MSG.relax });
+    return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: customBubble || hGreet || STAGE_MSG.relax });
   }
 
   /* v16: 히어로 진행 막대 채움 비율(0~100) */
@@ -2094,6 +2114,15 @@
       SLOT_ORDER.forEach(function(sk){
         const items = todays.filter(t => !isTodoOverdue(t, dateStr, now) && slotForTodo(t) === sk);
         if (!items.length) return;
+        const ord = state.todoOrder || {};
+        items.sort(function(a, b){
+          const oa = Object.prototype.hasOwnProperty.call(ord, a.id) ? Number(ord[a.id]) : null;
+          const ob = Object.prototype.hasOwnProperty.call(ord, b.id) ? Number(ord[b.id]) : null;
+          if (oa !== null && ob !== null && oa !== ob) return oa - ob;
+          if (oa !== null && ob === null) return -1;
+          if (oa === null && ob !== null) return 1;
+          return (a.dueTime || '99:99').localeCompare(b.dueTime || '99:99');
+        });
         rows += '<div class="slot-group" data-slot="' + sk + '"><div class="slot-head"><span class="slot-ico" aria-hidden="true">' + slotIconSVG(sk) + '</span><span class="slot-name">' + SLOT_NAME[sk] + '</span></div>' + items.map(t => todoRowHtml(t, dateStr, now)).join('') + '</div>';
       });
     } else {
@@ -2146,9 +2175,9 @@
     const dateHead = (now.getMonth() + 1) + '/' + now.getDate() + '(' + DOW_LABEL[dow] + ')';
     /* v26-6: 오늘 ＋ 버튼 = 오늘 날짜 기준 캘린더와 같은 통일 시트(일정 | 학원) */
     return '<div class="panel-head"><span class="panel-sub" id="todayHead">' + dateHead + '</span><button class="add-btn" id="btnTodaySchedAdd" data-act="sched-add" data-date="' + dateStr + '" aria-label="일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
-      /* v26-5: 학원 일정 + 해당일 일정 둘 다 0개일 때만 빈 문구(해당일 일정만 있어도 빈 박스 숨김) */
+      /* v26-5 / v37-5: '해당일 일정' 소제목 삭제 — 목록을 날짜 헤더 바로 아래로 배치해 간격 축소 */
       + '<div class="sched-list" id="todaySchedList">' + (scheds.length ? scheds.map(s => schedCardHtml(s, dateStr, true)).join('') : (events.length ? '' : emptyCardHtml('아직 ' + labelOf('today').name + '이 없다냥'))) + '</div>'
-      + (events.length ? '<h3 class="sub-h">해당일 일정</h3><div id="todayEvents">' + events.map(calEventHtml).join('') + '</div>' : '');
+      + (events.length ? '<div id="todayEvents">' + events.map(calEventHtml).join('') + '</div>' : '');
   }
   /* v7: 이번 주(일~토) 해당 요일의 실제 날짜 YYYY-MM-DD */
   function weekDateForDow(dow){
@@ -3120,13 +3149,15 @@
     modal.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="setTitle">'
       + '<div class="modal-head"><h2 id="setTitle">고양이 설정</h2><button class="icon-btn" data-act="settings-close" aria-label="닫기">✕</button></div>'
       + '<h3 class="set-h">테마 색</h3>'
-      + '<div class="theme-grid" id="themeGrid">' + THEMES.map(t => '<button class="theme-btn ' + (state.theme === t.k ? 'on' : '') + '" data-act="set-theme" data-theme="' + t.k + '" aria-pressed="' + (state.theme === t.k) + '"><span class="theme-sw" aria-hidden="true">' + t.sw.map(c => '<i style="background:' + c + '"></i>').join('') + '</span><span class="theme-name">' + t.name + (t.sub ? ' <em>' + t.sub + '</em>' : '') + '</span></button>').join('') + '</div>'
+      + '<div class="theme-grid" id="themeGrid">' + THEMES.map(t => '<button class="theme-btn ' + (state.theme === t.k ? 'on' : '') + '" data-act="set-theme" data-theme="' + t.k + '" aria-pressed="' + (state.theme === t.k) + '"><span class="theme-sw" aria-hidden="true">' + t.sw.map(c => '<i style="background:' + c + '"></i>').join('') + '</span><span class="theme-name">' + t.name + '</span></button>').join('') + '</div>'
       + '<h3 class="set-h">고양이 친구</h3>'
       + '<div class="cat-grid" id="catGrid">' + CATS.map(c => '<button class="cat-btn ' + (state.cat === c.k ? 'on' : '') + '" data-act="set-cat" data-cat="' + c.k + '" aria-pressed="' + (state.cat === c.k) + '"><span class="cat-btn-img">' + catFaceSVG(c.k, 'relax') + '</span><span class="cat-btn-name">' + c.name + '</span></button>').join('') + '</div>'
-      + '<div class="field catname-field"><label class="flabel" for="fCatName">고양이 이름 <span class="fhint">히어로 얼굴 아래에 작게 보여요 · 비우면 숨김</span></label><input id="fCatName" class="inp" type="text" maxlength="12" placeholder="예: 냥냥이, 소희냥 (비우면 숨김)" value="' + esc(state.catName) + '"></div>'
+      + '<div class="field catname-field"><label class="flabel" for="fCatName">고양이 이름 <span class="fhint">히어로 얼굴 아래에 작게 보여요 · 비우면 숨김</span></label><input id="fCatName" class="inp cat-name-inp" type="text" maxlength="12" placeholder="예: 냥냥이, 소희냥" value="' + esc(state.catName) + '"></div>'
       /* v26-7: 마감 알림 ON/OFF 스위치 + 안내 1줄 (앱을 열어 둔 동안 15분·10분 전·정각에 알려 줘요) */
       + '<div class="notify-field" id="notifyField"><div class="notify-row"><span class="notify-title" id="notifyTitle">마감 알림</span><button type="button" class="notify-switch" id="notifySwitch" role="switch" data-act="notify-toggle" aria-checked="' + (state.notifyOn ? 'true' : 'false') + '" aria-labelledby="notifyTitle"><i class="notify-track" aria-hidden="true"><i class="notify-knob" aria-hidden="true"></i></i></button></div>'
       + '<p class="notify-hint" id="notifyHint">앱을 열어 둔 동안 15분·10분 전·정각에 알려 줘요</p></div>'
+      /* v37-3: 마감 알림 아래 말풍선 입력 (전체 폭 · 최대 10자 제한으로 말풍선 테두리 넘침 방지) */
+      + '<div class="field bubble-field"><label class="flabel" for="fCatBubble">말풍선 입력 <span class="fhint">최대 10자 · 비우면 기본 문구</span></label><input id="fCatBubble" class="inp cat-bubble-inp" type="text" maxlength="10" placeholder="예: 파이팅이다냥! (최대 10자)" value="' + esc(state.bubbleText || '') + '"></div>'
       /* v18: 고양이 이름 바로 아래 — 고양이 얼굴 표정 미리보기(5단계 칩 + 실제 얼굴 SVG) */
       + '<h3 class="set-h">고양이 표정 미리보기</h3>'
       + '<div class="pv-box" id="previewBox">' + previewBoxHtml() + '</div>'
@@ -3179,9 +3210,12 @@
     state.theme = THEME_KEYS.indexOf(LS.get('sp_theme')) >= 0 ? LS.get('sp_theme') : 'sky';
     state.cat = CAT_STYLE[LS.get('sp_cat')] ? LS.get('sp_cat') : 'white';
     state.catName = catNameFromLS();
+    state.bubbleText = bubbleTextFromLS();
+    state.todoOrder = loadTodoOrder();
     state.notifyOn = LS.get('sp_notify_on') === '1';
     state.labels = loadLabels();
     const cni = $('#fCatName'); if (cni) cni.value = state.catName;
+    const cbi = $('#fCatBubble'); if (cbi) cbi.value = state.bubbleText;
     const nsw = document.getElementById('notifySwitch'); if (nsw) nsw.setAttribute('aria-checked', String(!!state.notifyOn));
     state.sched = loadSched();
     state.todos = loadTodos();
@@ -3718,6 +3752,12 @@
       LS.set('sp_cat_name', v);
       renderHero();
     }
+    if (e.target && e.target.id === 'fCatBubble'){
+      const v = (e.target.value || '').trim().slice(0, 10);
+      state.bubbleText = v;
+      if (v) LS.set('sp_bubble_text', v); else LS.del('sp_bubble_text');
+      renderHero();
+    }
     /* v32/v33: 해당일 일정 시간 입력 → '기한' 버튼 자동 연동 */
     if (e.target && e.target.id === 'fTime'){
       const sh = state.sheet;
@@ -3786,6 +3826,129 @@
   $('#sheetScrim').addEventListener('click', closeSheet);
   $('#settingsModal').addEventListener('click', function(e){ if (e.target === this) closeSettings(); });
 
+  /* v37-4: 오늘의 할일 길게 눌러 드래그 순서 변경 + 다른 시간대(오전/오후/자기전)로 옮기면 기한 자동 수정 */
+  (function initTodoDrag(){
+    let timer = null, dragging = null, dragId = '', dragIsEv = false, dragKey = '', dragFromSlot = '';
+    let overRow = null, overSlotEl = null, startY = 0, active = false;
+    function clearMarks(){
+      if (overRow){ overRow.classList.remove('drag-over'); overRow = null; }
+      if (overSlotEl){ overSlotEl.classList.remove('drag-slot-over'); overSlotEl = null; }
+    }
+    function cleanup(){
+      if (timer){ clearTimeout(timer); timer = null; }
+      clearMarks();
+      if (dragging){ dragging.classList.remove('dragging'); dragging = null; }
+      active = false; dragId = ''; dragIsEv = false; dragKey = ''; dragFromSlot = '';
+    }
+    function updateSlotForItem(isEv, id, key, targetSlot){
+      if (SLOT_ORDER.indexOf(targetSlot) < 0) return false;
+      if (isEv && key && key.indexOf('sp_cal_') === 0){
+        try {
+          const raw = LS.get(key); if (!raw) return false;
+          const o = JSON.parse(raw);
+          o.slot = targetSlot; o.slotManual = true;
+          LS.set(key, JSON.stringify(o));
+          return true;
+        } catch(e){ return false; }
+      } else if (id){
+        try {
+          const tk = 'sp_todo_' + id;
+          const raw = LS.get(tk);
+          if (raw){
+            const o = JSON.parse(raw);
+            o.slot = targetSlot; o.slotManual = true;
+            LS.set(tk, JSON.stringify(o));
+          } else {
+            const found = state.todos.find(t => t.id === id);
+            if (found){
+              found.slot = targetSlot; found.slotManual = true;
+              LS.set(tk, JSON.stringify(found));
+            }
+          }
+          state.todos = loadTodos();
+          return true;
+        } catch(e){ return false; }
+      }
+      return false;
+    }
+    document.addEventListener('pointerdown', function(e){
+      if (e.button && e.button !== 0) return;
+      const item = e.target.closest ? e.target.closest('#boardCard .todo-item') : null;
+      if (!item) return;
+      if (e.target.closest('button, input, textarea, .confirm-bar')) return;
+      const grp = item.closest('.slot-group');
+      const fromSlot = grp ? grp.dataset.slot : '';
+      if (!fromSlot || fromSlot === 'overdue') return;
+      startY = e.clientY;
+      dragId = item.dataset.id || '';
+      dragIsEv = item.dataset.kind === 'ev';
+      dragKey = item.dataset.key || '';
+      dragFromSlot = fromSlot;
+      timer = setTimeout(function(){
+        timer = null; active = true; dragging = item;
+        item.classList.add('dragging');
+        if (navigator.vibrate) try { navigator.vibrate(18); } catch(err){}
+      }, 220);
+    }, { passive: true });
+    document.addEventListener('pointermove', function(e){
+      if (timer && Math.abs(e.clientY - startY) > 10){ clearTimeout(timer); timer = null; return; }
+      if (!active || !dragging) return;
+      e.preventDefault();
+      clearMarks();
+      dragging.style.pointerEvents = 'none';
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      dragging.style.pointerEvents = '';
+      if (!el) return;
+      const row = el.closest ? el.closest('#boardCard .todo-item') : null;
+      if (row && row !== dragging){
+        const rg = row.closest('.slot-group');
+        if (rg && rg.dataset.slot !== 'overdue'){
+          overRow = row; overRow.classList.add('drag-over');
+          overSlotEl = rg; overSlotEl.classList.add('drag-slot-over');
+        }
+        return;
+      }
+      const grp = el.closest ? el.closest('#boardCard .slot-group') : null;
+      if (grp && grp.dataset.slot !== 'overdue'){
+        overSlotEl = grp; overSlotEl.classList.add('drag-slot-over');
+      }
+    }, { passive: false });
+    function onEnd(){
+      if (!active || !dragging){ cleanup(); return; }
+      const targetRow = overRow;
+      const targetGrp = overSlotEl;
+      const movedId = dragId, movedIsEv = dragIsEv, movedKey = dragKey, fromSlot = dragFromSlot;
+      const targetSlot = targetGrp ? targetGrp.dataset.slot : fromSlot;
+      let changed = false, slotChanged = false;
+      if (targetGrp && targetSlot && targetSlot !== 'overdue'){
+        const ids = Array.from(targetGrp.querySelectorAll('.todo-item')).map(r => r.dataset.id).filter(Boolean);
+        const filtered = ids.filter(id => id !== movedId);
+        let insertIdx = filtered.length;
+        if (targetRow && targetRow.dataset.id){
+          const idx = filtered.indexOf(targetRow.dataset.id);
+          if (idx >= 0) insertIdx = idx;
+        }
+        filtered.splice(insertIdx, 0, movedId);
+        const ord = Object.assign({}, state.todoOrder || {});
+        filtered.forEach(function(id, i){ ord[id] = i; });
+        state.todoOrder = ord;
+        saveTodoOrder(ord);
+        changed = true;
+        if (targetSlot !== fromSlot){
+          slotChanged = updateSlotForItem(movedIsEv, movedId, movedKey, targetSlot);
+        }
+      }
+      cleanup();
+      if (changed){
+        if (slotChanged) showToast(SLOT_NAME[targetSlot] + '으로 옮겼어요');
+        else showToast('순서를 바꿨어요');
+        renderAll();
+      }
+    }
+    document.addEventListener('pointerup', onEnd);
+    document.addEventListener('pointercancel', cleanup);
+  })();
+
   /* ---------- 시작 ---------- */
   function init(){
     const th = LS.get('sp_theme');
@@ -3793,6 +3956,8 @@
     const ck = LS.get('sp_cat');
     state.cat = CAT_STYLE[ck] ? ck : 'white';
     state.catName = catNameFromLS();
+    state.bubbleText = bubbleTextFromLS();
+    state.todoOrder = loadTodoOrder();
     state.notifyOn = LS.get('sp_notify_on') === '1';
     state.labels = loadLabels();
     state.sched = loadSched();
