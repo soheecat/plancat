@@ -1085,10 +1085,11 @@
   .wish-item { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 2px 0; height: auto; }
   .wish-item::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; border-bottom: 1.5px solid var(--memo-line); pointer-events: none; }
   .wish-main { flex: 1 1 auto; min-width: 0; padding: 4px 0 4px 4px; }
-  .wish-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .wish-name { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
-  .wish-date { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--pill-fg); background: var(--pill-bg); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
-  .wish-memo { margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* v48: 위시리스트 메모를 날짜 옆 같은 줄로 이동 + 진한 회색(#4B5563)으로 제목과 구별 */
+  .wish-line { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+  .wish-name { flex: 0 0 auto; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; white-space: nowrap; }
+  .wish-date { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--pill-fg); background: var(--pill-bg); border-radius: 999px; padding: 1px 8px; line-height: 1.35; white-space: nowrap; }
+  .wish-memo { flex: 1 1 auto; min-width: 0; margin-top: 0; font-size: 12.5px; font-weight: 600; color: #4B5563; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wish-actions { margin-right: 2px; }
   .wish-item .confirm-bar { flex: 1 1 100%; }
   .wish-move-wrap { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
@@ -2489,8 +2490,8 @@
     const wd = w.date ? parseYmd(w.date) : null;
     const dateHtml = wd ? '<span class="wish-date">' + (wd.getMonth() + 1) + '/' + wd.getDate() + '</span>' : '';
     return '<div class="wish-item" data-id="' + esc(w.id) + '">'
-      + '<div class="wish-main"><div class="wish-line"><span class="wish-name">' + esc(w.name) + '</span>' + dateHtml + '</div>'
-      + (w.memo ? '<div class="wish-memo">' + esc(w.memo) + '</div>' : '') + '</div>'
+      + '<div class="wish-main"><div class="wish-line"><span class="wish-name">' + esc(w.name) + '</span>' + dateHtml
+      + (w.memo ? '<span class="wish-memo">' + esc(w.memo) + '</span>' : '') + '</div></div>'
       + '<div class="todo-actions wish-actions"><button class="iact" data-act="wish-edit" data-id="' + esc(w.id) + '" aria-label="' + esc(w.name) + ' 수정"><i class="iact-tile" aria-hidden="true">' + pencilSVG() + '</i></button>'
       + '<button class="iact danger" data-act="wish-del-ask" data-id="' + esc(w.id) + '" aria-label="' + esc(w.name) + ' 삭제"><i class="iact-tile" aria-hidden="true">' + xSVG() + '</i></button></div>'
       + '</div>'
