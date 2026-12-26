@@ -455,7 +455,7 @@
   .todo-item { position: relative; display: flex; align-items: center; gap: 0; padding: 0; height: auto; }
   .todo-item::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; border-bottom: 1.5px solid var(--memo-line); pointer-events: none; }
   .todo-item > * { position: relative; z-index: 1; }
-  .tchk { width: 44px; height: 40px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+  .tchk { width: 44px; height: 34px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
   /* v14: 오늘의 할일 좌우 여백 균일화 — 왼쪽 체크 타일(24px)을 2px 안쪽으로(44px 버튼 안 왼쪽 12px) → 왼 26px = 오른 26px, 오른 기준선 x=349(390)/319(360) 통일 */
   /* v15: 미완료 체크박스도 아주 연한 ✓ 표시(흰 바탕 + --chk-ghost), 완료는 진한 네이비 + 흰 ✓ */
   .tchk i { width: 24px; height: 24px; margin-left: 4px; border-radius: 7px; border: 1.5px solid var(--chk-bd); background: var(--card); display: flex; align-items: center; justify-content: center; color: var(--chk-ghost); transition: transform .12s, background .15s; }
@@ -478,7 +478,7 @@
   .todo-item.warn-red .todo-time { color: #C53737; border-color: #E06B6B; background: #FDECEC; }
   /* v36: 오늘의 할일 [✎][×]도 아래 오늘 일정 버튼과 동일 규격(타일 24×24 · 라운드 7px · SVG 13×13 · 래퍼 28×44 · 시각 간격 4px) */
   .todo-actions { display: flex; align-items: center; gap: 0; flex: 0 0 auto; margin-right: -6px; }
-  .todo-actions .iact { width: 28px; height: 44px; border-radius: 9px; background: transparent; padding: 0; }
+  .todo-actions .iact { width: 28px; height: 34px; border-radius: 9px; background: transparent; padding: 0; }
   .todo-actions .iact .iact-tile { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--chk-bd); background: var(--card); color: var(--quiet); display: flex; align-items: center; justify-content: center; }
   .todo-actions .iact.danger .iact-tile { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
   .todo-actions .iact svg { width: 13px; height: 13px; display: block; }
@@ -1029,6 +1029,11 @@
   #todaySchedList:empty { display: none; }
   .panel-head + #todayEvents { margin-top: 2px; }
   #todaySchedList + #todayEvents { margin-top: 6px; }
+  /* v55: 오늘 일정이 2개 이상이면 한 박스 안에 노트선으로 한 줄씩 구분 (1개는 기존 개별 박스 그대로) */
+  #todayEvents.multi { border: 1.5px solid var(--sched-bd); border-radius: 14px; background: var(--sched-bg); padding: 2px 10px; overflow: hidden; }
+  #todayEvents.multi .cal-event { position: relative; border: 0; border-radius: 0; background: transparent; margin-bottom: 0; padding: 0; min-height: 36px; }
+  #todayEvents.multi .cal-event + .cal-event { border-top: 1.5px solid var(--memo-line); }
+  #todayEvents.multi .cal-event .iact, #todayEvents.multi .cal-event .chk-btn { height: 36px; }
   .cat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .cat-btn { min-height: 74px; border-radius: 16px; background: var(--chip-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; }
   .cat-btn.on { box-shadow: inset 0 0 0 2px var(--navy); background: var(--pill-bg); }
@@ -1086,9 +1091,9 @@
   .wish-pin .area-ico { font-size: 15px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
   .wish-title { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 18px; font-weight: 400; color: var(--ink); white-space: nowrap; line-height: 1.25; display: inline-flex; align-items: center; }
   .wish-list { display: flex; flex-direction: column; }
-  .wish-item { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 2px 0; height: auto; }
+  .wish-item { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 0; height: auto; }
   .wish-item::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; border-bottom: 1.5px solid var(--memo-line); pointer-events: none; }
-  .wish-main { flex: 1 1 auto; min-width: 0; padding: 4px 0 4px 0; }
+  .wish-main { flex: 1 1 auto; min-width: 0; padding: 2px 0 2px 0; }
   /* v48: 위시리스트 메모를 날짜 옆 같은 줄로 이동 + 진한 회색(#4B5563)으로 제목과 구별 */
   .wish-line { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; }
   .wish-name { flex: 0 0 auto; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; white-space: nowrap; }
@@ -1096,7 +1101,7 @@
   .wish-memo { flex: 1 1 auto; min-width: 0; margin-top: 0; font-size: 12.5px; font-weight: 600; color: #4B5563; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wish-item.done .wish-name, .wish-item.done .wish-memo { text-decoration: line-through; opacity: .52; }
   .wish-item.done .wish-date { opacity: .55; }
-  .wish-chk { width: 26px; height: 44px; flex: 0 0 26px; display: inline-flex; align-items: center; justify-content: flex-start; padding: 0; background: transparent; cursor: pointer; }
+  .wish-chk { width: 26px; height: 34px; flex: 0 0 26px; display: inline-flex; align-items: center; justify-content: flex-start; padding: 0; background: transparent; cursor: pointer; }
   .wish-chk i { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--chk-bd); background: var(--card); display: flex; align-items: center; justify-content: center; color: #FFFFFF; }
   .wish-chk i svg { width: 13px; height: 13px; opacity: 0; display: block; }
   .wish-chk[aria-checked="true"] i { background: var(--navy); border-color: var(--navy); }
@@ -2236,7 +2241,7 @@
     return '<div class="panel-head"><span class="panel-sub" id="todayHead">' + dateHead + '</span><button class="add-btn" id="btnTodaySchedAdd" data-act="sched-add" data-date="' + dateStr + '" aria-label="일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
       /* v26-5 / v37-5: '해당일 일정' 소제목 삭제 — 목록을 날짜 헤더 바로 아래로 배치해 간격 축소 */
       + '<div class="sched-list" id="todaySchedList">' + (scheds.length ? scheds.map(s => schedCardHtml(s, dateStr, true)).join('') : (events.length ? '' : emptyCardHtml('아직 ' + labelOf('today').name + '이 없다냥'))) + '</div>'
-      + (events.length ? '<div id="todayEvents">' + events.map(calEventHtml).join('') + '</div>' : '');
+      + (events.length ? '<div id="todayEvents"' + (events.length >= 2 ? ' class="multi"' : '') + '>' + events.map(calEventHtml).join('') + '</div>' : '');
   }
   /* v7: 이번 주(일~토) 해당 요일의 실제 날짜 YYYY-MM-DD */
   function weekDateForDow(dow){
