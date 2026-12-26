@@ -2858,7 +2858,7 @@
       + DOW_ORDER.map(k => '<button type="button" class="chip day-opt" data-act="toggle-chip" data-day="' + k + '" aria-pressed="' + (d.days.indexOf(k) >= 0) + '"><i class="dow-face">' + DOW_LABEL[k] + '</i></button>').join('')
       + '</div></div>'
       + '<div class="field two"><div><label class="flabel" for="fStart">시작 시간</label><input id="fStart" class="inp" type="time" value="' + esc(d.start) + '"></div>'
-      + '<div><label class="flabel" for="fEnd">끝 시간 (선택)</label><input id="fEnd" class="inp" type="time" value="' + esc(d.end || '') + '"></div></div>'
+      + '<div><label class="flabel" for="fEnd">마치는 시간 (선택)</label><input id="fEnd" class="inp" type="time" value="' + esc(d.end || '') + '"></div></div>'
       + periodFieldHtml()
       /* v23-3: '숙제 내용 (선택)' → '숙제 및 메모' (별도 메모 입력칸 삭제 · 기존 hw+memo 합쳐 표시) */
       + '<div class="field"><label class="flabel" for="fHw">숙제 및 메모</label><textarea id="fHw" class="inp ta" rows="2" maxlength="200" placeholder="예: 단어 뜻/스펠링 암기 · 5문장 해석">' + esc(schedMemoText(d)) + '</textarea></div>'
