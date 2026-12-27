@@ -5,17 +5,17 @@
   "start_url": "/plancat/call/",
   "scope": "/plancat/call/",
   "display": "standalone",
-  "background_color": "#EEF5FB",
-  "theme_color": "#DCEBF7",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
-      "src": "callcat2-192.png",
+      "src": "callcat3-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "callcat2-512.png",
+      "src": "callcat3-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
