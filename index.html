@@ -1698,7 +1698,17 @@
     if (!Array.isArray(t.days) || !t.days.length) return true;
     return t.days.indexOf(dowOf(dateStr)) >= 0;
   }
-  function todosForDate(dateStr){ return state.todos.filter(t => todoDaysOk(t, dateStr)); }
+  function todosForDate(dateStr){
+    return state.todos.filter(t => {
+      if (!todoDaysOk(t, dateStr)) return false;
+      /* v76: 어제 이전에 완료된 1회 할일은 오늘의 할일에서 자동 숨김(캘린더 기록은 완료 날짜에 그대로 유지) */
+      if (t.cycle === 'once'){
+        const d = onceDoneDate(t.id);
+        if (d && d < dateStr) return false;
+      }
+      return true;
+    });
+  }
   /* v24 추가: 오늘의 할일 목록 = 할일(sp_todo_*) + 오늘 날짜의 해당일 일정(sp_cal_<오늘>_*) 자동 합류
      - 다른 날짜에 등록한 일정은 그 날이 될 때만 합류(전날·다른 날은 캘린더·주간에만 노출)
      - 위시리스트에서 오늘로 옮겨 함께 만든 1회 할일과 같은 id의 일정은 중복 렌더하지 않음(v17 연동 유지) */
