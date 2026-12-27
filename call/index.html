@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../callcat1-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../callcat1-touch.png">
+<meta name="theme-color" content="#DCEBF7">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소희 전화야옹</title>
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --bg2: #EBF0F6;
+    --card: #FFFFFF;
+    --navy: #22344F;
+    --on-navy: #FFFFFF;
+    --ink: #273344;
+    --quiet: #5A6B82;
+    --line: #CBD6E4;
+    --chip-bg: #F2F5FA;
+    --sky-bg: #EEF4FB;
+    --sky-bd: #B6CBE0;
+    --cream-bg: #FFF9EC;
+    --cream-bd: #E5CFA0;
+    --pink-bg: #FFF3F5;
+    --pink-bd: #E6BAC3;
+    --chk-bd: #9CAFC6;
+    --red-bg: #FDEEEF;
+    --red-bd: #E3A7AF;
+    --red-fg: #9E3040;
+  }
+  [data-theme="cream"] { --bg:#FBF5E9; --bg2:#F4EAD6; --navy:#4A3520; --ink:#3E2C1B; --quiet:#78614A; --line:#DFCEB3; --chip-bg:#F8F1E2; --sky-bg:#F8EFDD; --sky-bd:#DEC69F; }
+  [data-theme="mint"] { --bg:#EFF7F2; --bg2:#E1F0E7; --navy:#1E5A49; --ink:#1E4237; --quiet:#4C7366; --line:#BAD7C8; --chip-bg:#E8F4ED; --sky-bg:#E4F3EA; --sky-bd:#A5CEB9; }
+  [data-theme="lavender"] { --bg:#F5F1FA; --bg2:#EAE2F5; --navy:#4B3A86; --ink:#36295F; --quiet:#6A5B94; --line:#CFC3E6; --chip-bg:#EFEAF8; --sky-bg:#ECE6F7; --sky-bd:#C2B3E0; }
+  [data-theme="pink"] { --bg:#FDF2F6; --bg2:#F8E3EB; --navy:#8A3052; --ink:#542336; --quiet:#8A566B; --line:#EBC6D4; --chip-bg:#F9EAF0; --sky-bg:#F8E6EE; --sky-bd:#DFB3C5; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; }
+  body { max-width: 520px; margin: 0 auto; padding: 12px 12px calc(26px + env(safe-area-inset-bottom)); }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: 0; background: transparent; color: inherit; }
+  .hidden { display: none !important; }
+  .ic { width: 15px; height: 15px; flex: 0 0 auto; display: inline-block; }
+
+  /* Header */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .brand-title { font-family: Jua, Pretendard, sans-serif; font-size: 20px; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-badge { font-size: 10.5px; font-weight: 800; color: var(--navy); background: var(--sky-bg); border: 1.5px solid var(--sky-bd); border-radius: 999px; padding: 2px 8px; flex: 0 0 auto; }
+  .top-cnt { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+
+  /* Hero split (cat art preserved 100%) */
+  .hero-split { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr); gap: 8px; margin-bottom: 12px; }
+  .hero-card { background: var(--card); border: 1.5px solid var(--sky-bd); border-radius: 16px; padding: 9px 10px; display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; }
+  .hero-left { align-items: center; text-align: center; }
+  .hero-date { font-size: 11.5px; font-weight: 800; color: var(--navy); background: var(--sky-bg); border: 1px solid var(--sky-bd); border-radius: 999px; padding: 2px 9px; }
+  .hero-stat { font-family: Jua, Pretendard, sans-serif; font-size: 15px; color: var(--ink); }
+  .hero-stat b { color: var(--navy); font-size: 18px; }
+  .hero-chks { display: flex; align-items: center; gap: 6px; margin: 1px 0; }
+  .hchk { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--chk-bd); background: var(--chip-bg); display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; color: rgba(90,107,130,.52); transition: all .18s ease; }
+  .hchk.on { background: var(--navy); border-color: var(--navy); color: #FFF; font-size: 13.5px; font-weight: 900; }
+  .hero-goal { font-size: 11px; font-weight: 700; color: var(--quiet); }
+
+  .hero-right { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 4px 20px 6px; position: relative; overflow: hidden; }
+  .hero-hello { position: absolute; top: 1px; right: 2px; width: 112px; height: 46px; pointer-events: none; user-select: none; }
+  .hero-hello text { font-family: Gaegu, Jua, sans-serif; font-size: 25px; font-weight: 700; fill: #E8709C; stroke: #E8709C; stroke-width: 1px; stroke-linejoin: round; stroke-linecap: round; paint-order: stroke; opacity: .42; letter-spacing: 0.6px; }
+  .hero-hello .hello-bang { fill: #9B7EDE; stroke: #9B7EDE; stroke-width: 1px; font-size: 25px; opacity: .80; }
+  .cat-bubble { background: #FFF; border: 1.5px solid #4B5563; border-radius: 20px; padding: 6px 9px; font-size: 11px; font-weight: 700; color: #374151; line-height: 1.28; text-align: center; position: relative; flex: 0 1 auto; width: fit-content; min-width: 0; max-width: calc(100% - 92px); white-space: pre-line; overflow-wrap: break-word; word-break: keep-all; letter-spacing: -0.2px; }
+  .cat-bubble::after { content: ""; position: absolute; right: -5px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 7px; height: 7px; background: #FFF; border-top: 1.5px solid #4B5563; border-right: 1.5px solid #4B5563; }
+  .cat-col { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; position: relative; transform: translateY(4px); }
+  .cat-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 0; background: transparent; }
+  .cat-btn:active { transform: scale(.94); }
+  .cat-svg { width: 88px; height: 59px; display: block; }
+  .cat-name-lbl { position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); font-family: Jua, Pretendard, sans-serif; font-size: 13px; color: var(--navy); line-height: 1.1; white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Tabs */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: end; position: relative; z-index: 2; }
+  .tab { font-family: Jua, Pretendard, sans-serif; font-size: 15px; padding: 9px 4px; border-radius: 14px 14px 0 0; border: 1.5px solid var(--line); border-bottom: 0; background: var(--chip-bg); color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+  .tab[data-tab="log"] { background: #FDF0F3; border-color: var(--pink-bd); }
+  .tab[data-tab="parent"] { background: #FFF8E9; border-color: var(--cream-bd); }
+  .tab.on { background: var(--card); color: var(--navy); border-color: var(--sky-bd); padding-top: 11px; margin-bottom: -1.5px; z-index: 3; }
+
+  .panel { background: var(--card); border: 1.5px solid var(--sky-bd); border-radius: 0 0 18px 18px; padding: 14px 12px 16px; position: relative; z-index: 1; }
+
+  /* Shared cards/buttons */
+  .sec { background: var(--sky-bg); border: 1.5px solid var(--sky-bd); border-radius: 15px; padding: 12px; margin-bottom: 11px; }
+  .sec.cream { background: var(--cream-bg); border-color: var(--cream-bd); }
+  .sec.pink { background: var(--pink-bg); border-color: var(--pink-bd); }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .sec-label { font-family: Jua, Pretendard, sans-serif; font-size: 15.5px; color: var(--navy); display: inline-flex; align-items: center; gap: 5px; }
+  .sec-hint { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+  .inp { width: 100%; height: 38px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 0 11px; font-size: 13.5px; font-weight: 600; outline: none; }
+  .inp:focus { border-color: var(--navy); }
+  textarea.inp { height: auto; min-height: 62px; padding: 8px 11px; resize: vertical; line-height: 1.4; }
+  .mini-btn { font-size: 11.5px; font-weight: 800; color: var(--navy); background: var(--card); border: 1.5px solid var(--line); border-radius: 9px; padding: 4px 9px; white-space: nowrap; }
+  .primary-btn { width: 100%; height: 48px; border-radius: 14px; background: var(--navy); color: var(--on-navy); font-family: Jua, Pretendard, sans-serif; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 3px 0 rgba(0,0,0,.14); }
+  .primary-btn:active { transform: translateY(1px); }
+  .sub-btn { width: 100%; height: 42px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--sky-bd); color: var(--navy); font-family: Jua, Pretendard, sans-serif; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .cta-link { width: 100%; height: 44px; border-radius: 12px; background: var(--navy); color: #FFF; font-family: Jua, Pretendard, sans-serif; font-size: 15.5px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+
+  /* Start screen (SIMPLE: Course + Topics + Start button!) */
+  .course-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+  .course-btn { min-height: 40px; border-radius: 12px; border: 1.5px solid var(--sky-bd); background: var(--card); color: var(--navy); font-family: Jua, Pretendard, sans-serif; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+  .course-btn.on { background: var(--navy); border-color: var(--navy); color: #FFF; }
+  .topic-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { min-height: 36px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 13px; font-weight: 700; padding: 5px 11px; display: inline-flex; align-items: center; gap: 4px; white-space: normal; word-break: keep-all; line-height: 1.2; text-align: left; }
+  .chip.on { background: var(--navy); border-color: var(--navy); color: #FFF; }
+  .topic-preview { background: var(--card); border: 1.5px solid var(--cream-bd); border-radius: 14px; padding: 12px; margin: 12px 0; }
+  .tp-title { font-family: Jua, Pretendard, sans-serif; font-size: 17px; color: var(--navy); line-height: 1.3; word-break: keep-all; }
+  .tp-goal { font-size: 13px; color: var(--quiet); font-weight: 600; margin-top: 4px; line-height: 1.4; word-break: keep-all; }
+  .tp-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .pill { font-size: 11.5px; font-weight: 800; color: var(--navy); background: var(--sky-bg); border: 1.2px solid var(--sky-bd); border-radius: 999px; padding: 2px 9px; }
+
+  /* 3-step practice flow */
+  .prac-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+  .prac-title { font-family: Jua, Pretendard, sans-serif; font-size: 16px; color: var(--navy); flex: 1 1 auto; text-align: center; line-height: 1.25; word-break: keep-all; }
+  .stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-bottom: 12px; }
+  .stp { border-radius: 10px; border: 1.5px solid var(--line); background: var(--chip-bg); color: var(--quiet); font-size: 12px; font-weight: 800; padding: 7px 4px; text-align: center; word-break: keep-all; line-height: 1.2; }
+  .stp.on { background: var(--navy); border-color: var(--navy); color: #FFF; }
+  .stp.done { background: var(--sky-bg); border-color: var(--sky-bd); color: var(--navy); }
+
+  /* Question & Answer cards — FULL WRAP, NO ELLIPSIS CLIPPING */
+  .q-card { background: var(--card); border: 1.5px solid var(--cream-bd); border-radius: 14px; padding: 10px 11px; margin-bottom: 8px; }
+  .q-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .q-num { width: 22px; height: 22px; border-radius: 999px; background: var(--navy); color: #FFF; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 22px; margin-top: 1px; }
+  .q-body { flex: 1 1 auto; min-width: 0; }
+  .q-en { font-size: 14.5px; font-weight: 800; color: var(--navy); line-height: 1.38; word-break: keep-all; overflow-wrap: anywhere; }
+  .q-ko { font-size: 12.5px; font-weight: 600; color: var(--quiet); margin-top: 2px; line-height: 1.38; word-break: keep-all; }
+  .spk-btn { width: 32px; height: 32px; border-radius: 9px; border: 1.5px solid var(--sky-bd); background: var(--sky-bg); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 32px; }
+  .ans-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+  .ans-btn { width: 100%; background: #FFF5D8; border: 1.3px solid var(--cream-bd); border-radius: 10px; padding: 7px 10px; text-align: left; display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
+  .ans-en { font-size: 13.5px; font-weight: 800; color: #543D08; word-break: keep-all; overflow-wrap: anywhere; }
+  .ans-ko { font-size: 12px; font-weight: 600; color: #7C6429; word-break: keep-all; }
+  .pick-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .pick-chip { font-size: 12px; font-weight: 700; color: var(--navy); background: var(--sky-bg); border: 1.2px solid var(--sky-bd); border-radius: 999px; padding: 4px 10px; text-align: left; white-space: normal; word-break: keep-all; line-height: 1.3; }
+  .nav-btns { display: grid; grid-template-columns: 1fr 1.6fr; gap: 7px; margin-top: 10px; }
+
+  /* Step 3: 30s Presentation + Voice compare */
+  .script-box { background: #F8FAFE; border: 1.5px solid var(--sky-bd); border-radius: 13px; padding: 12px; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; margin-bottom: 10px; }
+  .tmr-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card); border: 1.5px solid var(--line); border-radius: 13px; padding: 9px 12px; margin-bottom: 10px; }
+  .tmr-num { font-family: Jua, Pretendard, sans-serif; font-size: 28px; color: var(--navy); line-height: 1; }
+  .rec-box { background: var(--pink-bg); border: 1.5px solid var(--pink-bd); border-radius: 13px; padding: 10px 11px; margin-bottom: 10px; }
+  .rec-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+  .rec-btn { min-height: 38px; border-radius: 10px; border: 1.5px solid var(--pink-bd); background: var(--card); color: #8A3052; font-size: 12px; font-weight: 800; padding: 4px 5px; line-height: 1.2; word-break: keep-all; }
+  .rec-btn.rec { background: #E54B6F; border-color: #E54B6F; color: #FFF; }
+  .rec-note { font-size: 11px; color: var(--quiet); line-height: 1.38; margin: 6px 0 0; word-break: keep-all; }
+
+  /* Post-call 1-1-1 feedback card */
+  .fb-card { background: var(--card); border: 2px solid var(--sky-bd); border-radius: 16px; padding: 14px 12px; margin-bottom: 10px; }
+  .fb-item { border-radius: 12px; padding: 10px 11px; margin-top: 8px; line-height: 1.45; font-size: 13.5px; word-break: keep-all; }
+  .fb-item.praise { background: #EFFAF4; border: 1.5px solid #B5DFC7; color: #1E593D; }
+  .fb-item.fix { background: #FFF5F6; border: 1.5px solid var(--pink-bd); color: #8E2E46; }
+  .fb-item.retry { background: var(--sky-bg); border: 1.5px solid var(--sky-bd); color: var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fb-lbl { font-size: 11.5px; font-weight: 800; opacity: .88; display: block; margin-bottom: 2px; }
+
+  /* Record tab */
+  .cal-card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 10px 10px; margin-bottom: 11px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+  .cal-nav { display: flex; align-items: center; gap: 6px; }
+  .cal-arr { width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--chip-bg); color: var(--navy); font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .cal-ym { font-family: Jua, Pretendard, sans-serif; font-size: 16px; color: var(--ink); }
+  .cal-pill { font-size: 11.5px; font-weight: 800; color: #C13C56; background: #FDEEEF; border: 1.5px solid #F2BCC6; border-radius: 999px; padding: 4px 10px; }
+  .cal-dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 11.5px; font-weight: 800; color: var(--quiet); margin-bottom: 5px; }
+  .cal-dow .sun { color: #D94848; }
+  .cal-dow .sat { color: #2D6CB4; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .cal-cell { position: relative; min-height: 46px; border-radius: 10px; border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center; padding: 4px 1px 3px; overflow: hidden; }
+  .cal-cell.blank { pointer-events: none; }
+  .cal-cell.today { border-color: #E4B248; background: #FFFDF6; }
+  .cal-cell.stamped { cursor: pointer; }
+  .cal-num { font-size: 12.5px; font-weight: 800; color: var(--ink); position: relative; z-index: 2; }
+  .cal-cell.sun .cal-num, .cal-cell.hol .cal-num { color: #D94848; }
+  .cal-cell.sat:not(.hol) .cal-num { color: #2D6CB4; }
+  .cal-hol { font-size: 9px; font-weight: 700; color: #D94848; margin-top: 2px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; z-index: 2; }
+  .cal-stamp { position: absolute; inset: 3px; margin: auto; width: 34px; height: 34px; border-radius: 999px; border: 2px solid rgba(229,75,111,.82); background: rgba(255,224,232,.56); color: #C92F57; font-family: Jua, Pretendard, sans-serif; font-size: 8.5px; line-height: 1.05; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-14deg); pointer-events: none; z-index: 1; }
+  .cal-note { font-size: 11.5px; color: var(--quiet); font-weight: 600; margin: 8px 2px 0; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .stat-card { background: var(--card); border: 1.3px solid var(--line); border-radius: 11px; padding: 8px 4px; text-align: center; }
+  .stat-val { font-family: Jua, Pretendard, sans-serif; font-size: 17px; color: var(--navy); }
+  .stat-lbl { font-size: 10.5px; font-weight: 700; color: var(--quiet); margin-top: 2px; }
+  .log-item { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 11px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 13px; line-height: 1.38; }
+  .del-btn { width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid var(--red-bd); background: var(--red-bg); color: var(--red-fg); font-size: 13px; font-weight: 800; flex: 0 0 26px; display: inline-flex; align-items: center; justify-content: center; }
+  .empty { text-align: center; padding: 14px 8px; font-size: 13px; font-weight: 700; color: var(--quiet); }
+
+  /* Parent menu */
+  .seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  .opt-btn { min-height: 40px; border-radius: 11px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 13px; font-weight: 800; padding: 5px 4px; line-height: 1.2; }
+  .opt-btn small { display: block; font-size: 10.5px; font-weight: 600; opacity: .78; margin-top: 1px; }
+  .opt-btn.on { background: var(--navy); border-color: var(--navy); color: #FFF; }
+  .cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .cs-lbl { font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 4px; display: block; }
+  .dow-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
+  .dow-btn { height: 34px; border-radius: 9px; border: 1.5px solid var(--line); background: var(--card); font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .dow-btn.on { background: var(--navy); border-color: var(--navy); color: #FFF; }
+  .sched-item { background: var(--card); border: 1.5px solid var(--line); border-radius: 11px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .guard-btn { font-size: 12px; font-weight: 800; color: var(--red-fg); background: var(--red-bg); border: 1.5px solid var(--red-bd); border-radius: 9px; padding: 6px 12px; }
+
+  /* Settings Sheet Modal (Cat & Theme) */
+  .backdrop { position: fixed; inset: 0; background: rgba(34,52,79,.42); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet { width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; background: var(--card); border-radius: 22px 22px 0 0; border-top: 2px solid var(--sky-bd); padding: 14px 16px calc(22px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(34,52,79,.18); }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .sheet-title { font-family: Jua, Pretendard, sans-serif; font-size: 18px; color: var(--navy); }
+  .sheet-close { width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--chip-bg); color: var(--quiet); font-size: 17px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .set-sec { margin-bottom: 13px; }
+  .set-label { font-family: Jua, Pretendard, sans-serif; font-size: 14.5px; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+  .set-cnt { font-family: Pretendard, sans-serif; font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .cat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .cat-opt { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--chip-bg); font-size: 11px; font-weight: 700; color: var(--quiet); }
+  .cat-opt.on { background: var(--sky-bg); border-color: var(--navy); color: var(--navy); }
+  .cat-opt svg { width: 44px; height: 30px; display: block; }
+  .theme-row { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; }
+  .theme-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 9px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--chip-bg); font-size: 12.5px; font-weight: 700; color: var(--ink); flex: 0 0 auto; }
+  .theme-btn.on { border-color: var(--navy); background: var(--sky-bg); color: var(--navy); }
+  .theme-dot { width: 14px; height: 14px; border-radius: 999px; border: 1.5px solid rgba(0,0,0,.18); display: inline-block; }
+  .stage-row { display: flex; flex-wrap: nowrap; gap: 5px; }
+  .stage-btn { flex: 1 1 0; min-height: 32px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--chip-bg); font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .stage-btn.on { background: var(--navy); border-color: var(--navy); color: #FFF; }
+  .sheet-foot { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-ghost { flex: 0 0 auto; height: 42px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--chip-bg); font-family: Jua, Pretendard, sans-serif; font-size: 14.5px; color: var(--quiet); }
+  .btn-save { flex: 1 1 auto; height: 42px; border-radius: 12px; background: var(--navy); color: #FFF; font-family: Jua, Pretendard, sans-serif; font-size: 15.5px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(34,52,79,.93); color: #FFF; font-size: 13px; font-weight: 700; padding: 9px 15px; border-radius: 999px; z-index: 99; opacity: 0; pointer-events: none; transition: opacity .2s ease; max-width: 92vw; text-align: center; line-height: 1.35; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title" id="appTitle">소희 전화야옹</span>
+    </div>
+    <span class="top-cnt" id="topCount">누적 0회</span>
+  </header>
+
+  <section class="hero-split">
+    <div class="hero-card hero-left">
+      <span class="hero-date" id="heroDate">오늘</span>
+      <div class="hero-stat">이번 주 <b id="heroDone">0</b> / 3회</div>
+      <div class="hero-chks" id="heroChks" aria-label="이번 주 목표 3회 체크박스">
+        <span class="hchk">1</span><span class="hchk">2</span><span class="hchk">3</span>
+      </div>
+      <div class="hero-goal">이번 주 목표 3회</div>
+    </div>
+    <div class="hero-card hero-right">
+      <svg class="hero-hello" viewBox="0 0 112 48" aria-hidden="true">
+        <defs><path id="helloArc" d="M 10 38 Q 52 10 100 30" /></defs>
+        <text><textPath href="#helloArc" startOffset="50%" text-anchor="middle">Hello<tspan class="hello-bang">!</tspan></textPath></text>
+      </svg>
+      <div class="cat-bubble" id="catBubble">오늘도 가볍게
+시작하자냥!</div>
+      <div class="cat-col">
+        <button type="button" class="cat-btn" id="btnOpenSettings" aria-label="고양이 및 테마 설정 열기">
+          <span id="catWrap"></span>
+        </button>
+        <span class="cat-name-lbl hidden" id="catNameLbl"></span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="today" role="tab" aria-selected="true">오늘</button>
+    <button class="tab" data-tab="log" role="tab" aria-selected="false">기록</button>
+    <button class="tab" data-tab="parent" role="tab" aria-selected="false">부모 메뉴</button>
+  </nav>
+
+  <main class="panel">
+    <!-- TAB 1: 오늘 (첫 화면: 주제와 시작 버튼만!) -->
+    <div id="tabToday">
+      <!-- Mode A: Recommended 1 topic + collapsible 더보기 -->
+      <div id="viewStart">
+        <div class="topic-preview" id="topicPreview" style="margin-top:0;"></div>
+        <button type="button" class="primary-btn" id="btnStart">시작하기</button>
+        <button type="button" class="sub-btn" id="btnToggleScript" style="margin-top:9px;">통화 전 대본 보기 ▾ (질문 3개)</button>
+        <div id="preScriptBox" class="hidden" style="margin-top:10px;"></div>
+        <button type="button" class="sub-btn" id="btnToggleMore" style="margin-top:9px;">다른 주제 더보기 ▾</button>
+        <div id="moreTopicsBox" class="hidden" style="margin-top:10px;">
+          <div class="course-row" role="group" aria-label="코스 선택">
+            <button type="button" class="course-btn" data-course="daily">일상 스피킹</button>
+            <button type="button" class="course-btn on" data-course="perf">수행평가 대비</button>
+          </div>
+          <div class="topic-grid" id="topicRow"></div>
+        </div>
+      </div>
+
+      <!-- Mode W: Warm-up (지난 통화 교정 문장 1개 다시 말하기 — 첫 통화는 자동 건너뜀) -->
+      <div id="viewWarmup" class="hidden"></div>
+
+      <!-- Mode B: 3-Step Practice (따라 말하기 → 내 답변 → 30초 발표) -->
+      <div id="viewPractice" class="hidden">
+        <div class="prac-top">
+          <button type="button" class="mini-btn" id="btnBackStart">← 주제</button>
+          <span class="prac-title" id="pracTitle">주제</span>
+          <button type="button" class="mini-btn" id="btnToggleKo">한글 숨기기</button>
+        </div>
+        <div class="stepper" id="stepper">
+          <button type="button" class="stp on" data-st="1">1. 따라 말하기</button>
+          <button type="button" class="stp" data-st="2">2. 내 답변</button>
+          <button type="button" class="stp" data-st="3">3. 30초 발표</button>
+        </div>
+        <div id="pracBody"></div>
+      </div>
+
+      <!-- Mode C: Post-call 1-1-1 Feedback (칭찬 1 · 교정 1 · 다시 말할 문장 1) -->
+      <div id="viewDone" class="hidden"></div>
+    </div>
+
+    <!-- TAB 2: 기록 -->
+    <div id="tabLog" class="hidden">
+      <div class="cal-card">
+        <div class="cal-head">
+          <div class="cal-nav">
+            <button type="button" class="cal-arr" id="calPrev" aria-label="이전 달">‹</button>
+            <span class="cal-ym" id="calYm">2026년 12월</span>
+            <button type="button" class="cal-arr" id="calNext" aria-label="다음 달">›</button>
+          </div>
+          <span class="cal-pill" id="calStampBadge">참잘했어요 0일</span>
+        </div>
+        <div class="cal-dow">
+          <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="cal-note">연습을 완료한 날에 자동으로 도장이 찍혀요.</p>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="sec-label">누적 학습 현황</span></div>
+        <div class="stat-grid" id="statGrid"></div>
+      </div>
+
+      <div class="sec cream">
+        <div class="sec-head"><span class="sec-label">연습 기록</span><span class="sec-hint" id="logCntHint">0건</span></div>
+        <div id="logList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 부모 메뉴 (설정 · 시간표 통합 · 실제 전화 요청 · 초기화) -->
+    <div id="tabParent" class="hidden">
+      <div class="sec">
+        <div class="sec-head"><span class="sec-label">통화 · 연습 설정</span><span class="sec-hint" id="parentSum">3분 · 쉬움</span></div>
+        <span class="cs-lbl">통화 시간 (기본 3분)</span>
+        <div class="seg3">
+          <button type="button" class="opt-btn" data-min="3">3분<small>가볍게 (기본)</small></button>
+          <button type="button" class="opt-btn" data-min="5">5분<small>적당하게</small></button>
+          <button type="button" class="opt-btn" data-min="7">7분<small>충분히</small></button>
+        </div>
+        <span class="cs-lbl">난이도</span>
+        <div class="seg3">
+          <button type="button" class="opt-btn" data-lvl="easy">쉬움<small>한글 힌트</small></button>
+          <button type="button" class="opt-btn" data-lvl="half">보통<small>균형</small></button>
+          <button type="button" class="opt-btn" data-lvl="eng">어려움<small>영어만</small></button>
+        </div>
+        <div style="font-size:11.5px;color:var(--quiet);line-height:1.48;margin:2px 0 9px;background:var(--card);border:1.2px solid var(--sky-bd);border-radius:10px;padding:8px 10px;">
+          <b>초5 완전 초급 통화 원칙</b><br>
+          1) 통화 때는 <b>대본에 있는 질문 3개만</b> 해요.<br>
+          2) 대답을 못하면 <b>① 기다리기 → ② 한글 뜻 → ③ 답 2개 중 고르기 → ④ 따라 말하기</b> 순으로 도와요.<br>
+          3) <b>단어 하나만 말해도 칭찬</b>하고, 완성 문장을 들려준 뒤 따라 하게 해요.<br>
+          4) 처음엔 틀린 걸 바로 지적하지 않고, <b>마지막에 1개만</b> 알려 줘요.
+        </div>
+        <a class="cta-link" href="prompt:소희 전화야옹 대본 3문장만 천천히 물어봐 줘! 4단계 도움·한 단어 칭찬·마지막 1개 교정 원칙 지켜 줘.">실제 AI 전화 요청 (피클 발신)</a>
+      </div>
+
+      <div class="sec cream" id="levelRoadSec">
+        <div class="sec-head"><span class="sec-label">8단계 말하기 단계</span><span class="sec-hint" id="stageHint">1단계</span></div>
+        <div id="stageGrid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px;"></div>
+        <div id="stageDesc" style="font-size:12px;font-weight:700;color:var(--navy);background:#FFF;border:1.2px solid var(--cream-bd);border-radius:10px;padding:7px 9px;line-height:1.4;margin-bottom:8px;"></div>
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <button type="button" class="sub-btn" id="btnStageOk" style="flex:1;height:36px;font-size:12px;background:#EEF8EE;border-color:#B7DEB9;color:#2E6B31;">편하게 답함 (2/3+)</button>
+          <button type="button" class="sub-btn" id="btnStageHard" style="flex:1;height:36px;font-size:12px;background:#FDF0F3;border-color:var(--pink-bd);color:#9B4358;">조금 힘들었음</button>
+        </div>
+        <div id="stageRecent" style="font-size:11.5px;color:var(--quiet);line-height:1.42;"></div>
+        <div id="stageAlert" class="hidden" style="margin-top:6px;font-size:11.5px;font-weight:700;padding:7px 9px;border-radius:10px;background:#FFF8D6;border:1.2px solid #E5CE73;color:#6E5710;display:flex;align-items:center;justify-content:space-between;gap:6px;"></div>
+        <div style="font-size:11px;color:var(--quiet);line-height:1.42;margin-top:7px;">
+          • 처음 <b>4주는 1~2단계만</b> 진행해요.<br>
+          • <b>최근 3회</b>에서 질문 3개 중 2개 이상 편하게 답하면 <b>보호자께 먼저 물어본 뒤</b> 다음 단계로 가요.<br>
+          • <b>2번 연속 힘들어하면</b> 한 단계 낮추고, 새 주제는 <b>1단계부터</b> 시작해요.<br>
+          • 첫 통화는 <b>3개 모두 대본 질문</b>, 이후는 <b>아는 질문 2개 + 새 질문 1개</b>로 해요.
+        </div>
+      </div>
+
+      <div class="sec cream">
+        <div class="sec-head"><span class="sec-label">통화 요일 · 시각 시간표</span></div>
+        <p style="font-size:11.5px;color:var(--quiet);line-height:1.38;margin:0 0 8px;">시간표를 저장해 두는 메모예요. <b>자동 발신은 되지 않으니</b> 실제 자동 전화는 위 버튼으로 예약해 주세요.</p>
+        <div class="dow-row" id="dowRow"></div>
+        <div class="cs-grid">
+          <input class="inp" type="time" id="schedTime" value="20:00">
+          <button type="button" class="sub-btn" id="btnAddSched" style="height:38px;">시간표 추가</button>
+        </div>
+        <div id="schedList"></div>
+      </div>
+
+      <div class="sec pink">
+        <div class="sec-head"><span class="sec-label">보호자 데이터 관리</span></div>
+        <p style="font-size:12px;color:var(--quiet);line-height:1.4;margin:0 0 8px;">내 목소리 녹음은 기기 메모리에서만 잠깐 비교하고 어디에도 저장하지 않아요.</p>
+        <div id="guardBar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span style="font-size:12px;font-weight:700;color:var(--ink);">기록 · 내 답변 초기화</span>
+          <button type="button" class="guard-btn" id="btnResetAsk">전체 초기화</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 꾸미기 · 설정 모달 (고양이 클릭 시 열림) -->
+  <div class="backdrop hidden" id="setBackdrop">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="꾸미기 설정">
+      <div class="sheet-head">
+        <span class="sheet-title">꾸미기 · 설정</span>
+        <button type="button" class="sheet-close" id="btnCloseSet" aria-label="닫기">×</button>
+      </div>
+      <div class="set-sec">
+        <div class="set-label">고양이 종류</div>
+        <div class="cat-grid" id="setCatGrid"></div>
+      </div>
+      <div class="set-sec">
+        <div class="set-label">표정 미리보기</div>
+        <div class="stage-row" id="setStageRow"></div>
+      </div>
+      <div class="set-sec">
+        <div class="set-label">테마 색</div>
+        <div class="theme-row" id="setThemeRow"></div>
+      </div>
+      <div class="set-sec">
+        <div class="set-label">말풍선 입력 <span class="set-cnt" id="bubbleCnt">(0/15)</span></div>
+        <input class="inp" type="text" id="setBubbleInp" maxlength="15" placeholder="비워 두면 기본 문구">
+        <div class="set-label" style="margin-top:8px;">말풍선 폰트</div>
+        <div class="theme-row" id="setBubbleFontRow"></div>
+        <div class="set-label" style="margin-top:8px;">말풍선 글자 크기</div>
+        <div class="theme-row" id="setBubbleSizeRow"></div>
+      </div>
+      <div class="set-sec">
+        <div class="set-label">고양이 이름 (선택)</div>
+        <input class="inp" type="text" id="setCatName" maxlength="10" placeholder="예: 냥냥이, 치즈">
+      </div>
+      <div class="set-sec">
+        <div class="set-label">앱 이름</div>
+        <input class="inp" type="text" id="setAppTitle" maxlength="16" placeholder="소희 전화야옹">
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn-ghost" id="btnResetSet">기본값</button>
+        <button type="button" class="btn-save" id="btnSaveSet">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const SVG_IC = {
+  user: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M5 19.5c.8-3.6 3.7-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  users: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.8 18.8c.7-2.8 2.8-4.3 5.4-4.3s4.7 1.5 5.4 4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16.6" cy="9.8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.8 14.7c2 .3 3.7 1.6 4.4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  clock: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 7.2V12l3.2 2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  heart: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6l-6.4-6a4.1 4.1 0 0 1 5.8-5.8L12 8.4l.6-.6a4.1 4.1 0 0 1 5.8 5.8z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>',
+  plane: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.2L3.5 10.7l6.6 2.5 2.5 6.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.1 13.2l4.4-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  school: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5l8-5.8 8 5.8v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9.5 20.5v-5.5h5v5.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>',
+  food: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c3.6 0 6.5 2.2 6.5 5H5.5c0-2.8 2.9-5 6.5-5zM4 14.2h16M5.5 16.8c.5 1.8 2.2 2.8 6.5 2.8s6-1 6.5-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  chat: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 18.8l1.2-3.4A7.6 7.6 0 1 1 9 18.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  star: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.5 5.1 5.6.8-4.1 4 1 5.6L12 16.3 7 19l1-5.6-4.1-4 5.6-.8z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>',
+  mic: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  img: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9.5" r="1.5" fill="currentColor"/><path d="M5 17l4.5-4.5 3.5 3.5 3-3 3 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bulb: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.1 1.3 1.2 2.1h4.6c.1-.8.5-1.6 1.2-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+
+const TOPIC_ICONS = {
+  d_intro: SVG_IC.user, d_family: SVG_IC.users, d_daily: SVG_IC.clock, d_fav: SVG_IC.heart, d_weekend: SVG_IC.plane,
+  d_school: SVG_IC.school, d_food: SVG_IC.food, d_trip: SVG_IC.plane, d_roleplay: SVG_IC.chat, d_opinion: SVG_IC.bulb,
+  p_intro: SVG_IC.mic, p_person: SVG_IC.users, p_routine: SVG_IC.clock, p_reason: SVG_IC.heart, p_dream: SVG_IC.star,
+  p_pic: SVG_IC.img, p_past: SVG_IC.plane, p_opinion: SVG_IC.bulb, p_role: SVG_IC.chat, p_pres: SVG_IC.mic,
+};
+
+const SPK_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.8v12.4l-4.5-3.7H4z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M15.8 9a4.2 4.2 0 0 1 0 6M18.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
+
+const AREA_LABELS = {
+  A: 'A. 자기소개·기본',
+  B: 'B. 일상생활',
+  C: 'C. 상황별 회화',
+  D: 'D. 경험·의견',
+  E: 'E. 중학 수행평가',
+};
+
+const COURSES = {
+  daily: {
+    label: '일상 스피킹',
+    hint: '자연스러운 영어로 수다 떨기',
+    boxTitle: '오늘의 표현 학습',
+    topics: [
+      {
+        id: 'd_intro', area: 'A', label: '자기소개', titleEn: 'Introducing Myself', titleKo: '자기소개',
+        goal: '이름·학년·성격을 자연스럽게 말하고 인사해요', level: '쉬움',
+        vocab: [['grade','학년'],['outgoing','활발한'],['shy','수줍은'],['draw','그리다']],
+        expr: [['Nice to meet you.','만나서 반가워요.'],['I am good at ~.','~을 잘해요.']],
+        lines: [
+          { q: "Hi! What's your name?", qKo: '안녕! 이름이 뭐야?', hint: 'My name is ~ 또는 I am ~로 시작해요.', follow: 'What do your friends call you?',
+            ans: [["Hi, I'm Sohee.", '안녕, 나는 소희야.'], ['You can call me Sohee.', '소희라고 불러도 돼.']] },
+          { q: 'What grade are you in?', qKo: '몇 학년이야?', hint: '숫자 뒤에 grade를 붙여요.', follow: 'Do you like your class this year?',
+            ans: [["I'm in elementary school.", '초등학생이야.'], ["I'm almost in middle school.", '곧 중학생이 돼.']] },
+          { q: 'How would you describe yourself?', qKo: '너는 어떤 성격이야?', hint: 'kind, funny, bright 중 골라 봐요.', follow: 'Why do you think so?',
+            ans: [["I'm friendly and bright.", '친절하고 밝아.'], ["I'm a little shy at first.", '처음엔 조금 수줍어.']] },
+        ],
+        commonErr: ['I am Sohee name.', "My name is Sohee. / I'm Sohee.", '이름을 말할 때 name을 같이 쓰지 않아요.'],
+        review: ["I'm friendly and I'm good at drawing.", '나는 친절하고 그림을 잘 그려.'],
+      },
+      {
+        id: 'd_family', area: 'A', label: '가족과 친구', titleEn: 'My Family & Friends', titleKo: '가족과 친구',
+        goal: '가족과 가까운 친구의 특징을 짧게 설명해요', level: '쉬움',
+        vocab: [['funny','웃긴'],['helpful','도움이 되는'],['spend time','시간을 보내다'],['close','친한']],
+        expr: [['I live with ~.','~와 함께 살아요.'],['We always ~ together.','우린 항상 같이 ~해요.']],
+        lines: [
+          { q: 'Who do you live with?', qKo: '누구랑 같이 살아?', hint: 'mom, dad, brother/sister를 떠올려 봐요.', follow: 'Who is the funniest person at home?',
+            ans: [['I live with my parents.', '부모님과 함께 살아.'], ['We have a happy family.', '우리 가족은 화목해.']] },
+          { q: 'What do you like doing with your mom?', qKo: '엄마랑 뭐 하는 걸 좋아해?', hint: 'eat, talk, shop 같은 동사를 써요.', follow: 'When did you do that last time?',
+            ans: [['We talk and laugh a lot.', '이야기하고 많이 웃어.'], ['We go shopping together.', '같이 쇼핑하러 가.']] },
+          { q: 'Tell me about your best friend.', qKo: '가장 친한 친구를 소개해 줘.', hint: '이름 + 좋은 점 1가지를 붙여 봐요.', follow: 'How long have you been friends?',
+            ans: [['She is very kind to me.', '나한테 정말 친절해.'], ['He always makes me smile.', '항상 나를 웃게 해 줘.']] },
+        ],
+        commonErr: ['She very kind.', 'She is very kind.', '형용사 앞에는 be동사(is)가 꼭 필요해요.'],
+        review: ['My best friend always makes me laugh.', '내 단짝은 항상 나를 웃게 만들어.'],
+      },
+      {
+        id: 'd_daily', area: 'B', label: '나의 하루', titleEn: 'My Daily Routine', titleKo: '나의 하루',
+        goal: '아침부터 저녁까지 일과를 순서대로 말해요', level: '쉬움',
+        vocab: [['wake up','일어나다'],['brush','양치하다'],['academy','학원'],['tired','피곤한']],
+        expr: [['I usually ~ at ~.','보통 ~시에 ~해요.'],['After that, ~.','그다음에는 ~해요.']],
+        lines: [
+          { q: 'What time do you wake up?', qKo: '몇 시에 일어나?', hint: 'I wake up at + 시간', follow: 'Is it hard to wake up early?',
+            ans: [['I wake up at seven thirty.', '7시 반에 일어나.'], ['I wake up around eight.', '8시쯤 일어나.']] },
+          { q: 'What do you do after school?', qKo: '방과 후에 뭐 해?', hint: 'academy, homework, rest를 써 봐요.', follow: 'Which part of your day is the best?',
+            ans: [['I go to my English academy.', '영어 학원에 가.'], ['I do my homework first.', '먼저 숙제를 해.']] },
+          { q: 'What do you do before bed?', qKo: '자기 전에는 뭐 해?', hint: 'read, stretch, listen to music!', follow: 'What time do you fall asleep?',
+            ans: [['I read a book in bed.', '침대에서 책을 읽어.'], ['I listen to calm music.', '잔잔한 음악을 들어.']] },
+        ],
+        commonErr: ['I wake up in 7 o’clock.', "I wake up at 7 o'clock.", '정확한 시각 앞에는 in이 아니라 at을 써요.'],
+        review: ['After school, I study and then relax at home.', '방과 후에 공부하고 집에서 쉬어.'],
+      },
+      {
+        id: 'd_fav', area: 'A', label: '좋아하는 것', titleEn: 'My Favorite Things', titleKo: '좋아하는 것',
+        goal: '좋아하는 색·동물·활동과 간단한 이유를 말해요', level: '쉬움',
+        vocab: [['fluffy','폭신한'],['cute','귀여운'],['color','색깔'],['relaxing','마음이 편한']],
+        expr: [['My favorite ~ is ~.','내가 제일 좋아하는 ~는 ~예요.'],['because it is ~.','~하기 때문이에요.']],
+        lines: [
+          { q: 'What animal do you like best?', qKo: '어떤 동물을 제일 좋아해?', hint: 'cats, dogs, rabbits 중 말하고 이유도 덧붙여 봐요.', follow: 'Would you like to have one as a pet?',
+            ans: [['I love cute cats.', '귀여운 고양이를 정말 좋아해.'], ['Cats are soft and calm.', '고양이는 부드럽고 차분해.']] },
+          { q: 'What is your favorite color?', qKo: '제일 좋아하는 색이 뭐야?', hint: 'sky blue, pastel pink처럼 꾸며도 좋아요.', follow: 'Do you have many things in that color?',
+            ans: [['I like pastel blue best.', '파스텔 블루가 제일 좋아.'], ['Soft pink makes me happy.', '연한 분홍색을 보면 기분이 좋아져.']] },
+          { q: 'What song or show do you enjoy?', qKo: '즐겨 듣는 노래나 보는 프로가 있어?', hint: 'I enjoy watching/listening to ~', follow: 'Who watches it with you?',
+            ans: [['I like upbeat pop songs.', '신나는 팝송을 좋아해.'], ['I enjoy funny cartoons.', '재미있는 만화를 즐겨 봐.']] },
+        ],
+        commonErr: ['My favorite is cat.', 'My favorite animals are cats.', '동물 종류를 말할 땐 복수형(cats)이 자연스러워요.'],
+        review: ['I love cats because they are fluffy and cute.', '고양이는 폭신하고 귀여워서 정말 좋아해.'],
+      },
+      {
+        id: 'd_weekend', area: 'B', label: '주말과 계획', titleEn: 'My Weekend Plans', titleKo: '주말과 계획',
+        goal: '다가오는 주말 계획과 지난 주말 일을 구분해 말해요', level: '보통',
+        vocab: [['rest','쉬다'],['cafe','카페'],['excited','신나는'],['plan','계획']],
+        expr: [["I'm going to ~.",'~할 계획이에요.'],['How about you?','너는 어때?']],
+        lines: [
+          { q: 'What did you do last weekend?', qKo: '지난 주말에 뭐 했어?', hint: '과거형(went, watched, ate)을 써 봐요.', follow: 'Who did you go with?',
+            ans: [['I stayed home and rested.', '집에서 푹 쉬었어.'], ['I went out for delicious food.', '맛있는 거 먹으러 나갔어.']] },
+          { q: 'What are you going to do this Saturday?', qKo: '이번 토요일엔 뭐 할 거야?', hint: "I'm going to ~로 미래를 말해요.", follow: 'Do you need to get ready for it?',
+            ans: [["I'm going to study a little.", '공부를 조금 할 거야.'], ["I'm going to meet my friend.", '친구를 만날 거야.']] },
+          { q: 'Do you prefer staying home or going out?', qKo: '집콕이랑 외출 중 뭐가 더 좋아?', hint: 'I prefer A because ~', follow: 'What makes a weekend perfect for you?',
+            ans: [['I prefer staying home.', '나는 집에 있는 게 더 좋아.'], ['I like going out when it is sunny.', '날씨 좋으면 나가는 걸 좋아해.']] },
+        ],
+        commonErr: ['I go to the park yesterday.', 'I went to the park yesterday.', '어제(yesterday) 일이니 과거형 went를 써야 해요.'],
+        review: ["I'm going to rest and read a good book this weekend.", '이번 주말엔 쉬면서 좋은 책을 읽을 거야.'],
+      },
+      {
+        id: 'd_school', area: 'B', label: '학교생활', titleEn: 'My School Life', titleKo: '학교생활',
+        goal: '좋아하는 과목·쉬는 시간·급식을 영어로 표현해요', level: '보통',
+        vocab: [['subject','과목'],['recess','쉬는 시간'],['lunch','급식/점심'],['quiz','쪽지시험']],
+        expr: [['My favorite subject is ~.','좋아하는 과목은 ~예요.'],['During break time, ~.','쉬는 시간에는 ~해요.']],
+        lines: [
+          { q: 'What subject is the most fun?', qKo: '어떤 과목이 제일 재밌어?', hint: 'English, art, math, P.E. 중에서 골라요.', follow: 'Is any subject a bit difficult?',
+            ans: [['Art is really fun for me.', '미술이 정말 재밌어.'], ['English is getting more interesting.', '영어가 점점 흥미로워져.']] },
+          { q: 'What do you do during break time?', qKo: '쉬는 시간엔 보통 뭐 해?', hint: 'chat, drink water, draw!', follow: 'Is ten minutes enough for you?',
+            ans: [['I chat with my friends.', '친구들이랑 수다 떨어.'], ['I prepare for the next class.', '다음 수업 준비를 해.']] },
+          { q: 'What school lunch menu makes you smile?', qKo: '어떤 급식 메뉴가 나오면 기뻐?', hint: 'I love it when we have ~', follow: 'Do you usually finish all your lunch?',
+            ans: [['I love curry and rice.', '카레라이스를 좋아해.'], ['I get happy on pizza days.', '피자 나오는 날이 행복해.']] },
+        ],
+        commonErr: ['English is very interest.', 'English is very interesting.', '흥미로운은 interest가 아니라 interesting이에요.'],
+        review: ['During break time, I like chatting with my classmates.', '쉬는 시간엔 반 친구들이랑 수다 떠는 게 좋아.'],
+      },
+      {
+        id: 'd_food', area: 'C', label: '음식과 취미', titleEn: 'Food & Hobbies', titleKo: '음식과 취미',
+        goal: '좋아하는 음식 맛과 평소 취미를 자세히 말해요', level: '보통',
+        vocab: [['spicy','매운'],['sweet','달콤한'],['bake','굽다'],['practice','연습하다']],
+        expr: [['It tastes really ~.','정말 ~한 맛이 나요.'],['In my free time, ~.','여가 시간에는 ~해요.']],
+        lines: [
+          { q: 'What food can you eat every day?', qKo: '매일 먹어도 안 질리는 음식은?', hint: '맛(sweet, spicy, crispy)도 하나 넣어 봐요.', follow: 'Can you cook that food yourself?',
+            ans: [['I could eat tteokbokki every day.', '떡볶이는 매일 먹을 수 있어.'], ['I love warm pasta and garlic bread.', '따뜻한 파스타랑 마늘빵을 좋아해.']] },
+          { q: 'Do you like spicy food?', qKo: '매운 음식 잘 먹어?', hint: 'Yes, a little / Not really로 시작해요.', follow: 'What drink goes best with it?',
+            ans: [['Yes, but not too spicy.', '응, 근데 너무 매운 건 말고.'], ['Not really. I prefer sweet snacks.', '별로야. 달콤한 간식이 더 좋아.']] },
+          { q: 'What hobby helps you feel happy?', qKo: '하면 기분 좋아지는 취미가 있어?', hint: 'listening to music, drawing, cooking 등', follow: 'How often do you do it?',
+            ans: [['Drawing helps me relax.', '그림을 그리면 마음이 편해져.'], ['I enjoy listening to new songs.', '새 노래 듣는 걸 즐겨.']] },
+        ],
+        commonErr: ['I like to eating pizza.', 'I like eating pizza. / I like to eat pizza.', 'to 뒤에는 동사원형(eat)을 써야 해요.'],
+        review: ['In my free time, I love drawing and listening to music.', '여가 시간엔 그림 그리고 음악 듣는 걸 좋아해.'],
+      },
+      {
+        id: 'd_trip', area: 'D', label: '여행과 경험', titleEn: 'Trips & Memories', titleKo: '여행과 경험',
+        goal: '기억에 남는 여행지나 특별한 경험을 과거형으로 말해요', level: '보통',
+        vocab: [['beach','해변'],['view','풍경'],['take photos','사진 찍다'],['unforgettable','잊을 수 없는']],
+        expr: [['I still remember ~.','아직도 ~가 기억나요.'],['The best part was ~.','제일 좋았던 건 ~였어요.']],
+        lines: [
+          { q: 'Where was a fun place you visited?', qKo: '가 본 곳 중 어디가 재밌었어?', hint: '도시나 장소 + 느낌을 붙여 봐요.', follow: 'How did you get there?',
+            ans: [['I visited Jeju Island once.', '예전에 제주도에 갔었어.'], ['I loved the quiet beach there.', '거기 조용한 해변이 좋았어.']] },
+          { q: 'What was the best part of that trip?', qKo: '그 여행에서 뭐가 제일 좋았어?', hint: 'The best part was ~', follow: 'Did you buy any souvenirs?',
+            ans: [['The food was amazing.', '음식이 정말 맛있었어.'], ['We took lots of great photos.', '멋진 사진을 정말 많이 찍었어.']] },
+          { q: 'Where do you want to travel next?', qKo: '다음엔 어디로 여행 가고 싶어?', hint: 'I want to visit ~ someday.', follow: 'What would you do first there?',
+            ans: [['I want to visit Japan someday.', '언젠가 일본에 가 보고 싶어.'], ['I want to see the ocean again.', '바다를 또 보고 싶어.']] },
+        ],
+        commonErr: ['I was go to Busan.', 'I went to Busan.', '과거 행동에 was를 붙이지 않고 went만 써요.'],
+        review: ['The best part of the trip was taking photos by the sea.', '여행에서 제일 좋았던 건 바다에서 사진 찍은 거였어.'],
+      },
+      {
+        id: 'd_roleplay', area: 'C', label: '상황별 역할극', titleEn: 'Everyday Role-Play', titleKo: '상황별 역할극',
+        goal: '카페 주문·길 묻기·도움 요청을 정중하게 해요', level: '보통',
+        vocab: [['order','주문하다'],['excuse me','실례합니다'],['turn left','좌회전하다'],['size','사이즈']],
+        expr: [['Can I have ~, please?','~ 주실 수 있나요?'],['Could you help me?','도와주실 수 있나요?']],
+        lines: [
+          { q: 'Welcome! What would you like to order?', qKo: '어서 오세요! 무엇을 주문하시겠어요?', hint: 'Can I have ~, please?로 정중하게 주문해요.', follow: 'For here or to go?',
+            ans: [['Can I have an orange juice, please?', '오렌지 주스 한 잔 주세요.'], ['I would like a strawberry smoothie.', '딸기 스무디로 할게요.']] },
+          { q: 'Excuse me, how can I get to the library?', qKo: '실례지만 도서관에 어떻게 가요?', hint: 'Go straight and turn ~', follow: 'How long does it take on foot?',
+            ans: [['Go straight and turn left.', '쭉 가다가 왼쪽으로 도세요.'], ["It's right next to the park.", '바로 공원 옆에 있어요.']] },
+          { q: 'Oh, you look lost. Do you need help?', qKo: '길 잃으신 것 같아요. 도와드릴까요?', hint: 'Yes, please! 어디를 찾는지 말해요.', follow: 'Thank you for being so polite!',
+            ans: [["Yes, please! I'm looking for the bus stop.", '네! 버스 정류장을 찾고 있어요.'], ['Thank you, I can manage now.', '감사해요, 이제 찾을 수 있어요.']] },
+        ],
+        commonErr: ['Give me juice.', 'Can I have some juice, please?', '주문·부탁할 땐 please와 의문형이 훨씬 정중해요.'],
+        review: ['Excuse me, could you tell me where the station is?', '실례지만 역이 어디 있는지 알려 주실 수 있나요?'],
+      },
+      {
+        id: 'd_opinion', area: 'D', label: '의견 표현하기', titleEn: 'Sharing My Opinion', titleKo: '의견 표현하기',
+        goal: '짧은 질문에 내 생각과 이유 1~2개를 붙여 답해요', level: '어려움',
+        vocab: [['agree','동의하다'],['reason','이유'],['focus','집중하다'],['helpful','유용한']],
+        expr: [['In my opinion, ~.','내 생각에는 ~예요.'],['First, ~ because ~.','첫째로 ~ 때문에 ~예요.']],
+        lines: [
+          { q: 'Do you think students need less homework?', qKo: '숙제가 조금 줄어야 한다고 생각해?', hint: 'I agree/disagree because ~', follow: 'How much homework feels right to you?',
+            ans: [['I agree because we need rest too.', '쉬는 시간도 필요하니 동의해.'], ['A little homework helps us review.', '적당한 숙제는 복습에 도움이 돼.']] },
+          { q: 'Is reading books better than watching videos?', qKo: '책 읽는 게 영상 보는 것보다 나을까?', hint: '각각의 장점 하나씩 비교해 봐요.', follow: 'When do you choose a book over a video?',
+            ans: [['Books help me use my imagination.', '책은 상상력을 키워 줘서 좋아.'], ['Videos are easier to understand quickly.', '영상은 빠르게 이해하기 쉬워.']] },
+          { q: 'Should schools start later in the morning?', qKo: '학교 시작 시간이 더 늦어져야 할까?', hint: 'sleep, focus, morning routine을 써 봐요.', follow: 'Would you wake up happier then?',
+            ans: [['Yes, students would focus better.', '응, 학생들이 더 잘 집중할 것 같아.'], ['No, then school ends too late.', '아니, 그럼 하교가 너무 늦어져.']] },
+        ],
+        commonErr: ['I am agree with you.', 'I agree with you.', 'agree는 동사라서 앞에 am을 쓰지 않아요.'],
+        review: ['In my opinion, resting well helps us focus better.', '내 생각엔 잘 쉬어야 더 잘 집중할 수 있어.'],
+      },
+    ],
+  },
+  perf: {
+    label: '수행평가 대비',
+    hint: '중학교 영어 말하기 실전 준비',
+    boxTitle: '수행평가 핵심 질문',
+    topics: [
+      {
+        id: 'p_intro', area: 'E', label: '자기소개 발표', titleEn: 'Self Introduction', titleKo: '자기소개 발표',
+        goal: '30초 안에 이름·장점·관심사를 또렷하게 발표해요', level: '쉬움',
+        vocab: [['introduce','소개하다'],['strength','장점'],['goal','목표'],['confident','자신감 있는']],
+        expr: [['Let me introduce myself.','제 소개를 할게요.'],['My strength is ~.','제 장점은 ~입니다.']],
+        lines: [
+          { q: 'Start your 30-second self introduction.', qKo: '30초 자기소개를 시작해 볼래요?', hint: 'Hello everyone! + 이름 + 학교 순서로 시작해요.', follow: 'Add one fun fact about yourself!',
+            ans: [["Hello everyone, I'm Sohee.", '여러분 안녕하세요, 저는 소희예요.'], ['I love learning new English words.', '새 영어 단어 배우는 걸 좋아해요.']] },
+          { q: 'What is one strength you are proud of?', qKo: '자랑스러운 장점 하나가 뭐예요?', hint: 'My strength is being ~ / I always try to ~', follow: 'Can you give a short example?',
+            ans: [['My strength is never giving up.', '제 장점은 포기하지 않는 거예요.'], ['I am good at listening to friends.', '친구 이야기를 잘 들어 줘요.']] },
+          { q: 'What is your goal for next year?', qKo: '내년 목표는 무엇인가요?', hint: 'Next year, I want to ~', follow: 'How will you practice for it?',
+            ans: [['I want to speak English confidently.', '영어를 자신 있게 말하고 싶어요.'], ['I want to read more English books.', '영어 책을 더 많이 읽고 싶어요.']] },
+        ],
+        commonErr: ['Let me introduce me.', 'Let me introduce myself.', '자기 자신을 소개할 땐 me 대신 myself를 써요.'],
+        review: ['Hello everyone, let me introduce myself briefly.', '안녕하세요 여러분, 제 소개를 간단히 할게요.'],
+      },
+      {
+        id: 'p_person', area: 'E', label: '가족·친구 소개', titleEn: 'Introducing a Person', titleKo: '가족 및 친구 소개',
+        goal: '한 사람의 외모·성격·좋아하는 점을 연결해 말해요', level: '쉬움',
+        vocab: [['wear','입다/쓰다'],['hardworking','성실한'],['polite','예의 바른'],['respect','존경하다']],
+        expr: [['I want to introduce ~.','~를 소개하고 싶어요.'],['The person I admire is ~.','제가 존경하는 분은 ~예요.']],
+        lines: [
+          { q: 'Who would you like to introduce today?', qKo: '오늘 누구를 소개하고 싶나요?', hint: '관계 + 이름을 한 문장으로 말해요.', follow: 'How did you become close?',
+            ans: [['I want to introduce my mother.', '우리 엄마를 소개하고 싶어요.'], ['Today I will talk about my best friend.', '오늘은 단짝 친구에 대해 말할게요.']] },
+          { q: 'What does that person look like?', qKo: '그 사람은 어떻게 생겼나요?', hint: 'hair, glasses, smile을 묘사해 봐요.', follow: 'What is their personality like?',
+            ans: [['She has a warm, bright smile.', '따뜻하고 밝은 미소를 가졌어요.'], ['He is tall and wears glasses.', '키가 크고 안경을 썼어요.']] },
+          { q: 'Why is that person special to you?', qKo: '그 사람이 왜 특별한가요?', hint: 'because + 구체적 행동 1가지!', follow: 'What do you want to say to them?',
+            ans: [['She always supports and encourages me.', '항상 저를 응원하고 격려해 줘요.'], ['I can trust him with anything.', '어떤 일이든 믿고 맡길 수 있어요.']] },
+        ],
+        commonErr: ['He have short hair.', 'He has short hair.', '3인칭 단수(he/she) 뒤에는 have가 아니라 has예요.'],
+        review: ['She has a bright smile and always encourages me.', '그녀는 밝은 미소를 가졌고 항상 나를 응원해 줘.'],
+      },
+      {
+        id: 'p_routine', area: 'E', label: '나의 하루 설명', titleEn: 'Describing My Day', titleKo: '나의 하루 설명',
+        goal: '시간 연결어(First, Then, Finally)로 일과를 발표해요', level: '보통',
+        vocab: [['schedule','일정'],['prepare','준비하다'],['finish','끝내다'],['proud','뿌듯한']],
+        expr: [['First, ~. Then, ~.','먼저 ~. 그다음엔 ~.'],['Finally, I go to bed.','마지막으로 잠자리에 들어요.']],
+        lines: [
+          { q: 'Describe your morning step by step.', qKo: '아침 일과를 순서대로 설명해 줘.', hint: 'First ~, Then ~ 두 연결어를 써요.', follow: 'What do you usually eat for breakfast?',
+            ans: [['First, I wake up and wash my face.', '먼저 일어나서 세수해요.'], ['Then I eat breakfast and pack my bag.', '그다음 아침 먹고 가방을 챙겨요.']] },
+          { q: 'How do you manage your afternoon?', qKo: '오후 시간은 어떻게 보내요?', hint: 'After school / In the afternoon', follow: 'Do you take short breaks while studying?',
+            ans: [['After school, I attend my academies.', '방과 후에는 학원에 다녀요.'], ['I always finish my homework before dinner.', '저녁 전에 숙제를 꼭 끝내요.']] },
+          { q: 'How do you end a busy day?', qKo: '바쁜 하루를 어떻게 마무리해요?', hint: 'Finally, ~로 마무리해요.', follow: 'What makes you feel proud at night?',
+            ans: [['Finally, I check my planner and sleep.', '마지막으로 플래너를 확인하고 자요.'], ['I feel proud when I finish everything.', '할 일을 다 끝내면 뿌듯해요.']] },
+        ],
+        commonErr: ['Then I go to bed at 10 yesterday.', 'Then I went to bed at 10 last night.', '어젯밤(last night)은 과거형 went를 써요.'],
+        review: ['First I finish my homework, and then I rest.', '먼저 숙제를 끝내고 나서 쉬어.'],
+      },
+      {
+        id: 'p_reason', area: 'E', label: '좋아하는 것과 이유', titleEn: 'Favorites & Reasons', titleKo: '좋아하는 것과 이유',
+        goal: '좋아하는 대상을 밝히고 2가지 근거를 논리적으로 말해요', level: '보통',
+        vocab: [['reason','이유'],['because of','~ 때문에'],['especially','특히'],['enjoyable','즐거운']],
+        expr: [['There are two reasons.','두 가지 이유가 있어요.'],['Second, it helps me ~.','둘째로 그것은 제가 ~하도록 도와줘요.']],
+        lines: [
+          { q: 'Name one thing you truly love.', qKo: '진심으로 좋아하는 한 가지를 말해 줘.', hint: 'I truly love ~', follow: 'When did you start liking it?',
+            ans: [['I truly love drawing characters.', '캐릭터 그리기를 정말 좋아해요.'], ['My favorite season is spring.', '제가 제일 좋아하는 계절은 봄이에요.']] },
+          { q: 'Give two reasons why you like it.', qKo: '좋아하는 이유 두 가지를 말해 볼래요?', hint: 'First ~ / Second ~', follow: 'Which reason is bigger for you?',
+            ans: [['First, it is fun and creative.', '첫째, 재밌고 창의적이에요.'], ['Second, it helps me express feelings.', '둘째, 감정을 표현하는 데 도움이 돼요.']] },
+          { q: 'Would you recommend it to classmates?', qKo: '친구들에게도 추천하고 싶나요?', hint: 'Yes, I recommend it because ~', follow: 'How should a beginner start?',
+            ans: [['Yes, anyone can start easily.', '네, 누구나 쉽게 시작할 수 있어요.'], ['It is a great way to relieve stress.', '스트레스를 푸는 좋은 방법이에요.']] },
+        ],
+        commonErr: ['Because it fun.', 'Because it is fun.', 'because 뒤에도 주어+동사(it is)가 다 와야 해요.'],
+        review: ['First it is enjoyable, and second it lowers my stress.', '첫째로 즐겁고, 둘째로 스트레스를 줄여 줘요.'],
+      },
+      {
+        id: 'p_dream', area: 'E', label: '미래의 꿈', titleEn: 'My Dream Job', titleKo: '미래의 꿈',
+        goal: '되고 싶은 직업과 노력 계획을 미래형으로 발표해요', level: '보통',
+        vocab: [['designer','디자이너'],['veterinarian','수의사'],['care for','돌보다'],['effort','노력']],
+        expr: [['In the future, I want to be ~.','미래에 ~가 되고 싶어요.'],['To achieve this, I will ~.','이걸 이루기 위해 ~할 거예요.']],
+        lines: [
+          { q: 'What do you want to be in the future?', qKo: '미래에 어떤 사람이 되고 싶나요?', hint: '직업이 아직 없어도 하고 싶은 일을 말해도 돼요!', follow: 'What inspired that dream?',
+            ans: [['I want to be a veterinarian.', '수의사가 되고 싶어요.'], ['I dream of becoming a designer.', '디자이너가 되는 게 꿈이에요.']] },
+          { q: 'Why does that job fit you?', qKo: '그 일이 너랑 왜 잘 맞을까?', hint: '성격이나 잘하는 점을 연결해요.', follow: 'What would be the hardest part?',
+            ans: [['I love caring for sick animals.', '아픈 동물을 돌보는 걸 좋아해요.'], ['I enjoy making pretty, useful things.', '예쁘고 유용한 걸 만드는 게 좋아요.']] },
+          { q: 'What will you do to reach your goal?', qKo: '그 꿈을 이루려고 어떤 노력을 할 거야?', hint: 'I will practice/study ~ every day.', follow: 'Who supports your dream the most?',
+            ans: [['I will study English and science hard.', '영어랑 과학을 열심히 공부할 거예요.'], ['I will keep drawing every week.', '매주 꾸준히 그림을 그릴 거예요.']] },
+        ],
+        commonErr: ['I want to designer.', 'I want to be a designer.', '직업 앞에는 꼭 be a ~가 들어가요.'],
+        review: ['To achieve my dream, I will practice little by little.', '꿈을 이루기 위해 조금씩 연습할 거예요.'],
+      },
+      {
+        id: 'p_pic', area: 'E', label: '장소·그림 묘사', titleEn: 'Describing a Picture', titleKo: '장소와 그림 묘사',
+        goal: '위치 전치사와 현재진행형으로 그림을 생생히 묘사해요', level: '보통',
+        vocab: [['in the middle','가운데에'],['behind','뒤에'],['smiling','미소 짓는'],['peaceful','평화로운']],
+        expr: [['In this picture, I can see ~.','이 그림에서 ~가 보여요.'],['They are ~ing ~.','그들은 ~하고 있어요.']],
+        lines: [
+          { q: 'What can you see in the picture overall?', qKo: '그림 전체적으로 무엇이 보이나요?', hint: 'In this picture, I can see ~', follow: 'Is it indoors or outdoors?',
+            ans: [['I can see a sunny park.', '햇살 가득한 공원이 보여요.'], ['There are two kids playing.', '아이 두 명이 놀고 있어요.']] },
+          { q: 'What are the people doing right now?', qKo: '사람들이 지금 무엇을 하고 있나요?', hint: 'be + ~ing 현재진행형을 써요.', follow: 'What is next to them?',
+            ans: [['A girl is reading under a tree.', '소녀가 나무 아래서 책을 읽고 있어요.'], ['A cat is sleeping beside the bench.', '고양이가 벤치 옆에서 자고 있어요.']] },
+          { q: 'How does this picture make you feel?', qKo: '이 그림을 보면 어떤 느낌이 드나요?', hint: 'peaceful, cozy, cheerful 중 골라 봐요.', follow: 'Would you like to visit that place?',
+            ans: [['It looks very peaceful and warm.', '정말 평화롭고 따뜻해 보여요.'], ['It reminds me of a spring picnic.', '봄 소풍이 떠올라요.']] },
+        ],
+        commonErr: ['A boy playing soccer.', 'A boy is playing soccer.', '그림 속 동작은 is + ~ing로 말해야 해요.'],
+        review: ['In the middle of the picture, a cat is sleeping peacefully.', '그림 가운데에서 고양이가 평화롭게 자고 있어요.'],
+      },
+      {
+        id: 'p_past', area: 'E', label: '과거 경험 설명', titleEn: 'Talking About Experiences', titleKo: '과거 경험 설명',
+        goal: '잊지 못할 경험을 언제·어디서·느낌 순서로 말해요', level: '어려움',
+        vocab: [['nervous','긴장된'],['succeed','성공하다'],['learned','배웠다'],['memorable','기억에 남는']],
+        expr: [['One of my best memories was ~.','가장 좋은 기억 중 하나는 ~였어요.'],['From this, I learned ~.','이 일로 ~를 배웠어요.']],
+        lines: [
+          { q: 'Tell me about a memorable experience.', qKo: '기억에 남는 경험을 하나 들려줘.', hint: 'Last year / Last summer + 과거형', follow: 'How did you feel right before it?',
+            ans: [['I tried speaking on stage last year.', '작년에 무대에서 말해 봤어요.'], ['I baked cookies for my family once.', '가족에게 쿠키를 구워 준 적이 있어요.']] },
+          { q: 'Were you nervous or excited at that time?', qKo: '그때 긴장됐어요, 신났어요?', hint: 'At first ~, but later ~', follow: 'Did anything surprise you?',
+            ans: [['At first I was nervous, then proud.', '처음엔 떨렸지만 나중엔 뿌듯했어요.'], ['Everyone cheered for me happily.', '모두가 기쁘게 응원해 줬어요.']] },
+          { q: 'What did you learn from that moment?', qKo: '그 순간에서 무엇을 배웠나요?', hint: 'I learned that ~', follow: 'Would you try it again?',
+            ans: [['I learned that trying is important.', '도전하는 게 중요하다는 걸 배웠어요.'], ['Practice makes me much braver.', '연습하면 훨씬 용감해진다는 걸 알았어요.']] },
+        ],
+        commonErr: ['I learn many things yesterday.', 'I learned many things yesterday.', '과거의 배움은 learned를 써야 해요.'],
+        review: ['At first I was nervous, but I learned to be brave.', '처음엔 떨렸지만 용감해지는 법을 배웠어요.'],
+      },
+      {
+        id: 'p_opinion', area: 'E', label: '의견과 근거 발표', titleEn: 'Giving Opinions', titleKo: '의견과 근거 발표',
+        goal: '주장-근거-마무리 3단 구조로 의견을 발표해요', level: '어려움',
+        vocab: [['environment','환경'],['recycle','재활용하다'],['reduce','줄이다'],['action','행동']],
+        expr: [['I strongly believe ~.','저는 ~라고 생각해요.'],['We should start by ~ing.','~하는 것부터 시작해야 해요.']],
+        lines: [
+          { q: 'Why should we protect the environment?', qKo: '우리가 왜 환경을 보호해야 할까요?', hint: 'for our future / animals / clean air', follow: 'What small habit do you already do?',
+            ans: [['We need clean air and water.', '깨끗한 공기와 물이 필요해요.'], ['Animals lose their homes without care.', '관심이 없으면 동물들이 집을 잃어요.']] },
+          { q: 'What is one easy action students can take?', qKo: '학생들이 쉽게 할 수 있는 행동은?', hint: 'tumbler, recycling, turning off lights', follow: 'How often do you do that?',
+            ans: [['We can carry reusable tumblers.', '다회용 텀블러를 들고 다닐 수 있어요.'], ['We should turn off unused lights.', '안 쓰는 불은 꼭 꺼야 해요.']] },
+          { q: 'Wrap up your opinion in one sentence.', qKo: '마지막 한 문장으로 의견을 정리해 줘.', hint: 'Small actions can ~', follow: 'Great conclusion!',
+            ans: [['Small actions can make a big change.', '작은 행동이 큰 변화를 만들 수 있어요.'], ['Let us protect our Earth together.', '함께 지구를 지켜요.']] },
+        ],
+        commonErr: ['We should to recycle plastic.', 'We should recycle plastic.', '조동사 should 뒤에는 to 없이 동사원형이 와요.'],
+        review: ['I believe small daily habits can protect our Earth.', '매일의 작은 습관이 지구를 지킬 수 있다고 믿어요.'],
+      },
+      {
+        id: 'p_role', area: 'E', label: '상황별 대화', titleEn: 'Situational Dialogue', titleKo: '상황별 대화',
+        goal: '약속 잡기·초대·거절을 자연스럽고 공손하게 해요', level: '보통',
+        vocab: [['invite','초대하다'],['available','시간 되는'],['maybe next time','다음에'],['sound great','좋게 들리다']],
+        expr: [['Would you like to ~?','~하시겠어요?'],['Sounds great! What time?','좋아요! 몇 시예요?']],
+        lines: [
+          { q: 'Would you like to study together on Friday?', qKo: '금요일에 같이 공부할래?', hint: '수락(Sounds great!) 또는 정중한 거절(Sorry, I have ~)', follow: 'Where should we meet?',
+            ans: [['Sounds great! Let us meet at four.', '좋아! 4시에 만나자.'], ["Sorry, I have a class. How about Saturday?", '미안, 수업이 있어. 토요일은 어때?']] },
+          { q: 'I have two tickets to a movie. Want to come?', qKo: '영화표가 두 장 있어. 같이 갈래?', hint: '고마움 + 대답을 붙여 봐요.', follow: 'Which snack should we get?',
+            ans: [['Thanks for asking! I would love to.', '물어봐 줘서 고마워! 꼭 갈래.'], ['Maybe next time. I already have plans.', '다음에 가자. 이미 약속이 있어.']] },
+          { q: 'Could you repeat that a little slower?', qKo: '조금만 더 천천히 다시 말해 줄래?', hint: 'Of course! 천천히 말하겠다고 답해요.', follow: 'Did you catch it this time?',
+            ans: [['Of course! Let me say it again.', '물론이지! 다시 말해 줄게.'], ['Sure, no problem at all.', '그럼, 전혀 문제없어.']] },
+        ],
+        commonErr: ['I am sorry, I cannot going.', "I'm sorry, I can't go.", 'cannot 뒤에는 동사원형(go)을 써야 해요.'],
+        review: ["Thanks for inviting me! I'd love to join you.", '초대해 줘서 고마워! 꼭 같이 가고 싶어.'],
+      },
+      {
+        id: 'p_pres', area: 'E', label: '주제별 발표', titleEn: 'Giving a Short Presentation', titleKo: '주제별 발표',
+        goal: '도입-본론-결론을 갖춘 1분 미니 발표를 완성해요', level: '어려움',
+        vocab: [['compare','비교하다'],['advantage','장점'],['conclusion','결론'],['audience','청중']],
+        expr: [['Today my topic is ~.','오늘 제 주제는 ~입니다.'],['Thank you for listening.','들어 주셔서 감사합니다.']],
+        lines: [
+          { q: 'Open your presentation clearly.', qKo: '발표 첫인사를 또렷하게 열어 볼래요?', hint: 'Hello! Today I will talk about ~', follow: 'Speak slightly slower on your key word.',
+            ans: [['Today my topic is healthy habits.', '오늘 제 주제는 건강한 습관입니다.'], ['I will compare reading and audiobooks.', '독서와 오디오북을 비교해 볼게요.']] },
+          { q: 'Share one main point with an example.', qKo: '핵심 내용과 예시 하나를 말해 줘.', hint: 'For example, ~', follow: 'Can you add a second advantage?',
+            ans: [['Sleeping well gives us more energy.', '잘 자면 에너지가 더 많이 생겨요.'], ['For example, walking helps clear our mind.', '예를 들어 산책은 머리를 맑게 해 줘요.']] },
+          { q: 'Finish your presentation politely.', qKo: '발표를 예의 바르게 마무리해 볼까요?', hint: 'In conclusion, ~ Thank you for listening.', follow: 'Awesome job completing the talk!',
+            ans: [['In conclusion, balance makes us happy.', '결론적으로 균형이 우리를 행복하게 해요.'], ['Thank you for listening to my speech.', '제 발표를 들어 주셔서 감사합니다.']] },
+        ],
+        commonErr: ['Thank you for listen.', 'Thank you for listening.', '전치사 for 뒤에는 동명사(~ing)가 와요.'],
+        review: ['In conclusion, small habits matter. Thank you for listening.', '결론적으로 작은 습관이 중요해요. 들어 주셔서 감사합니다.'],
+      },
+    ],
+  },
+};
+
+const CATS = [
+  { k: 'white',  name: '흰냥이',   base: '#FFFDF9', line: '#4A392E', feat: '#4A392E', deco: '' },
+  { k: 'cheese', name: '치즈냥',   base: '#FFD99A', line: '#4A392E', feat: '#4A392E', deco: 'cheese' },
+  { k: 'calico', name: '삼색냥',   base: '#FFF8EC', line: '#4A392E', feat: '#4A392E', deco: 'calico' },
+  { k: 'black',  name: '깜냥이',   base: '#574D49', line: '#34281F', feat: '#FFF3E4', deco: '' },
+  { k: 'tabby',  name: '고등어냥', base: '#A9B4BF', line: '#4A392E', feat: '#4A392E', deco: 'tabby' }
+];
+const STAGES = [
+  { k: 'relax', name: '여유' },
+  { k: 'focus', name: '집중' },
+  { k: 'urgent', name: '조급' },
+  { k: 'panic', name: '다급' },
+  { k: 'done', name: '완료' }
+];
+const THEMES = [
+  { k: 'sky', name: '하늘', dot: '#C4D9EE' },
+  { k: 'cream', name: '크림', dot: '#F4DFC0' },
+  { k: 'mint', name: '민트', dot: '#BFE4CF' },
+  { k: 'lavender', name: '라벤더', dot: '#D9CBF2' },
+  { k: 'pink', name: '분홍', dot: '#F5C6D4' }
+];
+
+const HOLIDAYS = {
+  '2026-01-01': '신정',
+  '2026-02-16': '설연휴', '2026-02-17': '설날', '2026-02-18': '설연휴',
+  '2026-03-01': '삼일절', '2026-03-02': '삼일절',
+  '2026-05-01': '노동절', '2026-05-05': '어린이날',
+  '2026-05-24': '부처님날', '2026-05-25': '부처님날',
+  '2026-06-03': '지방선거', '2026-06-06': '현충일', '2026-07-17': '제헌절',
+  '2026-08-15': '광복절', '2026-08-17': '광복절',
+  '2026-09-24': '추석연휴', '2026-09-25': '추석', '2026-09-26': '추석연휴',
+  '2026-10-03': '개천절', '2026-10-05': '개천절', '2026-10-09': '한글날',
+  '2026-12-25': '성탄절',
+  '2027-01-01': '신정',
+  '2027-02-06': '설연휴', '2027-02-07': '설날', '2027-02-08': '설연휴', '2027-02-09': '설날',
+  '2027-03-01': '삼일절', '2027-05-01': '노동절', '2027-05-03': '노동절',
+  '2027-05-05': '어린이날', '2027-05-13': '부처님날', '2027-06-06': '현충일',
+  '2027-07-17': '제헌절', '2027-07-19': '제헌절',
+  '2027-08-15': '광복절', '2027-08-16': '광복절',
+  '2027-09-14': '추석연휴', '2027-09-15': '추석', '2027-09-16': '추석연휴',
+  '2027-10-03': '개천절', '2027-10-04': '개천절', '2027-10-09': '한글날', '2027-10-11': '한글날',
+  '2027-12-25': '성탄절', '2027-12-27': '성탄절'
+};
+
+
+const DOW_LABELS = ['월','화','수','목','금','토','일'];
+const S = window.localStorage;
+let catUid = 0;
+
+function get(k, d){ try { const v = S.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+function set(k, v){ try { S.setItem(k, v); } catch (e) {} }
+function rem(k){ try { S.removeItem(k); } catch (e) {} }
+function esc(s){ return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+const BUBBLE_FONTS = [
+  { k: 'base', name: '기본', fam: "'Pretendard', -apple-system, sans-serif", bump: 0 },
+  { k: 'jua', name: '둥근체', fam: "'Jua', 'Pretendard', sans-serif", bump: 0.2 },
+  { k: 'gaegu', name: '손글씨', fam: "'Gaegu', 'Pretendard', sans-serif", bump: 1 },
+  { k: 'pen', name: '펜글씨', fam: "'Nanum Pen', 'Pretendard', sans-serif", bump: 2 },
+];
+const BUBBLE_SIZES = [
+  { k: 'sm', name: '작게', px: 9.5 },
+  { k: 'md', name: '보통', px: 11 },
+  { k: 'lg', name: '크게', px: 12.5 },
+];
+function formatBubbleText(s){
+  const t = String(s || '').trim().slice(0, 15);
+  if (!t) return '';
+  if (t.length <= 6) return t;
+  const mid = Math.ceil(t.length / 2);
+  let best = -1;
+  for (let i = 2; i < t.length - 1; i++) {
+    if (t[i] === ' ' && (best === -1 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+  }
+  if (best !== -1) return t.slice(0, best).trim() + '\n' + t.slice(best + 1).trim();
+  return t.slice(0, mid) + '\n' + t.slice(mid);
+}
+
+let state = {
+  tab: 'today',
+  course: (get('sc_course', 'perf') === 'basic' ? 'daily' : get('sc_course', 'perf')),
+  topic: get('sc_topic', 'p_intro'),
+  minutes: get('sc_minutes', '3'),
+  level: get('sc_level', 'easy'),
+  hideKo: get('sc_hide_ko', '0') === '1',
+  cat: get('sc_cat', 'white'),
+  theme: get('sc_theme', 'sky'),
+  bubble: get('sc_bubble', ''),
+  bubbleFont: get('sc_bubble_font', 'base'),
+  bubbleSize: get('sc_bubble_size', 'md'),
+  catName: get('sc_cat_name', ''),
+  appTitle: get('sc_app_title', '소희 전화야옹'),
+  previewStage: '',
+  mode: 'start', // start | warmup | practice | done
+  showMore: false,
+  showScript: false,
+  step: 1,       // 1: 따라 말하기 | 2: 내 답변 | 3: 30초 발표
+  schedDows: [0, 2, 4],
+  calY: new Date().getFullYear(),
+  calM: new Date().getMonth(),
+  timerId: null,
+  secLeft: 30,
+  mediaRec: null,
+  recUrl: '',
+  lastResult: null,
+};
+if (!COURSES[state.course]) state.course = 'perf';
+if (!COURSES[state.course].topics.some(t => t.id === state.topic)) state.topic = COURSES[state.course].topics[0].id;
+if (!['3','5','7'].includes(state.minutes)) state.minutes = '3';
+if (!['easy','half','eng'].includes(state.level)) state.level = 'easy';
+if (!CATS.some(c => c.k === state.cat)) state.cat = 'white';
+if (!THEMES.some(t => t.k === state.theme)) state.theme = 'sky';
+
+// Ensure beginner-friendly order: 자기소개 → 가족·친구 → 하루 → 좋아하는 것 → ... → 의견/발표 맨 뒤
+const TOPIC_ORDER_TAIL = ['d_opinion', 'p_role', 'p_pres', 'p_opinion'];
+['daily', 'perf'].forEach(ck => {
+  if (COURSES[ck] && Array.isArray(COURSES[ck].topics)) {
+    COURSES[ck].topics.sort((a, b) => {
+      const ia = TOPIC_ORDER_TAIL.indexOf(a.id);
+      const ib = TOPIC_ORDER_TAIL.indexOf(b.id);
+      if (ia === -1 && ib === -1) return 0;
+      if (ia === -1) return -1;
+      if (ib === -1) return 1;
+      return ia - ib;
+    });
+  }
+});
+
+function currentTopic(){
+  const cObj = COURSES[state.course] || COURSES.perf;
+  return cObj.topics.find(t => t.id === state.topic) || cObj.topics[0];
+}
+
+function getMyMap(topicId){
+  try { return JSON.parse(get('sc_my_map_' + topicId, '{}')) || {}; } catch (e) { return {}; }
+}
+function saveMyMap(topicId, obj){
+  set('sc_my_map_' + topicId, JSON.stringify(obj));
+}
+
+function pickEnglishVoice(){
+  const voices = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+  const en = voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+  return en.find(v => /en-us/i.test(v.lang) && /google|samantha|aria|jenny|natural/i.test(v.name))
+    || en.find(v => /en-us/i.test(v.lang))
+    || en[0] || null;
+}
+function speak(text){
+  if (!text) return;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = state.level === 'easy' ? 0.78 : state.level === 'half' ? 0.90 : 1.0;
+    const v = pickEnglishVoice();
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } else {
+    showToast('이 화면에선 듣기가 지원되지 않아요. Chrome에서 열면 들려요!');
+  }
+}
+
+function applyTheme(){
+  if (state.theme === 'sky') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', state.theme);
+  const title = (state.appTitle || '소희 전화야옹').trim() || '소희 전화야옹';
+  document.title = title;
+  document.getElementById('appTitle').textContent = title;
+}
+
+function plannerCatSVG(key, stage, isSmall){
+  const c = CATS.find(x => x.k === key) || CATS[0];
+  const uid = 'cf' + (++catUid);
+  const L = c.line, F = c.feat;
+  const FACE_FILL = 'M39.7 45.1 C30.1 52.5 23.2 64.2 23.2 84.3 C23.2 119.3 67.5 154.3 118 154.3 C168.5 154.3 213.7 119.3 213.7 84.3 C213.7 64.2 206.7 51.5 200.7 45.1 L197.2 40.3 L149.8 37.2 L98 37.2 L88.4 40.9 L51 40.3 Z';
+  const FACE_LINE = 'M39.7 45.1 C30.1 52.5 23.2 64.2 23.2 84.3 C23.2 119.3 67.5 154.3 118 154.3 C168.5 154.3 213.7 119.3 213.7 84.3 C213.7 64.2 206.7 51.5 200.7 45.1';
+  const EAR_L = 'M51 40.3 L70.6 7 L88.4 40.9';
+  const EAR_R = 'M149.8 37.2 L170.2 7 L197.2 40.3';
+  const TOP_LINE = 'M98 37.2 L140.6 37.2';
+  const heartAt = (cx, cy, k, color, fill) =>
+    '<path transform="translate(' + cx + ' ' + cy + ') scale(' + k + ')" d="M0 12 C-1.5 10 -9 5 -9 -2 C-9 -7.5 -3.8 -9.8 -1.6 -7.2 C-0.7 -6.1 -0.2 -4.4 0 -3.2 C0.2 -4.4 0.7 -6.1 1.6 -7.2 C3.8 -9.8 9 -7.5 9 -2 C9 5 1.5 10 0 12 Z" fill="' + fill + '" stroke="' + color + '" stroke-width="' + (5.2 / k).toFixed(2) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  const starAt = (cx, cy, r) => {
+    const s = r * 0.3;
+    const d = 'M' + cx + ' ' + (cy - r) + ' L' + (cx + s) + ' ' + (cy - s) + ' L' + (cx + r) + ' ' + cy + ' L' + (cx + s) + ' ' + (cy + s) + ' L' + cx + ' ' + (cy + r) + ' L' + (cx - s) + ' ' + (cy + s) + ' L' + (cx - r) + ' ' + cy + ' L' + (cx - s) + ' ' + (cy - s) + ' Z';
+    return '<path d="' + d + '" fill="#F2B33D"/>';
+  };
+  const dropAt = (x, y, k) =>
+    '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><path d="M0 -10 C0 -10 -6 -2.5 -6 1.5 C-6 4.6 -3.4 6.8 0 6.8 C3.4 6.8 6 4.6 6 1.5 C6 -2.5 0 -10 0 -10 Z" fill="#8CD0FF" stroke="#31608A" stroke-width="2.2" stroke-linejoin="round"/></g>';
+
+  let deco = '';
+  if (c.deco === 'cheese') deco = '<ellipse cx="118" cy="43" rx="20.9" ry="13.8" fill="#F3BE7A" opacity=".62"/><path d="M109.3 38.8 L109.3 53.6 M118 36.6 L118 55.7 M126.7 38.8 L126.7 53.6" fill="none" stroke="#D99346" stroke-width="2.8" stroke-linecap="round" opacity=".78"/>';
+  else if (c.deco === 'calico') deco = '<ellipse cx="46.7" cy="49.4" rx="23.5" ry="22.3" fill="#F2AD6E" opacity=".92"/><ellipse cx="195.4" cy="51.5" rx="20.9" ry="21.2" fill="#6A594D" opacity=".88"/>';
+  else if (c.deco === 'tabby') deco = '<path d="M109.3 38.8 L109.3 53.6 M118 36.6 L118 55.7 M126.7 38.8 L126.7 53.6" fill="none" stroke="#6B7A88" stroke-width="2.8" stroke-linecap="round"/><path d="M44 60 Q51 61 56.2 64.2 M192.8 60 Q185.9 61 180.6 64.2" fill="none" stroke="#6B7A88" stroke-width="2.6" stroke-linecap="round"/>';
+
+  let expr = '', doneNote = '';
+  if (stage === 'focus') {
+    expr = '<circle cx="85.8" cy="74.8" r="4.8" fill="' + F + '"/><circle cx="146.7" cy="74.8" r="4.8" fill="' + F + '"/>'
+      + '<path d="M101 99.2 C101 105 105 106.8 107.6 103.4 C109.5 101.1 111 99.7 112.8 99.7 C114.5 99.7 116.1 101.1 118 103.4 C120.6 106.8 124.5 105 124.5 99.2" fill="none" stroke="' + F + '" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  } else if (stage === 'urgent') {
+    expr = '<path d="M78.8 66.8 L90.2 74.8 L78.8 82.8" fill="none" stroke="' + F + '" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="M153.7 66.8 L142.4 74.8 L153.7 82.8" fill="none" stroke="' + F + '" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="M98.9 101.3 Q102.3 96 105.8 101.3 Q109.3 106.6 112.8 101.3 Q116.3 96 119.7 101.3 Q123.2 106.6 126.7 101.3" fill="none" stroke="' + F + '" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>'
+      + dropAt(210.2, 26, 1.05);
+  } else if (stage === 'panic') {
+    expr = '<circle cx="85.8" cy="74.8" r="9.6" fill="#FFFFFF" stroke="' + F + '" stroke-width="3.4"/>'
+      + '<circle cx="146.7" cy="74.8" r="9.6" fill="#FFFFFF" stroke="' + F + '" stroke-width="3.4"/>'
+      + '<circle cx="85.8" cy="76.4" r="3.6" fill="' + F + '"/><circle cx="146.7" cy="76.4" r="3.6" fill="' + F + '"/>'
+      + '<ellipse cx="112.8" cy="104.5" rx="8.2" ry="7.6" fill="#A8483F" stroke="' + F + '" stroke-width="3.4"/>'
+      + '<ellipse cx="112.8" cy="107.7" rx="4.2" ry="3.1" fill="#E77C79"/>'
+      + dropAt(210.2, 24, 1.05) + dropAt(30.1, 36.6, 0.82);
+  } else if (stage === 'done') {
+    expr = heartAt(85.8, 71.6, .95, F, '#FF5D7E') + heartAt(146.7, 71.6, .95, F, '#FF5D7E')
+      + '<path d="M101 99.2 C101 105 105 106.8 107.6 103.4 C109.5 101.1 111 99.7 112.8 99.7 C114.5 99.7 116.1 101.1 118 103.4 C120.6 106.8 124.5 105 124.5 99.2" fill="none" stroke="' + F + '" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>'
+      + starAt(32.7, 17.6, 5.2) + starAt(212.6, 12.8, 4.4) + starAt(221.6, 56.6, 3.1) + starAt(24, 55.7, 3.3);
+    doneNote = '<g transform="translate(214.6 19.6) scale(0.92)">'
+      + '<path d="M5 23.6 V5.6 L19.8 1.8 V19.8" fill="none" stroke="' + L + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="M5 5.6 L19.8 1.8 L19.8 7.2 L5 11 Z" fill="' + L + '"/>'
+      + '<ellipse cx="0.4" cy="25.6" rx="5.4" ry="4.2" transform="rotate(-18 0.4 25.6)" fill="#FF8C9F" stroke="' + L + '" stroke-width="2.8"/>'
+      + '<ellipse cx="15.2" cy="21.8" rx="5.4" ry="4.2" transform="rotate(-18 15.2 21.8)" fill="#FF8C9F" stroke="' + L + '" stroke-width="2.8"/>'
+      + '</g>';
+  } else {
+    expr = '<path d="M82.2 78.6 L89.6 73.1" fill="none" stroke="' + F + '" stroke-width="5.6" stroke-linecap="round"/>'
+      + '<path d="M142.5 71.5 L151.1 76.4" fill="none" stroke="' + F + '" stroke-width="5.6" stroke-linecap="round"/>'
+      + '<path d="M101 99.2 C101 105 105 106.8 107.6 103.4 C109.5 101.1 111 99.7 112.8 99.7 C114.5 99.7 116.1 101.1 118 103.4 C120.6 106.8 124.5 105 124.5 99.2" fill="none" stroke="' + F + '" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  return '<svg class="' + (isSmall ? '' : 'cat-svg') + '" viewBox="0 0 240 160" aria-hidden="true">'
+    + '<defs><clipPath id="' + uid + '"><path d="' + FACE_FILL + '"/></clipPath></defs>'
+    + '<path d="M51 40.3 L70.6 7 L88.4 40.9 Z" fill="' + c.base + '"/>'
+    + '<path d="M149.8 37.2 L170.2 7 L197.2 40.3 Z" fill="' + c.base + '"/>'
+    + '<path d="' + FACE_FILL + '" fill="' + c.base + '"/>'
+    + '<g clip-path="url(#' + uid + ')">' + deco + '</g>'
+    + '<g>' + expr + (stage === 'done' ? '' : heartAt(182.4, 86.5, 1.08, F, '#FF8FA3')) + '</g>'
+    + '<path d="' + EAR_L + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="' + TOP_LINE + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round"/>'
+    + '<path d="' + EAR_R + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="' + FACE_LINE + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    + doneNote
+    + '</svg>';
+}
+
+
+
+function getAllLogs(){
+  const arr = [];
+  for (let i = 0; i < S.length; i++) {
+    const k = S.key(i);
+    if (k && k.startsWith('sc_log_')) {
+      try { arr.push({ key: k, ...JSON.parse(S.getItem(k)) }); } catch (e) {}
+    }
+  }
+  return arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+function getAllScheds(){
+  const arr = [];
+  for (let i = 0; i < S.length; i++) {
+    const k = S.key(i);
+    if (k && k.startsWith('sc_sched_')) {
+      try { arr.push({ key: k, ...JSON.parse(S.getItem(k)) }); } catch (e) {}
+    }
+  }
+  return arr;
+}
+function weekStartStr(){
+  const now = new Date();
+  const dow = (now.getDay() + 6) % 7;
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
+  return mon.getFullYear() + '-' + String(mon.getMonth()+1).padStart(2,'0') + '-' + String(mon.getDate()).padStart(2,'0');
+}
+
+function renderHero(){
+  const logs = getAllLogs();
+  const now = new Date();
+  document.getElementById('heroDate').textContent = (now.getMonth()+1) + '/' + now.getDate() + ' (' + ['일','월','화','수','목','금','토'][now.getDay()] + ')';
+  document.getElementById('topCount').textContent = '누적 ' + logs.length + '회';
+  const wkDone = logs.filter(l => (l.date || '') >= weekStartStr()).length;
+  document.getElementById('heroDone').textContent = wkDone;
+  document.querySelectorAll('#heroChks .hchk').forEach((el, idx) => {
+    const on = idx < wkDone;
+    el.classList.toggle('on', on);
+    el.textContent = on ? '✓' : String(idx + 1);
+  });
+  const stage = state.previewStage || (wkDone >= 3 ? 'done' : 'relax');
+  const defaultBubble = wkDone >= 3 ? '이번 주 목표\n달성했다냥!' : wkDone > 0 ? '잘하고 있다냥!\n계속 가보자!' : '오늘도 가볍게\n시작하자냥!';
+  const bEl = document.getElementById('catBubble');
+  const bf = BUBBLE_FONTS.find(f => f.k === state.bubbleFont) || BUBBLE_FONTS[0];
+  const bs = BUBBLE_SIZES.find(s => s.k === state.bubbleSize) || BUBBLE_SIZES[1];
+  bEl.textContent = state.bubble ? formatBubbleText(state.bubble) : defaultBubble;
+  bEl.style.fontFamily = bf.fam;
+  bEl.style.fontSize = (bs.px + bf.bump) + 'px';
+  document.getElementById('catWrap').innerHTML = plannerCatSVG(state.cat, stage, false);
+  const nameLbl = document.getElementById('catNameLbl');
+  if (state.catName && state.catName.trim()) {
+    nameLbl.textContent = state.catName.trim();
+    nameLbl.classList.remove('hidden');
+  } else nameLbl.classList.add('hidden');
+}
+
+// Override p_person with ultra-easy 1단계 (3~5 words) first-call script requested by parent
+if (COURSES.perf && Array.isArray(COURSES.perf.topics)) {
+  const pp = COURSES.perf.topics.find(t => t.id === 'p_person');
+  if (pp) {
+    pp.lines = [
+      { q: 'Who is this?', qKo: '이분은 누구인가요?', hint: '관계만 짧게 말해요.', follow: 'Is she nice?',
+        ans: [['This is my mom.', '우리 엄마예요.'], ['This is my dad.', '우리 아빠예요.'], ['This is my friend.', '제 친구예요.']] },
+      { q: 'Is your mom kind?', qKo: '엄마는 친절하신가요?', hint: 'Yes, she is kind. 처럼 짧게!', follow: 'Does she smile a lot?',
+        ans: [['Yes, she is kind.', '네, 친절하세요.'], ['Yes, she is nice.', '네, 좋으세요.']] },
+      { q: 'What does your mom like?', qKo: '엄마는 무엇을 좋아하시나요?', hint: '좋아하는 것 1개만 말해요.', follow: 'Do you like it too?',
+        ans: [['She likes cats.', '엄마는 고양이를 좋아하세요.'], ['She likes music.', '엄마는 음악을 좋아하세요.']] },
+    ];
+  }
+}
+
+const PRON_EXACT = {
+  'This is my mom.': '디스 이즈 마이 맘.',
+  'This is my dad.': '디스 이즈 마이 대드.',
+  'This is my friend.': '디스 이즈 마이 프렌드.',
+  'Yes, she is kind.': '예스, 쉬 이즈 카인드.',
+  'Yes, she is nice.': '예스, 쉬 이즈 나이스.',
+  'She likes cats.': '쉬 라이크스 캣츠.',
+  'She likes music.': '쉬 라이크스 뮤직.',
+  'My strength is never giving up.': '마이 스트렝스 이즈 네버 기빙 업.',
+  'I want to speak English confidently.': '아이 원트 투 스픽 잉글리시 컨피던틀리.',
+  'I want to introduce my mother.': '아이 원트 투 인트로듀스 마이 마더.',
+  'She has a warm, bright smile.': '쉬 해즈 어 웜, 브라이트 스마일.',
+  'She always supports and encourages me.': '쉬 올웨이즈 서포츠 앤 인커리지즈 미.',
+  'First, I wake up and wash my face.': '퍼스트, 아이 웨이크 업 앤 워시 마이 페이스.',
+  'After school, I attend my academies.': '애프터 스쿨, 아이 어텐드 마이 아카데미즈.',
+  'Finally, I check my planner and sleep.': '파이널리, 아이 체크 마이 플래너 앤 슬립.',
+  'I truly love drawing characters.': '아이 트룰리 러브 드로잉 캐릭터즈.',
+  'First, it is fun and creative.': '퍼스트, 잇 이즈 펀 앤 크리에이티브.',
+  'Yes, anyone can start easily.': '예스, 애니원 캔 스타트 이질리.',
+  'I live with my parents.': '아이 리브 위드 마이 페어런츠.',
+  'We talk and laugh a lot.': '위 톡 앤 래프 어 랏.',
+  'She is very kind to me.': '쉬 이즈 베리 카인드 투 미.',
+  'I wake up at seven thirty.': '아이 웨이크 업 앳 세븐 써티.',
+  'I go to my English academy.': '아이 고 투 마이 잉글리시 아카데미.',
+  'I read a book in bed.': '아이 리드 어 북 인 베드.',
+  'I love cute cats.': '아이 러브 큐트 캣츠.',
+  'I like pastel blue best.': '아이 라이크 파스텔 블루 베스트.',
+  'I like upbeat pop songs.': '아이 라이크 업비트 팝 송즈.',
+  'I stayed home and rested.': '아이 스테이드 홈 앤 레스티드.',
+  'I prefer staying home.': '아이 프리퍼 스테잉 홈.',
+  'Art is really fun for me.': '아트 이즈 리얼리 펀 포 미.',
+  'I chat with my friends.': '아이 챗 위드 마이 프렌즈.',
+  'I love curry and rice.': '아이 러브 커리 앤 라이스.',
+  'I want to be a veterinarian.': '아이 원트 투 비 어 베터리네리언.',
+  'I love caring for sick animals.': '아이 러브 케어링 포 씩 애니멀즈.',
+  'I will study English and science hard.': '아이 윌 스터디 잉글리시 앤 사이언스 하드.',
+  'I can see a sunny park.': '아이 캔 씨 어 써니 파크.',
+  'A girl is reading under a tree.': '어 걸 이즈 리딩 언더 어 트리.',
+  'It looks very peaceful and warm.': '잇 룩스 베리 피스풀 앤 웜.',
+  'I tried speaking on stage last year.': '아이 트라이드 스피킹 온 스테이지 라스트 이어.',
+  'At first I was nervous, then proud.': '앳 퍼스트 아이 워즈 너버스, 덴 프라우드.',
+  'I learned that trying is important.': '아이 런드 댓 트라잉 이즈 임포턴트.',
+  'We need clean air and water.': '위 니드 클린 에어 앤 워터.',
+  'We can carry reusable tumblers.': '위 캔 캐리 리유저블 텀블러즈.',
+  'Small actions can make a big change.': '스몰 액션즈 캔 메이크 어 빅 체인지.',
+  'Sounds great! Let us meet at four.': '사운즈 그레이트! 렛 어스 밋 앳 포.',
+  'Thanks for asking! I would love to.': '땡스 포 애스킹! 아이 우드 러브 투.',
+  'Of course! Let me say it again.': '오브 코스! 렛 미 세이 잇 어게인.',
+  'Today my topic is healthy habits.': '투데이 마이 토픽 이즈 헬시 해비츠.',
+  'Sleeping well gives us more energy.': '슬리핑 웰 기브즈 어스 모어 에너지.',
+  'In conclusion, balance makes us happy.': '인 컨클루전, 밸런스 메이크스 어스 해피.',
+  'I could eat tteokbokki every day.': '아이 쿠드 잇 떡볶이 에브리 데이.',
+  'Yes, but not too spicy.': '예스, 벗 낫 투 스파이시.',
+  'Drawing helps me relax.': '드로잉 헬프스 미 릴랙스.',
+  'I visited Jeju Island once.': '아이 비지티드 제주 아일랜드 원스.',
+  'The food was amazing.': '더 푸드 워즈 어메이징.',
+  'I want to visit Japan someday.': '아이 원트 투 비짓 저팬 썸데이.',
+  'Can I have an orange juice, please?': '캔 아이 해브 언 오렌지 주스, 플리즈?',
+  'Go straight and turn left.': '고 스트레이트 앤 턴 레프트.',
+  'I agree because we need rest too.': '아이 어그리 비커즈 위 니드 레스트 투.',
+  'Books help me use my imagination.': '북스 헬프 미 유즈 마이 이매지네이션.',
+  'Yes, students would focus better.': '예스, 스튜던츠 우드 포커스 베터.',
+};
+const PRON_WORDS = {
+  i:'아이', my:'마이', me:'미', we:'위', you:'유', your:'유어', she:'쉬', he:'히', it:'잇', is:'이즈', am:'앰', are:'아',
+  was:'워즈', a:'어', an:'언', the:'더', to:'투', in:'인', on:'온', at:'앳', for:'포', of:'오브', with:'위드', and:'앤',
+  but:'벗', yes:'예스', no:'노', like:'라이크', love:'러브', want:'원트', go:'고', have:'해브', very:'베리', really:'리얼리',
+  fun:'펀', good:'굿', great:'그레이트', cute:'큐트', happy:'해피', kind:'카인드', cat:'캣', cats:'캣츠', dog:'독', book:'북',
+  books:'북스', school:'스쿨', home:'홈', friend:'프렌드', friends:'프렌즈', mom:'맘', dad:'대드', english:'잉글리시',
+  art:'아트', math:'매스', music:'뮤직', food:'푸드', blue:'블루', pink:'핑크', five:'파이브', ten:'텐', seven:'세븐',
+  thirty:'써티', four:'포', name:'네임', grade:'그레이드', fifth:'피프스', hello:'헬로', thank:'땡크', please:'플리즈',
+};
+function pronFor(en){
+  const k = String(en || '').trim();
+  if (PRON_EXACT[k]) return PRON_EXACT[k];
+  const words = k.replace(/[^a-zA-Z0-9' ]/g, '').toLowerCase().split(/\s+/).filter(Boolean);
+  const mapped = words.map(w => PRON_WORDS[w] || w);
+  return mapped.some(w => /[가-힣]/.test(w)) ? mapped.join(' ') : '';
+}
+
+function renderPreScript(t){
+  const box = document.getElementById('preScriptBox');
+  if (!box) return;
+  box.classList.toggle('hidden', !state.showScript);
+  const btn = document.getElementById('btnToggleScript');
+  if (btn) btn.textContent = state.showScript ? '통화 전 대본 접기 ▴' : '통화 전 대본 보기 ▾ (질문 3개)';
+  if (!state.showScript) return;
+  box.innerHTML =
+    '<div class="q-card" style="background:var(--cream);">'
+    + '<div style="font-size:12px;font-weight:800;color:#8A6A2A;margin-bottom:7px;">통화 전 미리 보기 · 질문 3개 (이것만 물어봐요!)</div>'
+    + t.lines.map((ln, i) => {
+      const a0 = ln.ans[0] || ['', ''];
+      return '<div style="padding:7px 0;' + (i > 0 ? 'border-top:1px dashed var(--line);' : '') + '">'
+        + '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">'
+        + '<div style="font-size:13px;font-weight:800;color:var(--navy);line-height:1.35;">' + (i + 1) + '. ' + esc(ln.q) + '</div>'
+        + '<button type="button" class="spk-btn" data-pspk="' + esc(ln.q) + '" aria-label="질문 듣기">' + SPK_ICON + '</button>'
+        + '</div>'
+        + (ln.qKo ? '<div style="font-size:11.5px;color:var(--quiet);margin:1px 0 4px;">' + esc(ln.qKo) + '</div>' : '')
+        + '<div style="background:#FFF;border:1.2px solid var(--sky-bd);border-radius:10px;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;">'
+        + '<div style="min-width:0;">'
+        + '<div style="font-size:13px;font-weight:800;color:var(--ink);line-height:1.32;">' + esc(a0[0]) + '</div>'
+        + '<div style="font-size:11.5px;color:var(--quiet);line-height:1.3;">' + esc(a0[1]) + '</div>'
+        + '</div>'
+        + '<button type="button" class="spk-btn" data-pspk="' + esc(a0[0]) + '" aria-label="답변 듣기">' + SPK_ICON + '</button>'
+        + '</div></div>';
+    }).join('')
+    + '</div>';
+  box.querySelectorAll('[data-pspk]').forEach(b => b.addEventListener('click', () => speak(b.dataset.pspk)));
+}
+
+function renderStart(){
+  const cObj = COURSES[state.course] || COURSES.perf;
+  document.querySelectorAll('[data-course]').forEach(b => b.classList.toggle('on', b.dataset.course === state.course));
+  const moreBtn = document.getElementById('btnToggleMore');
+  const moreBox = document.getElementById('moreTopicsBox');
+  moreBox.classList.toggle('hidden', !state.showMore);
+  moreBtn.textContent = state.showMore ? '다른 주제 접기 ▴' : '다른 주제 더보기 ▾';
+  const tr = document.getElementById('topicRow');
+  tr.innerHTML = cObj.topics.map(t =>
+    '<button type="button" class="chip' + (t.id === state.topic ? ' on' : '') + '" data-topic="' + t.id + '">' + esc(t.label) + '</button>'
+  ).join('');
+  tr.querySelectorAll('[data-topic]').forEach(b => b.addEventListener('click', () => {
+    state.topic = b.dataset.topic;
+    set('sc_topic', state.topic);
+    state.showMore = false;
+    renderStart();
+  }));
+  const t = currentTopic();
+  const lvlName = state.level === 'easy' ? '쉬움' : state.level === 'half' ? '보통' : '어려움';
+  document.getElementById('topicPreview').innerHTML =
+    '<div style="font-size:11.5px;font-weight:800;color:#8A6A2A;margin-bottom:4px;">이번 주 추천 주제</div>'
+    + '<div class="tp-title" style="font-size:20px;">' + esc(t.titleKo) + '</div>'
+    + '<div class="tp-goal">' + esc(t.goal) + '</div>'
+    + '<div class="tp-meta">'
+    + '<span class="pill">' + esc(stageNum) + '단계</span>'
+    + '<span class="pill">' + esc(state.minutes) + '분</span>'
+    + '<span class="pill">' + esc(lvlName) + '</span>'
+    + '<span class="pill">따라 말하기 → 내 답변 → 30초 발표</span>'
+    + '</div>';
+  renderPreScript(t);
+}
+
+function getLastRetrySentence(){
+  const logs = getAllLogs();
+  for (const l of logs) {
+    if (l.retry && l.retry.trim()) return l.retry.trim();
+  }
+  return '';
+}
+
+function renderWarmup(){
+  const sent = getLastRetrySentence();
+  const el = document.getElementById('viewWarmup');
+  el.innerHTML =
+    '<div class="fb-card">'
+    + '<div class="sec-label" style="font-size:16px;">시작 전 한 문장!</div>'
+    + '<p style="font-size:13px;color:var(--quiet);line-height:1.4;margin:5px 0 9px;">지난 연습에서 교정했던 문장을 천천히 한 번만 다시 말해 볼까요?</p>'
+    + '<div class="fb-item retry"><div><span class="fb-lbl">지난번 문장</span><b>' + esc(sent) + '</b></div>'
+    + '<button type="button" class="spk-btn" id="btnWarmSpk" aria-label="문장 듣기">' + SPK_ICON + '</button></div>'
+    + '</div>'
+    + '<button type="button" class="primary-btn" id="btnWarmGo">따라 했어요! 오늘 주제 시작</button>';
+  document.getElementById('btnWarmSpk').addEventListener('click', () => speak(sent));
+  document.getElementById('btnWarmGo').addEventListener('click', () => {
+    state.mode = 'practice';
+    state.step = 1;
+    renderTodayMode();
+  });
+}
+
+function buildScript(t){
+  const map = getMyMap(t.id);
+  return t.lines.map((ln, i) => {
+    const mine = (map[i] || '').trim();
+    return mine || ln.ans[0][0];
+  }).join(' ');
+}
+
+function stopTimer(){
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+}
+
+function renderPractice(){
+  const t = currentTopic();
+  document.getElementById('pracTitle').textContent = t.label;
+  document.getElementById('btnToggleKo').textContent = state.hideKo ? '한글 보기' : '한글 숨기기';
+  document.querySelectorAll('#stepper .stp').forEach(b => {
+    const n = parseInt(b.dataset.st, 10);
+    b.classList.toggle('on', n === state.step);
+    b.classList.toggle('done', n < state.step);
+  });
+  const body = document.getElementById('pracBody');
+  if (state.step === 1) {
+    body.innerHTML = t.lines.map((ln, i) =>
+      '<div class="q-card">'
+      + '<div class="q-row">'
+      + '<span class="q-num">' + (i + 1) + '</span>'
+      + '<div class="q-body"><div class="q-en">' + esc(ln.q) + '</div>'
+      + (state.hideKo ? '' : '<div class="q-ko">' + esc(ln.qKo || '') + '</div>') + '</div>'
+      + '<button type="button" class="spk-btn" data-spk="' + esc(ln.q) + '" aria-label="질문 듣기">' + SPK_ICON + '</button>'
+      + '</div>'
+      + '<div class="ans-list">'
+      + ln.ans.map(([en, ko]) => {
+          return '<button type="button" class="ans-btn" data-spk="' + esc(en) + '">'
+            + '<span class="ans-en">' + esc(en) + '</span>'
+            + (state.hideKo ? '' : '<span class="ans-ko">' + esc(ko) + '</span>')
+            + '</button>';
+        }).join('')
+      + '</div></div>'
+    ).join('')
+    + '<button type="button" class="primary-btn" id="toStep2">다음: 내 답변 만들기</button>';
+    body.querySelectorAll('[data-spk]').forEach(b => b.addEventListener('click', () => speak(b.dataset.spk)));
+    document.getElementById('toStep2').addEventListener('click', () => { state.step = 2; renderPractice(); });
+  } else if (state.step === 2) {
+    const map = getMyMap(t.id);
+    body.innerHTML = '<p style="font-size:12.5px;color:var(--quiet);margin:0 0 9px;line-height:1.4;">저장한 답변은 다음 단계 <b>30초 발표문</b>으로 자동 연결돼요.</p>'
+      + t.lines.map((ln, i) =>
+        '<div class="q-card">'
+        + '<div class="q-row" style="margin-bottom:6px;">'
+        + '<span class="q-num">' + (i + 1) + '</span>'
+        + '<div class="q-body"><div class="q-en">' + esc(ln.q) + '</div>'
+        + (state.hideKo ? '' : '<div class="q-ko">' + esc(ln.qKo || '') + '</div>') + '</div>'
+        + '</div>'
+        + '<input class="inp" type="text" data-ainp="' + i + '" value="' + esc(map[i] || '') + '" placeholder="여기에 내 영어 답변 입력 (예시 탭도 가능)">'
+        + '<div class="pick-row">'
+        + ln.ans.map(([en]) => '<button type="button" class="pick-chip" data-pick="' + i + '" data-txt="' + esc(en) + '">' + esc(en) + '</button>').join('')
+        + '</div></div>'
+      ).join('')
+      + '<div class="nav-btns">'
+      + '<button type="button" class="sub-btn" id="backStep1">이전</button>'
+      + '<button type="button" class="primary-btn" id="toStep3" style="height:42px;font-size:15.5px;">30초 발표문 만들기</button>'
+      + '</div>';
+    body.querySelectorAll('[data-ainp]').forEach(inp => inp.addEventListener('input', () => {
+      const m = getMyMap(t.id);
+      m[inp.dataset.ainp] = inp.value;
+      saveMyMap(t.id, m);
+    }));
+    body.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+      const idx = b.dataset.pick;
+      const m = getMyMap(t.id);
+      m[idx] = b.dataset.txt;
+      saveMyMap(t.id, m);
+      const inp = body.querySelector('[data-ainp="' + idx + '"]');
+      if (inp) inp.value = b.dataset.txt;
+      speak(b.dataset.txt);
+    }));
+    document.getElementById('backStep1').addEventListener('click', () => { state.step = 1; renderPractice(); });
+    document.getElementById('toStep3').addEventListener('click', () => {
+      stopTimer();
+      state.secLeft = 30;
+      state.step = 3;
+      renderPractice();
+    });
+  } else {
+    const script = buildScript(t);
+    const fmt = s => '00:' + String(Math.max(0, s)).padStart(2, '0');
+    body.innerHTML =
+      '<div class="sec-label" style="margin-bottom:6px;font-size:14.5px;">내 30초 발표문 (자동 연결)</div>'
+      + '<div class="script-box" id="scriptBox">' + esc(script) + '</div>'
+      + '<div class="tmr-box">'
+      + '<span class="tmr-num" id="tmrDisp">' + fmt(state.secLeft) + '</span>'
+      + '<div style="display:flex;gap:5px;">'
+      + '<button type="button" class="mini-btn" id="btnTmrStart" style="background:var(--navy);color:#FFF;border-color:var(--navy);">' + (state.timerId ? '일시정지' : '타이머 시작') + '</button>'
+      + '<button type="button" class="mini-btn" id="btnTmrReset">리셋</button>'
+      + '</div></div>'
+      + '<div class="rec-box">'
+      + '<div class="sec-label" style="font-size:13.5px;color:#8A3052;">녹음 비교</div>'
+      + '<div class="rec-row">'
+      + '<button type="button" class="rec-btn" id="btnModelPlay">모델 음성 듣기</button>'
+      + '<button type="button" class="rec-btn' + (state.mediaRec ? ' rec' : '') + '" id="btnRecToggle">' + (state.mediaRec ? '녹음 멈추기' : '내 목소리 녹음') + '</button>'
+      + '<button type="button" class="rec-btn" id="btnMyPlay">내 녹음 듣기</button>'
+      + '</div>'
+      + '<p class="rec-note">내 목소리는 비교용으로 잠깐만 쓰고 저장되지 않아요. 피클 앱 안에서는 마이크 녹음이 지원되지 않아 Chrome에서 열면 녹음·비교할 수 있어요.</p>'
+      + '</div>'
+      + '<div class="nav-btns">'
+      + '<button type="button" class="sub-btn" id="backStep2">내 답변 수정</button>'
+      + '<button type="button" class="primary-btn" id="btnFinish" style="height:42px;font-size:15.5px;">연습 완료!</button>'
+      + '</div>';
+    document.getElementById('btnModelPlay').addEventListener('click', () => speak(script));
+    document.getElementById('btnTmrReset').addEventListener('click', () => { stopTimer(); state.secLeft = 30; renderPractice(); });
+    document.getElementById('btnTmrStart').addEventListener('click', () => {
+      if (state.timerId) { stopTimer(); renderPractice(); return; }
+      if (state.secLeft <= 0) state.secLeft = 30;
+      state.timerId = setInterval(() => {
+        state.secLeft -= 1;
+        const d = document.getElementById('tmrDisp');
+        if (d) d.textContent = fmt(state.secLeft);
+        if (state.secLeft <= 0) { stopTimer(); showToast('30초 발표 끝! 정말 잘했어요!'); renderPractice(); }
+      }, 1000);
+      renderPractice();
+    });
+    document.getElementById('btnRecToggle').addEventListener('click', async () => {
+      if (state.mediaRec) { state.mediaRec.stop(); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        showToast('피클 앱 안에서는 마이크 녹음이 지원되지 않아요. Chrome에서 열면 녹음·비교할 수 있어요!');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        const mr = new MediaRecorder(stream);
+        mr.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+        mr.onstop = () => {
+          stream.getTracks().forEach(tr => tr.stop());
+          if (state.recUrl) URL.revokeObjectURL(state.recUrl);
+          state.recUrl = URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' }));
+          state.mediaRec = null;
+          showToast('녹음 완료! 내 녹음 듣기로 비교해 보세요.');
+          renderPractice();
+        };
+        state.mediaRec = mr;
+        mr.start();
+        renderPractice();
+      } catch (e) {
+        state.mediaRec = null;
+        showToast('마이크를 열지 못했어요. Chrome에서 권한을 허용해 주세요!');
+      }
+    });
+    document.getElementById('btnMyPlay').addEventListener('click', () => {
+      if (!state.recUrl) { showToast('먼저 내 목소리 녹음을 눌러 주세요!'); return; }
+      new Audio(state.recUrl).play().catch(() => showToast('재생하지 못했어요.'));
+    });
+    document.getElementById('backStep2').addEventListener('click', () => { stopTimer(); state.step = 2; renderPractice(); });
+    document.getElementById('btnFinish').addEventListener('click', () => finishPractice(t, script));
+  }
+}
+
+function finishPractice(t, script){
+  stopTimer();
+  const map = getMyMap(t.id);
+  const answered = Object.values(map).filter(v => (v || '').trim()).length;
+  const praise = answered >= 2
+    ? '직접 답변 ' + answered + '개를 만들어 발표문까지 끝까지 완성했어요!'
+    : '포기하지 않고 30초 발표까지 끝까지 따라왔어요!';
+  const fix = t.commonErr ? (t.commonErr[0] + ' → ' + t.commonErr[1] + ' (' + t.commonErr[2] + ')') : '핵심 문장을 한 번 더 또렷하게 말해 봐요.';
+  const retry = t.review ? t.review[0] : (t.lines[0].ans[0][0]);
+
+  const id = 'sc_log_' + Date.now();
+  set(id, JSON.stringify({
+    ts: Date.now(),
+    date: todayStr(),
+    course: (COURSES[state.course] || COURSES.perf).label,
+    topic: t.label,
+    minutes: state.minutes,
+    praise, fix, retry, script
+  }));
+  state.lastResult = { topic: t.label, praise, fix, retry };
+  state.mode = 'done';
+  renderTodayMode();
+  renderHero();
+  renderLogs();
+}
+
+function renderDone(){
+  const r = state.lastResult || {};
+  const el = document.getElementById('viewDone');
+  el.innerHTML =
+    '<div class="fb-card">'
+    + '<div class="sec-label" style="font-size:17px;">오늘 연습 완료! (' + esc(r.topic || '') + ')</div>'
+    + '<div class="fb-item praise"><span class="fb-lbl">칭찬 1</span>' + esc(r.praise || '') + '</div>'
+    + '<div class="fb-item fix"><span class="fb-lbl">교정 1</span>' + esc(r.fix || '') + '</div>'
+    + '<div class="fb-item retry"><div><span class="fb-lbl">다시 말할 문장 1</span><b>' + esc(r.retry || '') + '</b></div>'
+    + '<button type="button" class="spk-btn" id="btnRetrySpk" aria-label="다시 말할 문장 듣기">' + SPK_ICON + '</button></div>'
+    + '</div>'
+    + '<div class="nav-btns">'
+    + '<button type="button" class="sub-btn" id="btnAgain">다시 연습</button>'
+    + '<button type="button" class="primary-btn" id="btnGoHome" style="height:42px;font-size:15.5px;">주제 고르기</button>'
+    + '</div>';
+  document.getElementById('btnRetrySpk').addEventListener('click', () => speak(r.retry || ''));
+  document.getElementById('btnAgain').addEventListener('click', () => { state.mode = 'practice'; state.step = 1; renderTodayMode(); });
+  document.getElementById('btnGoHome').addEventListener('click', () => { state.mode = 'start'; renderTodayMode(); });
+}
+
+function renderTodayMode(){
+  document.getElementById('viewStart').classList.toggle('hidden', state.mode !== 'start');
+  document.getElementById('viewWarmup').classList.toggle('hidden', state.mode !== 'warmup');
+  document.getElementById('viewPractice').classList.toggle('hidden', state.mode !== 'practice');
+  document.getElementById('viewDone').classList.toggle('hidden', state.mode !== 'done');
+  if (state.mode === 'start') renderStart();
+  else if (state.mode === 'warmup') renderWarmup();
+  else if (state.mode === 'practice') renderPractice();
+  else renderDone();
+}
+
+function renderCal(){
+  const y = state.calY, m = state.calM;
+  document.getElementById('calYm').textContent = y + '년 ' + (m + 1) + '월';
+  const ymPrefix = y + '-' + String(m + 1).padStart(2, '0') + '-';
+  const byDate = {};
+  getAllLogs().forEach(l => { if (l.date) byDate[l.date] = (byDate[l.date] || 0) + 1; });
+  const stampedDays = Object.keys(byDate).filter(d => d.startsWith(ymPrefix)).length;
+  document.getElementById('calStampBadge').textContent = '참잘했어요 ' + stampedDays + '일';
+  const firstDow = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const tStr = todayStr();
+  let html = '';
+  for (let i = 0; i < firstDow; i++) html += '<div class="cal-cell blank"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = ymPrefix + String(d).padStart(2, '0');
+    const dow = new Date(y, m, d).getDay();
+    const hol = HOLIDAYS[ds] || '';
+    const cnt = byDate[ds] || 0;
+    const cls = ['cal-cell'];
+    if (dow === 0) cls.push('sun');
+    else if (dow === 6) cls.push('sat');
+    if (hol) cls.push('hol');
+    if (ds === tStr) cls.push('today');
+    if (cnt > 0) cls.push('stamped');
+    html += '<div class="' + cls.join(' ') + '"' + (cnt > 0 ? ' data-cd="' + ds + '" data-cnt="' + cnt + '"' : '') + '>'
+      + (cnt > 0 ? '<span class="cal-stamp">참<br>잘했어요</span>' : '')
+      + '<span class="cal-num">' + d + '</span>'
+      + (hol ? '<span class="cal-hol">' + esc(hol) + '</span>' : '')
+      + '</div>';
+  }
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = html;
+  grid.querySelectorAll('[data-cd]').forEach(el => el.addEventListener('click', () => {
+    const p = el.dataset.cd.split('-');
+    showToast(parseInt(p[1],10) + '월 ' + parseInt(p[2],10) + '일 · ' + el.dataset.cnt + '회 완료!');
+  }));
+}
+
+function renderLogs(){
+  renderCal();
+  const logs = getAllLogs();
+  const totalMin = logs.reduce((a, l) => a + (parseInt(l.minutes, 10) || 3), 0);
+  const wkCnt = logs.filter(l => (l.date || '') >= weekStartStr()).length;
+  const ymStr = todayStr().slice(0, 7);
+  const moCnt = logs.filter(l => (l.date || '').startsWith(ymStr)).length;
+  document.getElementById('statGrid').innerHTML =
+    '<div class="stat-card"><div class="stat-val">' + logs.length + '회</div><div class="stat-lbl">누적</div></div>'
+    + '<div class="stat-card"><div class="stat-val">' + totalMin + '분</div><div class="stat-lbl">총 시간</div></div>'
+    + '<div class="stat-card"><div class="stat-val">' + wkCnt + '회</div><div class="stat-lbl">이번 주</div></div>'
+    + '<div class="stat-card"><div class="stat-val">' + moCnt + '회</div><div class="stat-lbl">이번 달</div></div>';
+  document.getElementById('logCntHint').textContent = logs.length + '건';
+  const listEl = document.getElementById('logList');
+  if (!logs.length) {
+    listEl.innerHTML = '<div class="empty">아직 완료한 연습이 없어요!</div>';
+    return;
+  }
+  listEl.innerHTML = logs.map(l =>
+    '<div class="log-item"><div style="min-width:0;">'
+    + '<div style="font-weight:800;color:var(--navy);">' + esc(l.topic || '') + ' · ' + esc(l.minutes || '3') + '분</div>'
+    + '<div style="font-size:11.5px;color:var(--quiet);">' + esc(l.date || '') + ' · ' + esc(l.course || '') + '</div>'
+    + (l.retry ? '<div style="font-size:11.5px;color:var(--ink);margin-top:2px;">다시 말하기: ' + esc(l.retry) + '</div>' : '')
+    + '</div><button type="button" class="del-btn" data-ldel="' + esc(l.key) + '" aria-label="삭제">×</button></div>'
+  ).join('');
+  listEl.querySelectorAll('[data-ldel]').forEach(b => b.addEventListener('click', () => {
+    rem(b.dataset.ldel);
+    renderHero();
+    renderLogs();
+  }));
+}
+
+const LEVEL_STEPS = [
+  { n: 1, short: '1단계', title: '1단계 · 대본 보고 단답 (3~5단어)', desc: '질문·답 모두 3~5단어의 쉬운 단어로 말해요. (This is my mom.)' },
+  { n: 2, short: '2단계', title: '2단계 · 빈칸 대본', desc: '예: 빈칸만 채워 말해요. (I like ___.)' },
+  { n: 3, short: '3단계', title: '3단계 · 단어 힌트만', desc: '단어 힌트만 보고 문장으로 답해요.' },
+  { n: 4, short: '4단계', title: '4단계 · 대본 없이 답하기', desc: '대본 없이 질문을 듣고 답해요.' },
+  { n: 5, short: '5단계', title: '5단계 · 이유 하나 붙이기', desc: '예: because it is fun. 처럼 이유 1개 추가해요.' },
+  { n: 6, short: '6단계', title: '6단계 · 쉬운 추가 질문 1개', desc: '답변 뒤에 쉬운 추가 질문 1개를 더 받아요.' },
+  { n: 7, short: '7단계', title: '7단계 · 30초 발표', desc: '여러 문장을 이어 30초 동안 발표해요.' },
+  { n: 8, short: '8단계', title: '8단계 · 과거형 말하기', desc: '과거형 문장으로 경험을 말해 봐요.' },
+];
+let stageNum = Math.min(8, Math.max(1, parseInt(get('sc_stage_num', '1'), 10) || 1));
+function getStageChecks(){
+  try { const a = JSON.parse(get('sc_stage_checks', '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function saveStageChecks(a){ set('sc_stage_checks', JSON.stringify(a.slice(-10))); }
+function renderStageRoad(){
+  const grid = document.getElementById('stageGrid');
+  if (!grid) return;
+  const cur = LEVEL_STEPS.find(x => x.n === stageNum) || LEVEL_STEPS[0];
+  document.getElementById('stageHint').textContent = cur.short;
+  grid.innerHTML = LEVEL_STEPS.map(x =>
+    '<button type="button" class="stage-btn' + (x.n === stageNum ? ' on' : '') + '" data-lstep="' + x.n + '" style="padding:7px 2px;font-size:12px;">' + x.short + '</button>'
+  ).join('');
+  grid.querySelectorAll('[data-lstep]').forEach(b => b.addEventListener('click', () => {
+    stageNum = parseInt(b.dataset.lstep, 10);
+    set('sc_stage_num', String(stageNum));
+    renderStageRoad();
+    renderStart();
+  }));
+  document.getElementById('stageDesc').innerHTML = '<b>' + esc(cur.title) + '</b><br><span style="font-weight:500;color:var(--quiet);font-size:11.5px;">' + esc(cur.desc) + '</span>';
+  const chks = getStageChecks();
+  const last3 = chks.slice(-3);
+  document.getElementById('stageRecent').textContent = last3.length
+    ? '최근 통화 기록: ' + last3.map(c => c === 'ok' ? '편함' : '힘듦').join(' → ')
+    : '아직 통화 체크 기록이 없어요. 통화 후 눌러 주세요!';
+  const alertEl = document.getElementById('stageAlert');
+  const last2 = chks.slice(-2);
+  if (last2.length === 2 && last2[0] === 'hard' && last2[1] === 'hard' && stageNum > 1) {
+    alertEl.classList.remove('hidden');
+    alertEl.innerHTML = '<span>2번 연속 힘들어했어요. 한 단계 낮출까요?</span>'
+      + '<button type="button" class="mini-btn" id="btnStageDown">' + (stageNum - 1) + '단계로</button>';
+    document.getElementById('btnStageDown').addEventListener('click', () => {
+      stageNum -= 1; set('sc_stage_num', String(stageNum)); saveStageChecks([]);
+      renderStageRoad(); renderStart(); showToast(stageNum + '단계로 낮췄어요.');
+    });
+  } else if (last3.length === 3 && last3.every(c => c === 'ok') && stageNum < 8) {
+    alertEl.classList.remove('hidden');
+    alertEl.innerHTML = '<span>최근 3회 모두 편하게 답했어요! 부모님 확인 후 올릴 수 있어요.</span>'
+      + '<button type="button" class="mini-btn" id="btnStageUp">' + (stageNum + 1) + '단계로</button>';
+    document.getElementById('btnStageUp').addEventListener('click', () => {
+      stageNum += 1; set('sc_stage_num', String(stageNum)); saveStageChecks([]);
+      renderStageRoad(); renderStart(); showToast(stageNum + '단계로 올렸어요!');
+    });
+  } else {
+    alertEl.classList.add('hidden');
+    alertEl.innerHTML = '';
+  }
+}
+
+function renderParent(){
+  document.querySelectorAll('[data-min]').forEach(b => b.classList.toggle('on', b.dataset.min === state.minutes));
+  document.querySelectorAll('[data-lvl]').forEach(b => b.classList.toggle('on', b.dataset.lvl === state.level));
+  const lvlName = state.level === 'easy' ? '쉬움' : state.level === 'half' ? '보통' : '어려움';
+  document.getElementById('parentSum').textContent = state.minutes + '분 · ' + lvlName + ' · ' + stageNum + '단계';
+  renderStageRoad();
+  renderDowRow();
+  renderScheds();
+}
+
+function renderDowRow(){
+  const wrap = document.getElementById('dowRow');
+  wrap.innerHTML = DOW_LABELS.map((lbl, i) =>
+    '<button type="button" class="dow-btn' + (state.schedDows.includes(i) ? ' on' : '') + '" data-dow="' + i + '">' + lbl + '</button>'
+  ).join('');
+  wrap.querySelectorAll('[data-dow]').forEach(b => b.addEventListener('click', () => {
+    const d = parseInt(b.dataset.dow, 10);
+    if (state.schedDows.includes(d)) state.schedDows = state.schedDows.filter(x => x !== d);
+    else state.schedDows.push(d);
+    state.schedDows.sort((a, b) => a - b);
+    renderDowRow();
+  }));
+}
+
+function renderScheds(){
+  const arr = getAllScheds();
+  const el = document.getElementById('schedList');
+  if (!arr.length) { el.innerHTML = '<div class="empty" style="padding:8px;">등록된 시간표가 없어요.</div>'; return; }
+  el.innerHTML = arr.map(s =>
+    '<div class="sched-item"><div><div style="font-weight:800;color:var(--navy);font-size:14px;">' + esc(s.time) + '</div>'
+    + '<div style="font-size:11.5px;color:var(--quiet);">' + (s.dows || []).map(i => DOW_LABELS[i]).join('·') + '</div></div>'
+    + '<button type="button" class="del-btn" data-sdel="' + esc(s.key) + '">×</button></div>'
+  ).join('');
+  el.querySelectorAll('[data-sdel]').forEach(b => b.addEventListener('click', () => { rem(b.dataset.sdel); renderScheds(); }));
+}
+
+function switchTab(t){
+  stopTimer();
+  state.tab = t;
+  document.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.tab === t;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.getElementById('tabToday').classList.toggle('hidden', t !== 'today');
+  document.getElementById('tabLog').classList.toggle('hidden', t !== 'log');
+  document.getElementById('tabParent').classList.toggle('hidden', t !== 'parent');
+  if (t === 'log') renderLogs();
+  if (t === 'parent') renderParent();
+}
+
+// Settings modal (Cat/Theme)
+let draft = {};
+function openSettings(){
+  draft = {
+    cat: state.cat,
+    theme: state.theme,
+    stage: state.previewStage,
+    bubble: state.bubble,
+    bubbleFont: BUBBLE_FONTS.some(f => f.k === state.bubbleFont) ? state.bubbleFont : 'base',
+    bubbleSize: BUBBLE_SIZES.some(s => s.k === state.bubbleSize) ? state.bubbleSize : 'md',
+    catName: state.catName,
+    appTitle: state.appTitle,
+  };
+  document.getElementById('setBubbleInp').value = draft.bubble;
+  document.getElementById('bubbleCnt').textContent = '(' + draft.bubble.length + '/15)';
+  document.getElementById('setCatName').value = draft.catName;
+  document.getElementById('setAppTitle').value = draft.appTitle;
+  renderSettingsDraft();
+  document.getElementById('setBackdrop').classList.remove('hidden');
+}
+function closeSettings(){ document.getElementById('setBackdrop').classList.add('hidden'); }
+function renderSettingsDraft(){
+  const cg = document.getElementById('setCatGrid');
+  cg.innerHTML = CATS.map(c =>
+    '<button type="button" class="cat-opt' + (draft.cat === c.k ? ' on' : '') + '" data-dcat="' + c.k + '">'
+    + plannerCatSVG(c.k, draft.stage || 'relax', true) + '<span>' + c.name + '</span></button>'
+  ).join('');
+  cg.querySelectorAll('[data-dcat]').forEach(b => b.addEventListener('click', () => { draft.cat = b.dataset.dcat; renderSettingsDraft(); }));
+  const sr = document.getElementById('setStageRow');
+  sr.innerHTML = STAGES.map(st =>
+    '<button type="button" class="stage-btn' + (draft.stage === st.k ? ' on' : '') + '" data-dstage="' + st.k + '">' + st.name + '</button>'
+  ).join('');
+  sr.querySelectorAll('[data-dstage]').forEach(b => b.addEventListener('click', () => {
+    draft.stage = draft.stage === b.dataset.dstage ? '' : b.dataset.dstage;
+    renderSettingsDraft();
+  }));
+  const tr = document.getElementById('setThemeRow');
+  tr.innerHTML = THEMES.map(th =>
+    '<button type="button" class="theme-btn' + (draft.theme === th.k ? ' on' : '') + '" data-dtheme="' + th.k + '">'
+    + '<span class="theme-dot" style="background:' + th.dot + '"></span>' + th.name + '</button>'
+  ).join('');
+  tr.querySelectorAll('[data-dtheme]').forEach(b => b.addEventListener('click', () => {
+    draft.theme = b.dataset.dtheme;
+    if (draft.theme === 'sky') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', draft.theme);
+    renderSettingsDraft();
+  }));
+  const bfr = document.getElementById('setBubbleFontRow');
+  bfr.innerHTML = BUBBLE_FONTS.map(f =>
+    '<button type="button" class="stage-btn' + (draft.bubbleFont === f.k ? ' on' : '') + '" data-dbfont="' + f.k + '" style="font-family:' + f.fam + ';">' + f.name + '</button>'
+  ).join('');
+  bfr.querySelectorAll('[data-dbfont]').forEach(b => b.addEventListener('click', () => {
+    draft.bubbleFont = b.dataset.dbfont;
+    renderSettingsDraft();
+  }));
+  const bsr = document.getElementById('setBubbleSizeRow');
+  bsr.innerHTML = BUBBLE_SIZES.map(s =>
+    '<button type="button" class="stage-btn' + (draft.bubbleSize === s.k ? ' on' : '') + '" data-dbsize="' + s.k + '">' + s.name + '</button>'
+  ).join('');
+  bsr.querySelectorAll('[data-dbsize]').forEach(b => b.addEventListener('click', () => {
+    draft.bubbleSize = b.dataset.dbsize;
+    renderSettingsDraft();
+  }));
+}
+const bInp = document.getElementById('setBubbleInp');
+const clampBubble = () => {
+  if (bInp.value.length > 15) bInp.value = bInp.value.slice(0, 15);
+  draft.bubble = bInp.value;
+  document.getElementById('bubbleCnt').textContent = '(' + bInp.value.length + '/15)';
+};
+bInp.addEventListener('input', clampBubble);
+bInp.addEventListener('compositionend', clampBubble);
+document.getElementById('btnOpenSettings').addEventListener('click', openSettings);
+document.getElementById('btnCloseSet').addEventListener('click', () => { applyTheme(); closeSettings(); });
+document.getElementById('setBackdrop').addEventListener('click', e => { if (e.target.id === 'setBackdrop') { applyTheme(); closeSettings(); } });
+document.getElementById('btnResetSet').addEventListener('click', () => {
+  draft = { cat: 'white', theme: 'sky', stage: '', bubble: '', bubbleFont: 'base', bubbleSize: 'md', catName: '', appTitle: '소희 전화야옹' };
+  document.getElementById('setBubbleInp').value = '';
+  document.getElementById('bubbleCnt').textContent = '(0/15)';
+  document.getElementById('setCatName').value = '';
+  document.getElementById('setAppTitle').value = '소희 전화야옹';
+  document.documentElement.removeAttribute('data-theme');
+  renderSettingsDraft();
+});
+document.getElementById('btnSaveSet').addEventListener('click', () => {
+  state.cat = draft.cat;
+  state.theme = draft.theme;
+  state.previewStage = draft.stage || '';
+  state.bubble = (document.getElementById('setBubbleInp').value || '').slice(0, 15);
+  state.bubbleFont = draft.bubbleFont || 'base';
+  state.bubbleSize = draft.bubbleSize || 'md';
+  state.catName = (document.getElementById('setCatName').value || '').trim().slice(0, 10);
+  state.appTitle = (document.getElementById('setAppTitle').value || '').trim().slice(0, 16) || '소희 전화야옹';
+  set('sc_cat', state.cat);
+  set('sc_theme', state.theme);
+  set('sc_bubble', state.bubble);
+  set('sc_bubble_font', state.bubbleFont);
+  set('sc_bubble_size', state.bubbleSize);
+  set('sc_cat_name', state.catName);
+  set('sc_app_title', state.appTitle);
+  applyTheme();
+  renderHero();
+  closeSettings();
+  showToast('꾸미기 설정을 저장했어요!');
+});
+
+// Events
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+document.querySelectorAll('[data-course]').forEach(b => b.addEventListener('click', () => {
+  state.course = b.dataset.course;
+  set('sc_course', state.course);
+  state.topic = COURSES[state.course].topics[0].id;
+  set('sc_topic', state.topic);
+  renderStart();
+}));
+document.getElementById('btnStart').addEventListener('click', () => {
+  if (getLastRetrySentence()) { state.mode = 'warmup'; }
+  else { state.mode = 'practice'; state.step = 1; }
+  renderTodayMode();
+});
+document.getElementById('btnToggleScript').addEventListener('click', () => {
+  state.showScript = !state.showScript;
+  renderStart();
+});
+document.getElementById('btnStageOk').addEventListener('click', () => {
+  const chks = getStageChecks(); chks.push('ok'); saveStageChecks(chks); renderStageRoad();
+  showToast('편하게 답함 기록 완료!');
+});
+document.getElementById('btnStageHard').addEventListener('click', () => {
+  const chks = getStageChecks(); chks.push('hard'); saveStageChecks(chks); renderStageRoad();
+  showToast('조금 힘들었음 기록 완료.');
+});
+document.getElementById('btnToggleMore').addEventListener('click', () => {
+  state.showMore = !state.showMore;
+  renderStart();
+});
+document.getElementById('btnBackStart').addEventListener('click', () => { stopTimer(); state.mode = 'start'; renderTodayMode(); });
+document.getElementById('btnToggleKo').addEventListener('click', () => {
+  state.hideKo = !state.hideKo;
+  set('sc_hide_ko', state.hideKo ? '1' : '0');
+  renderPractice();
+});
+document.querySelectorAll('#stepper .stp').forEach(b => b.addEventListener('click', () => {
+  stopTimer();
+  state.step = parseInt(b.dataset.st, 10);
+  renderPractice();
+}));
+
+document.querySelectorAll('[data-min]').forEach(b => b.addEventListener('click', () => {
+  state.minutes = b.dataset.min;
+  set('sc_minutes', state.minutes);
+  renderParent();
+  if (state.mode === 'start') renderStart();
+}));
+document.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => {
+  state.level = b.dataset.lvl;
+  set('sc_level', state.level);
+  renderParent();
+  if (state.mode === 'start') renderStart();
+}));
+document.getElementById('btnAddSched').addEventListener('click', () => {
+  if (!state.schedDows.length) return showToast('요일을 하나 이상 골라 주세요!');
+  const time = document.getElementById('schedTime').value || '20:00';
+  set('sc_sched_' + Date.now(), JSON.stringify({ time, dows: state.schedDows.slice() }));
+  renderScheds();
+  showToast('시간표를 추가했어요!');
+});
+document.getElementById('calPrev').addEventListener('click', () => {
+  state.calM -= 1; if (state.calM < 0) { state.calM = 11; state.calY -= 1; } renderCal();
+});
+document.getElementById('calNext').addEventListener('click', () => {
+  state.calM += 1; if (state.calM > 11) { state.calM = 0; state.calY += 1; } renderCal();
+});
+
+function bindGuard(){
+  const ask = document.getElementById('btnResetAsk');
+  if (!ask) return;
+  ask.addEventListener('click', () => {
+    const bar = document.getElementById('guardBar');
+    bar.innerHTML = '<span style="font-size:12px;font-weight:800;color:var(--red-fg);">정말 다 지울까요?</span>'
+      + '<div style="display:flex;gap:5px;"><button type="button" class="mini-btn" id="gCancel">취소</button>'
+      + '<button type="button" class="guard-btn" id="gDo">삭제</button></div>';
+    document.getElementById('gCancel').addEventListener('click', () => {
+      bar.innerHTML = '<span style="font-size:12px;font-weight:700;color:var(--ink);">기록 · 내 답변 초기화</span><button type="button" class="guard-btn" id="btnResetAsk">전체 초기화</button>';
+      bindGuard();
+    });
+    document.getElementById('gDo').addEventListener('click', () => {
+      const del = [];
+      for (let i = 0; i < S.length; i++) {
+        const k = S.key(i);
+        if (k && (k.startsWith('sc_log_') || k.startsWith('sc_err_') || k.startsWith('sc_my_map_') || k.startsWith('sc_my_ans_'))) del.push(k);
+      }
+      del.forEach(rem);
+      renderHero();
+      renderLogs();
+      showToast('기록과 내 답변을 초기화했어요.');
+      bar.innerHTML = '<span style="font-size:12px;font-weight:700;color:var(--ink);">기록 · 내 답변 초기화</span><button type="button" class="guard-btn" id="btnResetAsk">전체 초기화</button>';
+      bindGuard();
+    });
+  });
+}
+bindGuard();
+
+// Init
+applyTheme();
+renderHero();
+renderTodayMode();
+renderLogs();
+</script>
+</body>
+</html>
