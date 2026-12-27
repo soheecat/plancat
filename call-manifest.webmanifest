@@ -1,0 +1,12 @@
+{
+  "name": "소희 전화야옹",
+  "short_name": "전화야옹",
+  "start_url": "./call.html",
+  "display": "standalone",
+  "background_color": "#EEF5FB",
+  "theme_color": "#DCEBF7",
+  "icons": [
+    { "src": "plancat5-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "plancat5-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
