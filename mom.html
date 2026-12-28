@@ -1953,7 +1953,29 @@
       inner = '<circle class="hol-moon" cx="118" cy="56" r="11" fill="#FBE7A1" stroke="#4A392E" stroke-width="3.4"/>'
         + '<circle cx="114" cy="53" r="2.4" fill="#F0D074"/><circle cx="122" cy="59" r="1.8" fill="#F0D074"/>';
     } else if (kind === 'samil' || kind === 'liberation'){
-      inner = taegeukSVG(176, 117, 8);
+      /* 삼일절·광복절: 귀 사이에 쏙 꽂은 긴 깃대 미니 태극기 (샘플 1-A 확정) — 머리 선 뒤로 배치 */
+      const tri = function(x, y, ang, bars){
+        let o = '<g transform="translate(' + x + ' ' + y + ') rotate(' + ang + ')">';
+        for (let i = 0; i < 3; i++){
+          const yy = ((i - 1) * 3.1).toFixed(1);
+          if (bars[i]) o += '<line x1="-4.6" y1="' + yy + '" x2="4.6" y2="' + yy + '" stroke="#4A392E" stroke-width="1.9" stroke-linecap="round"/>';
+          else o += '<line x1="-4.6" y1="' + yy + '" x2="-1.0" y2="' + yy + '" stroke="#4A392E" stroke-width="1.9" stroke-linecap="round"/><line x1="1.0" y1="' + yy + '" x2="4.6" y2="' + yy + '" stroke="#4A392E" stroke-width="1.9" stroke-linecap="round"/>';
+        }
+        return o + '</g>';
+      };
+      inner = '<g transform="translate(108 -16) rotate(10)">'
+        + '<line x1="0" y1="0" x2="0" y2="62" stroke="#8B6F4E" stroke-width="3.6" stroke-linecap="round"/>'
+        + '<circle cx="0" cy="-1.5" r="3.6" fill="#FFD86B" stroke="#4A392E" stroke-width="1.9"/>'
+        + '<rect x="0" y="0" width="48" height="32" rx="4.5" fill="#FFFDF9" stroke="#4A392E" stroke-width="2.4" stroke-linejoin="round"/>'
+        + '<g transform="translate(24 16) rotate(-34)">'
+        +   '<path d="M-7.68 0 A7.68 7.68 0 0 1 7.68 0 A3.84 3.84 0 0 1 0 0 A3.84 3.84 0 0 0 -7.68 0 Z" fill="#E0474C"/>'
+        +   '<path d="M7.68 0 A7.68 7.68 0 0 1 -7.68 0 A3.84 3.84 0 0 1 0 0 A3.84 3.84 0 0 0 7.68 0 Z" fill="#3B6FB6"/>'
+        + '</g>'
+        + tri(9.5, 7.5, -56, [1,1,1])
+        + tri(9.5, 24.5, 56, [1,0,1])
+        + tri(38.5, 7.5, 56, [0,1,0])
+        + tri(38.5, 24.5, -56, [0,0,0])
+        + '</g>';
     }
     return '<g class="cat-holiday cat-hol-' + kind + '" data-holiday="' + kind + '">' + inner + '</g>';
   }
@@ -2004,8 +2026,11 @@
         + '<ellipse cx="15.2" cy="21.8" rx="5.4" ry="4.2" transform="rotate(-18 15.2 21.8)" fill="#FF8C9F" stroke="' + L + '" stroke-width="2.8"/>'
         + '</g>'
       : '';
-    return '<svg class="cat-svg" data-cat="' + key + '" data-stage="' + stage + '" data-holiday="' + (decor || '') + '" viewBox="' + ((decor === 'birthday' || decor === 'newyear') ? '-6 -10 252 174' : '0 0 240 160') + '" role="img" aria-label="' + catName + ' ' + STAGE_LABEL[stage] + ' 표정' + (decor ? ' · 공휴일 꾸밈' : '') + '">'
+    const isFlagHol = (decor === 'samil' || decor === 'liberation');
+    const vb = isFlagHol ? '-6 -28 256 192' : ((decor === 'birthday' || decor === 'newyear') ? '-6 -10 252 174' : '0 0 240 160');
+    return '<svg class="cat-svg" data-cat="' + key + '" data-stage="' + stage + '" data-holiday="' + (decor || '') + '" viewBox="' + vb + '" role="img" aria-label="' + catName + ' ' + STAGE_LABEL[stage] + ' 표정' + (decor ? ' · 공휴일 꾸밈' : '') + '">'
       + '<defs><clipPath id="' + uid + '"><path d="' + FACE_FILL + '"/></clipPath></defs>'
+      + (isFlagHol ? catHolidaySVG(decor, key === 'black') : '')
       + '<path d="M51 40.3 L70.6 7 L88.4 40.9 Z" fill="' + c.base + '"/>'
       + '<path d="M149.8 37.2 L170.2 7 L197.2 40.3 Z" fill="' + c.base + '"/>'
       + '<path d="' + FACE_FILL + '" fill="' + c.base + '"/>'
@@ -2016,7 +2041,7 @@
       + '<path d="' + TOP_LINE + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round"/>'
       + '<path d="' + EAR_R + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>'
       + '<path d="' + FACE_LINE + '" fill="none" stroke="' + L + '" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>'
-      + (decor ? catHolidaySVG(decor, key === 'black') : '')
+      + (decor && !isFlagHol ? catHolidaySVG(decor, key === 'black') : '')
       + doneNote
       + '</svg>';
   }
