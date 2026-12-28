@@ -1892,7 +1892,7 @@
   const HOLIDAY_GREET = {
     birthday: 'Happy\nBirthday !',
     newyear: 'Happy\nNew Year !',
-    hangeul: 'ㄱ ㄴ ㄷ',
+    hangeul: '예쁜 우리글\n한글날!',
     seollal: '새해 복!',
     samil: '삼일절',
     labor: '오늘은\n노동절!',
@@ -2005,6 +2005,20 @@
         + '</g>'
         + '<polygon points="26.0,18.2 27.6,22.4 31.8,24.0 27.6,25.6 26.0,29.8 24.4,25.6 20.2,24.0 24.4,22.4" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>'
         + '<polygon points="214.0,18.2 215.6,22.4 219.8,24.0 215.6,25.6 214.0,29.8 212.4,25.6 208.2,24.0 212.4,22.4" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>';
+    } else if (kind === 'hangeul'){
+      /* 10/9 한글날: 파스텔 ㄱ ㄴ ㄷ 블록 + 별 (샘플 1번 확정) */
+      inner = '<g class="hangeul-blocks" transform="translate(119 37)">'
+        + '<rect x="-28" y="-19" width="18" height="18" rx="4.5" fill="#FF9EB5" stroke="#4A392E" stroke-width="2.1"/>'
+        + '<rect x="-9" y="-22" width="18" height="18" rx="4.5" fill="#FFE066" stroke="#4A392E" stroke-width="2.1"/>'
+        + '<rect x="10" y="-19" width="18" height="18" rx="4.5" fill="#89CFF0" stroke="#4A392E" stroke-width="2.1"/>'
+        + '<path d="M-22.5 -13.5 H-15.5 V-6" fill="none" stroke="#4A392E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '<path d="M-3.5 -16.5 V-9.5 H3.5" fill="none" stroke="#4A392E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '<path d="M22.5 -13.5 H15.5 V-6.5 H22.5" fill="none" stroke="#4A392E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '</g>'
+        + '<polygon points="25.0,15.8 26.6,20.4 31.2,22.0 26.6,23.6 25.0,28.2 23.4,23.6 18.8,22.0 23.4,20.4" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>'
+        + '<polygon points="215.0,15.8 216.6,20.4 221.2,22.0 216.6,23.6 215.0,28.2 213.4,23.6 208.8,22.0 213.4,20.4" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>'
+        + '<circle cx="14" cy="48" r="2.6" fill="#FF9EB5"/>'
+        + '<circle cx="226" cy="48" r="2.6" fill="#89CFF0"/>';
     } else if (kind === 'chuseok'){
       /* 추석·추석연휴: 스마일 보름달 + 구름 + 별 (샘플 1번 + 풍성한 한가위! 확정) */
       inner = '<g class="chuseok-moon">'
@@ -2094,7 +2108,7 @@
         + '</g>'
       : '';
     const isFlagHol = (decor === 'samil' || decor === 'liberation');
-    const vb = isFlagHol ? '-6 -28 256 192' : ((decor === 'birthday' || decor === 'newyear' || decor === 'labor' || decor === 'children' || decor === 'constitution' || decor === 'chuseok') ? '-6 -14 256 178' : '0 0 240 160');
+    const vb = isFlagHol ? '-6 -28 256 192' : ((decor === 'birthday' || decor === 'newyear' || decor === 'labor' || decor === 'children' || decor === 'constitution' || decor === 'chuseok' || decor === 'hangeul') ? '-6 -14 256 178' : '0 0 240 160');
     return '<svg class="cat-svg" data-cat="' + key + '" data-stage="' + stage + '" data-holiday="' + (decor || '') + '" viewBox="' + vb + '" role="img" aria-label="' + catName + ' ' + STAGE_LABEL[stage] + ' 표정' + (decor ? ' · 공휴일 꾸밈' : '') + '">'
       + '<defs><clipPath id="' + uid + '"><path d="' + FACE_FILL + '"/></clipPath></defs>'
       + (isFlagHol ? catHolidaySVG(decor, key === 'black') : '')
