@@ -1867,6 +1867,7 @@
     if (md === '01-01') return 'newyear';
     if (md === '12-31') return 'nye';
     if (dateStr === '2027-01-08') return 'vacation';
+    if (dateStr === '2027-03-21') return 'palm';
     const h = HOLIDAYS[dateStr] || '';
     if (h === '성탄절') return 'santa';
     if (h === '신정') return 'newyear';
@@ -1896,6 +1897,7 @@
     santa: '기쁘다\n구주오셨네!',
     newyear: 'Happy\nNew Year !',
     vacation: '겨울방학\n시작!',
+    palm: '호산나!\n종려주일',
     hangeul: '예쁜 우리글\n한글날!',
     seollal: '새해 복\n많이 받으세요!',
     samil: '삼일절',
@@ -2008,6 +2010,31 @@
         + '</g>'
         + '<polygon points="14.0,47.6 15.1,50.9 18.4,52.0 15.1,53.1 14.0,56.4 12.9,53.1 9.6,52.0 12.9,50.9" fill="#FFE066" stroke="#4A392E" stroke-width="1.2" stroke-linejoin="round"/>'
         + '<polygon points="226.0,47.6 227.1,50.9 230.4,52.0 227.1,53.1 226.0,56.4 224.9,53.1 221.6,52.0 224.9,50.9" fill="#FFE066" stroke="#4A392E" stroke-width="1.2" stroke-linejoin="round"/>';
+    } else if (kind === 'palm'){
+      /* 2027/03/21 종려주일: 큰 종려가지 V자 + 별 (샘플 1-B 확정) */
+      inner = '<g class="palm-branches">'
+        + '<g transform="translate(119 36) rotate(20) scale(1.12 1.12)">'
+        + '<path d="M0 0 Q6 -18 18 -32" fill="none" stroke="#3F6212" stroke-width="2.6" stroke-linecap="round"/>'
+        + '<ellipse cx="5" cy="-12" rx="9" ry="3.2" transform="rotate(-18 5 -12)" fill="#65A30D" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="10" cy="-21" rx="9.5" ry="3.2" transform="rotate(-12 10 -21)" fill="#84CC16" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="15" cy="-29" rx="8" ry="2.8" transform="rotate(-6 15 -29)" fill="#65A30D" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="-2" cy="-13" rx="7.5" ry="2.8" transform="rotate(32 -2 -13)" fill="#84CC16" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="3" cy="-23" rx="7.5" ry="2.8" transform="rotate(38 3 -23)" fill="#65A30D" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="19" cy="-35" rx="6.5" ry="2.6" transform="rotate(-40 19 -35)" fill="#84CC16" stroke="#3F6212" stroke-width="1.3"/>'
+        + '</g>'
+        + '<g transform="translate(119 36) rotate(-20) scale(-1.12 1.12)">'
+        + '<path d="M0 0 Q6 -18 18 -32" fill="none" stroke="#3F6212" stroke-width="2.6" stroke-linecap="round"/>'
+        + '<ellipse cx="5" cy="-12" rx="9" ry="3.2" transform="rotate(-18 5 -12)" fill="#65A30D" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="10" cy="-21" rx="9.5" ry="3.2" transform="rotate(-12 10 -21)" fill="#84CC16" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="15" cy="-29" rx="8" ry="2.8" transform="rotate(-6 15 -29)" fill="#65A30D" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="-2" cy="-13" rx="7.5" ry="2.8" transform="rotate(32 -2 -13)" fill="#84CC16" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="3" cy="-23" rx="7.5" ry="2.8" transform="rotate(38 3 -23)" fill="#65A30D" stroke="#3F6212" stroke-width="1.3"/>'
+        + '<ellipse cx="19" cy="-35" rx="6.5" ry="2.6" transform="rotate(-40 19 -35)" fill="#84CC16" stroke="#3F6212" stroke-width="1.3"/>'
+        + '</g>'
+        + '<circle cx="119" cy="36" r="4.0" fill="#FDE047" stroke="#4A392E" stroke-width="1.6"/>'
+        + '</g>'
+        + '<polygon points="25.0,11.8 26.6,16.4 31.2,18.0 26.6,19.6 25.0,24.2 23.4,19.6 18.8,18.0 23.4,16.4" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>'
+        + '<polygon points="215.0,11.8 216.6,16.4 221.2,18.0 216.6,19.6 215.0,24.2 213.4,19.6 208.8,18.0 213.4,16.4" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>';
     } else if (kind === 'birthday'){
       /* 9/19 생일: 노랑 줄무늬 미니 고깔 + 양쪽 팡파르 폭죽 (샘플 1번 확정) */
       inner = '<path class="bday-cone" d="M100 38.5 L119 8.5 L138 38.5 Z" fill="#FFD86B" stroke="#4A392E" stroke-width="2.8" stroke-linejoin="round"/>'
@@ -2203,7 +2230,7 @@
         + '</g>'
       : '';
     const isFlagHol = (decor === 'samil' || decor === 'liberation');
-    const vb = isFlagHol ? '-6 -28 256 192' : ((decor === 'birthday' || decor === 'newyear' || decor === 'nye' || decor === 'vacation' || decor === 'seollal' || decor === 'labor' || decor === 'children' || decor === 'constitution' || decor === 'chuseok' || decor === 'hangeul' || decor === 'gaecheon' || decor === 'santa') ? '-6 -14 256 178' : '0 0 240 160');
+    const vb = isFlagHol ? '-6 -28 256 192' : ((decor === 'birthday' || decor === 'newyear' || decor === 'nye' || decor === 'vacation' || decor === 'palm' || decor === 'seollal' || decor === 'labor' || decor === 'children' || decor === 'constitution' || decor === 'chuseok' || decor === 'hangeul' || decor === 'gaecheon' || decor === 'santa') ? '-6 -14 256 178' : '0 0 240 160');
     return '<svg class="cat-svg" data-cat="' + key + '" data-stage="' + stage + '" data-holiday="' + (decor || '') + '" viewBox="' + vb + '" role="img" aria-label="' + catName + ' ' + STAGE_LABEL[stage] + ' 표정' + (decor ? ' · 공휴일 꾸밈' : '') + '">'
       + '<defs><clipPath id="' + uid + '"><path d="' + FACE_FILL + '"/></clipPath></defs>'
       + (isFlagHol ? catHolidaySVG(decor, key === 'black') : '')
