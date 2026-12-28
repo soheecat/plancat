@@ -1862,7 +1862,9 @@
 
   /* v24-6: 캘린더 공휴일(HOLIDAYS) 연동 메인 고양이 스페셜 꾸미기 — 오늘 날짜 기준(설정 미리보기·헤더 미니 로고에는 안 그림) */
   function holidayDecorFor(dateStr){
-    if (String(dateStr || '').slice(5) === '09-19') return 'birthday';
+    const md = String(dateStr || '').slice(5);
+    if (md === '09-19') return 'birthday';
+    if (md === '01-01') return 'newyear';
     const h = HOLIDAYS[dateStr] || '';
     if (h === '성탄절') return 'santa';
     if (h === '신정') return 'newyear';
@@ -1887,7 +1889,7 @@
   /* v25-2: 공휴일 인사 문구는 고양이 얼굴 위 글자가 아니라 왼쪽 말풍선(#heroBubble) 안으로 — 말풍선 크기에 맞춘 짧은 줄바꿈 */
   const HOLIDAY_GREET = {
     birthday: 'Happy\nBirthday !',
-    newyear: 'happy\nnew year!',
+    newyear: 'Happy\nNew Year !',
     hangeul: 'ㄱ ㄴ ㄷ',
     seollal: '새해 복!',
     samil: '삼일절',
@@ -1929,6 +1931,24 @@
         + '<path d="M230 68 Q223 61 225 74 Q227 84 218 81" fill="none" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round"/>'
         + '<polygon points="38.0,18.8 39.6,23.4 44.2,25.0 39.6,26.6 38.0,31.2 36.4,26.6 31.8,25.0 36.4,23.4" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>'
         + '<polygon points="202.0,19.8 203.6,24.4 208.2,26.0 203.6,27.6 202.0,32.2 200.4,27.6 195.8,26.0 200.4,24.4" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>';
+    } else if (kind === 'newyear'){
+      /* 1/1 신정: 떠오르는 스마일 해 + 구름 + 별 (샘플 1-A 확정) */
+      inner = '<circle class="ny-sun" cx="119" cy="29" r="20" fill="#FFCE5C" stroke="#4A392E" stroke-width="2.4"/>'
+        + '<circle cx="112.8" cy="27" r="2.0" fill="#4A392E"/>'
+        + '<circle cx="125.2" cy="27" r="2.0" fill="#4A392E"/>'
+        + '<path d="M114.6 31.8 Q119 36.2 123.4 31.8" fill="none" stroke="#4A392E" stroke-width="2.0" stroke-linecap="round"/>'
+        + '<g class="ny-rays" stroke="#FFA94D" stroke-width="3.0" stroke-linecap="round">'
+        +   '<line x1="119" y1="4.5" x2="119" y2="-3.5"/>'
+        +   '<line x1="99" y1="10.5" x2="94" y2="3.5"/>'
+        +   '<line x1="139" y1="10.5" x2="144" y2="3.5"/>'
+        + '</g>'
+        + '<ellipse cx="100" cy="35.5" rx="9" ry="5.5" fill="#FFFDF9" stroke="#4A392E" stroke-width="2.0"/>'
+        + '<ellipse cx="138" cy="35.5" rx="9" ry="5.5" fill="#FFFDF9" stroke="#4A392E" stroke-width="2.0"/>'
+        + '<polygon points="24.0,16.4 26.0,22.0 31.6,24.0 26.0,26.0 24.0,31.6 22.0,26.0 16.4,24.0 22.0,22.0" fill="#FFE066" stroke="#4A392E" stroke-width="1.6" stroke-linejoin="round"/>'
+        + '<polygon points="214.0,14.4 216.0,20.0 221.6,22.0 216.0,24.0 214.0,29.6 212.0,24.0 206.4,22.0 212.0,20.0" fill="#FFE066" stroke="#4A392E" stroke-width="1.6" stroke-linejoin="round"/>'
+        + '<polygon points="224.0,53.2 225.2,56.8 228.8,58.0 225.2,59.2 224.0,62.8 222.8,59.2 219.2,58.0 222.8,56.8" fill="#FFD166" stroke="#4A392E" stroke-width="1.3" stroke-linejoin="round"/>'
+        + '<polygon points="14.0,53.2 15.2,56.8 18.8,58.0 15.2,59.2 14.0,62.8 12.8,59.2 9.2,58.0 12.8,56.8" fill="#FF9EB5" stroke="#4A392E" stroke-width="1.3" stroke-linejoin="round"/>'
+        + '<circle cx="38" cy="12" r="2.8" fill="#FFA94D"/><circle cx="198" cy="11" r="2.8" fill="#FFA94D"/>';
     } else if (kind === 'chuseok'){
       inner = '<circle class="hol-moon" cx="118" cy="56" r="11" fill="#FBE7A1" stroke="#4A392E" stroke-width="3.4"/>'
         + '<circle cx="114" cy="53" r="2.4" fill="#F0D074"/><circle cx="122" cy="59" r="1.8" fill="#F0D074"/>';
@@ -1984,7 +2004,7 @@
         + '<ellipse cx="15.2" cy="21.8" rx="5.4" ry="4.2" transform="rotate(-18 15.2 21.8)" fill="#FF8C9F" stroke="' + L + '" stroke-width="2.8"/>'
         + '</g>'
       : '';
-    return '<svg class="cat-svg" data-cat="' + key + '" data-stage="' + stage + '" data-holiday="' + (decor || '') + '" viewBox="' + (decor === 'birthday' ? '-6 -10 252 174' : '0 0 240 160') + '" role="img" aria-label="' + catName + ' ' + STAGE_LABEL[stage] + ' 표정' + (decor ? ' · 공휴일 꾸밈' : '') + '">'
+    return '<svg class="cat-svg" data-cat="' + key + '" data-stage="' + stage + '" data-holiday="' + (decor || '') + '" viewBox="' + ((decor === 'birthday' || decor === 'newyear') ? '-6 -10 252 174' : '0 0 240 160') + '" role="img" aria-label="' + catName + ' ' + STAGE_LABEL[stage] + ' 표정' + (decor ? ' · 공휴일 꾸밈' : '') + '">'
       + '<defs><clipPath id="' + uid + '"><path d="' + FACE_FILL + '"/></clipPath></defs>'
       + '<path d="M51 40.3 L70.6 7 L88.4 40.9 Z" fill="' + c.base + '"/>'
       + '<path d="M149.8 37.2 L170.2 7 L197.2 40.3 Z" fill="' + c.base + '"/>'
@@ -2160,22 +2180,23 @@
     const undoneDue = undone.filter(x => x.due).sort((a, b) => a.due - b.due);
     /* v25-2 / v37-3 / v41-2 / v43: 사용자 말풍선 문구(sp_bubble_text) 최우선 + formatBubbleText를 computeToday에 적용(tickToday 1초 갱신에도 2줄 유지!) */
     const customBubble = state.bubbleText ? formatBubbleText(state.bubbleText) : '';
-    const isBday = holidayDecorFor(dateStr) === 'birthday';
+    const holDecor = holidayDecorFor(dateStr);
+    const isSpecialDay = (holDecor === 'birthday' || holDecor === 'newyear');
     const hGreet = holidayGreetFor(dateStr);
-    const bdayMsg = isBday ? hGreet : '';
+    const specialMsg = isSpecialDay ? hGreet : '';
     if (undoneDue.length){
       const stage = stageFromMs(undoneDue[0].due.getTime() - now.getTime());
       const late = (stage === 'urgent' || stage === 'panic');
       const pill = stage === 'urgent' ? '할일 마감 임박!' : stage === 'panic' ? '마감 시간 지남!' : dateLabel;
-      return Object.assign(base, { preview: false, stage: stage, pill: pill, pillUrgent: late, status: bdayMsg || customBubble || hGreet || STAGE_MSG[stage], customBubble: !isBday && !!customBubble });
+      return Object.assign(base, { preview: false, stage: stage, pill: pill, pillUrgent: late, status: specialMsg || customBubble || hGreet || STAGE_MSG[stage], customBubble: !isSpecialDay && !!customBubble });
     }
     if (undone.length){
-      return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: bdayMsg || customBubble || hGreet || STAGE_MSG.relax, customBubble: !isBday && !!customBubble });
+      return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: specialMsg || customBubble || hGreet || STAGE_MSG.relax, customBubble: !isSpecialDay && !!customBubble });
     }
     if (items.length){
-      return Object.assign(base, { preview: false, stage: 'done', pill: dateLabel, pillUrgent: false, status: bdayMsg || customBubble || hGreet || STAGE_MSG.done, customBubble: !isBday && !!customBubble });
+      return Object.assign(base, { preview: false, stage: 'done', pill: dateLabel, pillUrgent: false, status: specialMsg || customBubble || hGreet || STAGE_MSG.done, customBubble: !isSpecialDay && !!customBubble });
     }
-    return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: bdayMsg || customBubble || hGreet || STAGE_MSG.relax, customBubble: !isBday && !!customBubble });
+    return Object.assign(base, { preview: false, stage: 'relax', pill: dateLabel, pillUrgent: false, status: specialMsg || customBubble || hGreet || STAGE_MSG.relax, customBubble: !isSpecialDay && !!customBubble });
   }
 
   /* v16: 히어로 진행 막대 채움 비율(0~100) */
