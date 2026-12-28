@@ -1896,7 +1896,7 @@
     samil: '삼일절',
     labor: '오늘은\n노동절!',
     children: '신나는\n어린이날!',
-    memorial: '현충일',
+    memorial: '호국영령을\n기려요.',
     liberation: '대한독립\n만세!',
     gaecheon: '개천절'
   };
@@ -1973,6 +1973,21 @@
         + '<text x="220" y="15" font-family="Jua" font-size="22" fill="#3B82F6" stroke="#4A392E" stroke-width="0.9">Z</text>'
         + '<polygon points="26.0,19.8 27.8,24.2 32.2,26.0 27.8,27.8 26.0,32.2 24.2,27.8 19.8,26.0 24.2,24.2" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>'
         + '<circle cx="16" cy="48" r="2.8" fill="#95D58E"/>';
+    } else if (kind === 'memorial'){
+      /* 6/6 현충일: 분홍 무궁화 + 연초록 잎 (샘플 2번 확정, 기존 고양이 얼굴 그대로) */
+      inner = '<g class="memorial-mugunghwa">'
+        + '<ellipse cx="101" cy="34" rx="7.5" ry="4" transform="rotate(-22 101 34)" fill="#95D58E" stroke="#4A392E" stroke-width="2.0"/>'
+        + '<ellipse cx="137" cy="34" rx="7.5" ry="4" transform="rotate(22 137 34)" fill="#95D58E" stroke="#4A392E" stroke-width="2.0"/>'
+        + '<g transform="translate(119 24)">'
+        +   '<circle cx="0" cy="-10" r="7.5" fill="#F9C5D5" stroke="#4A392E" stroke-width="1.8"/>'
+        +   '<circle cx="9.5" cy="-3.1" r="7.5" fill="#F9C5D5" stroke="#4A392E" stroke-width="1.8"/>'
+        +   '<circle cx="5.9" cy="8.1" r="7.5" fill="#F9C5D5" stroke="#4A392E" stroke-width="1.8"/>'
+        +   '<circle cx="-5.9" cy="8.1" r="7.5" fill="#F9C5D5" stroke="#4A392E" stroke-width="1.8"/>'
+        +   '<circle cx="-9.5" cy="-3.1" r="7.5" fill="#F9C5D5" stroke="#4A392E" stroke-width="1.8"/>'
+        +   '<circle cx="0" cy="0" r="6.2" fill="#D94B6E"/>'
+        +   '<circle cx="0" cy="0" r="2.8" fill="#FFD86B"/>'
+        + '</g>'
+        + '</g>';
     } else if (kind === 'chuseok'){
       inner = '<circle class="hol-moon" cx="118" cy="56" r="11" fill="#FBE7A1" stroke="#4A392E" stroke-width="3.4"/>'
         + '<circle cx="114" cy="53" r="2.4" fill="#F0D074"/><circle cx="122" cy="59" r="1.8" fill="#F0D074"/>';
