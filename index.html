@@ -1871,6 +1871,7 @@
     if (h === '한글날') return 'hangeul';
     if (h === '설날' || h === '설연휴') return 'seollal';
     if (h === '삼일절') return 'samil';
+    if (h === '노동절') return 'labor';
     if (h === '어린이날') return 'children';
     if (h === '현충일') return 'memorial';
     if (h === '광복절') return 'liberation';
@@ -1893,6 +1894,7 @@
     hangeul: 'ㄱ ㄴ ㄷ',
     seollal: '새해 복!',
     samil: '삼일절',
+    labor: '오늘은\n노동절!',
     memorial: '현충일',
     liberation: '대한독립\n만세!',
     gaecheon: '개천절'
@@ -1949,6 +1951,17 @@
         + '<polygon points="224.0,53.2 225.2,56.8 228.8,58.0 225.2,59.2 224.0,62.8 222.8,59.2 219.2,58.0 222.8,56.8" fill="#FFD166" stroke="#4A392E" stroke-width="1.3" stroke-linejoin="round"/>'
         + '<polygon points="14.0,53.2 15.2,56.8 18.8,58.0 15.2,59.2 14.0,62.8 12.8,59.2 9.2,58.0 12.8,56.8" fill="#FF9EB5" stroke="#4A392E" stroke-width="1.3" stroke-linejoin="round"/>'
         + '<circle cx="38" cy="12" r="2.8" fill="#FFA94D"/><circle cx="198" cy="11" r="2.8" fill="#FFA94D"/>';
+    } else if (kind === 'labor'){
+      /* 5/1 노동절: 큼직한 초록 새싹 + Zzz 휴식 */
+      inner = '<g class="labor-sprout" transform="translate(119 37)">'
+        + '<path d="M0 0 Q0 -20 0 -27" fill="none" stroke="#5E9E52" stroke-width="4.2" stroke-linecap="round"/>'
+        + '<path d="M0 -23 C-16 -29 -24 -18 -18 -9 C-10 -3 -2 -10 0 -23 Z" fill="#95D58E" stroke="#4A392E" stroke-width="2.4" stroke-linejoin="round"/>'
+        + '<path d="M0 -23 C16 -31 25 -20 19 -10 C10 -4 2 -11 0 -23 Z" fill="#7CC673" stroke="#4A392E" stroke-width="2.4" stroke-linejoin="round"/>'
+        + '</g>'
+        + '<text x="206" y="28" font-family="Jua" font-size="18" fill="#60A5FA" stroke="#4A392E" stroke-width="0.9">z</text>'
+        + '<text x="220" y="15" font-family="Jua" font-size="22" fill="#3B82F6" stroke="#4A392E" stroke-width="0.9">Z</text>'
+        + '<polygon points="26.0,19.8 27.8,24.2 32.2,26.0 27.8,27.8 26.0,32.2 24.2,27.8 19.8,26.0 24.2,24.2" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>'
+        + '<circle cx="16" cy="48" r="2.8" fill="#95D58E"/>';
     } else if (kind === 'chuseok'){
       inner = '<circle class="hol-moon" cx="118" cy="56" r="11" fill="#FBE7A1" stroke="#4A392E" stroke-width="3.4"/>'
         + '<circle cx="114" cy="53" r="2.4" fill="#F0D074"/><circle cx="122" cy="59" r="1.8" fill="#F0D074"/>';
@@ -2027,7 +2040,7 @@
         + '</g>'
       : '';
     const isFlagHol = (decor === 'samil' || decor === 'liberation');
-    const vb = isFlagHol ? '-6 -28 256 192' : ((decor === 'birthday' || decor === 'newyear') ? '-6 -10 252 174' : '0 0 240 160');
+    const vb = isFlagHol ? '-6 -28 256 192' : ((decor === 'birthday' || decor === 'newyear' || decor === 'labor') ? '-6 -14 256 178' : '0 0 240 160');
     return '<svg class="cat-svg" data-cat="' + key + '" data-stage="' + stage + '" data-holiday="' + (decor || '') + '" viewBox="' + vb + '" role="img" aria-label="' + catName + ' ' + STAGE_LABEL[stage] + ' 표정' + (decor ? ' · 공휴일 꾸밈' : '') + '">'
       + '<defs><clipPath id="' + uid + '"><path d="' + FACE_FILL + '"/></clipPath></defs>'
       + (isFlagHol ? catHolidaySVG(decor, key === 'black') : '')
