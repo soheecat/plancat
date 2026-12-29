@@ -667,7 +667,7 @@
   .sched-list.tone-on .cal-event.done { background: var(--day-sel-bg); border-color: var(--day-sel-bd); }
   .sched-list.tone-on .cal-event.done .ev-title, .sched-list.tone-on .cal-event.done .ev-memo { color: var(--quiet); }
   .sched-list #weeklyEvents { display: flex; flex-direction: column; gap: 8px; }
-  .sched-list #weeklyEvents .cal-event { margin-bottom: 0; }
+  .sched-list #weeklyEvents .cal-event, .sched-list > .cal-event { margin-bottom: 0; }
   /* v13: 주간 일정 카드(주황·네이비 톤) 체크박스와 완료 스타일 — 제목 취소선·흐린 글씨 + 네이비 체크 박스 */
   .sched-list.tone-today .sched-card.manage .chk-btn i { background: #FFFFFF; border-color: var(--day-today-bd); color: var(--chk-ghost-warm); }
   .sched-list.tone-today .sched-card.manage .chk-btn.on i { background: var(--chk-done-bg); border-color: var(--chk-done-bg); color: var(--chk-done-fg); }
@@ -2569,7 +2569,7 @@
   function panelTodayHtml(){
     const now = new Date(), dateStr = ymd(now), dow = now.getDay();
     const scheds = schedOn(dateStr, dow);
-    const events = todayCalEvents(dateStr);
+    const events = todayCalEvents(dateStr).slice().sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
     /* v16: 탭 상단 날짜 12/24(목) 형식 + 일정 추가 버튼을 오늘의 할일 ＋ 버튼과 동일한 작은 네모로 */
     const dateHead = (now.getMonth() + 1) + '/' + now.getDate() + '(' + DOW_LABEL[dow] + ')';
     /* v26-6: 오늘 ＋ 버튼 = 오늘 날짜 기준 캘린더와 같은 통일 시트(일정 | 학원) */
@@ -2712,13 +2712,16 @@
         + (cn || churchHere ? '<span class="badge-row">' + (cn ? '<i class="cnt">' + cn + '</i>' : '') + (churchHere ? '<span class="wk-church" style="background:' + churchBg + '" role="img" aria-label="교회">' + churchCrossSVG() + '</span>' : '') + '</span>' : '')
         + '</button>';
     }).join('');
-    const schedBlock = list.length ? list.map(s => schedManageCardHtml(s, ds)).join('') : (events.length ? '' : emptyCardHtml('아직 ' + DOW_LABEL[day] + '요일 ' + areaWord('weekly') + '이 없다냥'));
+    const mergedWeekly = list.map(s => ({ k: 's', t: s.start || '99:99', s: s }))
+      .concat(events.map(ev => ({ k: 'e', t: ev.time || '99:99', ev: ev })))
+      .sort((a, b) => a.t.localeCompare(b.t));
+    const mergedWeeklyHtml = mergedWeekly.length
+      ? mergedWeekly.map(it => it.k === 's' ? schedManageCardHtml(it.s, ds) : calEventHtml(it.ev)).join('')
+      : emptyCardHtml('아직 ' + DOW_LABEL[day] + '요일 ' + areaWord('weekly') + '이 없다냥');
     const toneCls = ds === todayStr ? 'tone-today' : 'tone-on';
-    /* v16: 해당일 일정 소제목 삭제 + 학원 카드·해당일 일정 카드 모두 같은 톤(오늘=주황 / 다른 날=진네이비)으로 통일 */
-    const eventsBlock = events.length ? '<div id="weeklyEvents">' + events.map(calEventHtml).join('') + '</div>' : '';
     return '<div class="panel-head"><span class="panel-sub" id="weeklyHead">' + dateHead + (weekHol ? ' <span class="dp-hol wk-hol" id="weeklyHoliday">' + esc(weekHol) + '</span>' : '') + (isStarred(ds) ? ' <span class="sub-star" aria-hidden="true">' + starSVG(true) + '</span>' : '') + ' · 일정 ' + total + '개</span><button class="add-btn" id="btnWeeklySchedAdd" data-act="sched-add" data-date="' + ds + '" aria-label="일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
       + '<div class="day-chips" id="dayChips" role="group" aria-label="요일 선택">' + chips + '</div>'
-      + '<div class="sched-list ' + toneCls + '" id="weeklyList">' + schedBlock + eventsBlock + '</div>'
+      + '<div class="sched-list ' + toneCls + '" id="weeklyList">' + mergedWeeklyHtml + '</div>'
       + wklistCardHtml(cmap);
   }
   function panelCalendarHtml(){
@@ -2783,13 +2786,18 @@
     const starOn = isStarred(sel);
     const selScheds = schedOn(sel, sdow);
     const selEvents = cmap[sel] || [];
+    const mergedCal = selScheds.map(s => ({ k: 's', t: s.start || '99:99', s: s }))
+      .concat(selEvents.map(ev => ({ k: 'e', t: ev.time || '99:99', ev: ev })))
+      .sort((a, b) => a.t.localeCompare(b.t));
+    const mergedCalHtml = mergedCal.length
+      ? mergedCal.map(it => it.k === 's' ? schedCardHtml(it.s, sel, sel === todayStr) : calEventHtml(it.ev)).join('')
+      : '<p class="empty-line">아직 이 날 ' + esc(areaWord('calendar')) + '이 없다냥</p>';
     const panel = ''
       + '<div class="day-panel ' + (sel === todayStr ? 'tone-today' : 'tone-sel') + '" id="dayPanel">'
       +   '<div class="dp-head"><div class="dp-title-row"><h3 class="dp-title">' + (sd.getMonth() + 1) + '월 ' + sd.getDate() + '일 ' + DOW_LABEL[sdow] + '요일' + (selHol ? ' <span class="dp-hol" id="dpHoliday">' + esc(selHol) + '</span>' : '') + '</h3>'
       +   '<button class="star-btn" id="btnStar" data-act="star-toggle" data-date="' + esc(sel) + '" aria-pressed="' + (starOn ? 'true' : 'false') + '" aria-label="' + (starOn ? '중요한 날 별표 해제' : '중요한 날 별표') + '">' + starSVG(starOn) + '</button></div>'
       +   '<button class="add-btn" id="btnCalAdd" data-act="cal-add" aria-label="해당일 일정 추가"><i class="add-tile" aria-hidden="true">＋</i></button></div>'
-      +   '<div class="sched-list" id="daySchedList">' + (selScheds.length ? selScheds.map(s => schedCardHtml(s, sel, sel === todayStr)).join('') : (selEvents.length ? '' : '<p class="empty-line">아직 이 날 ' + esc(areaWord('calendar')) + '이 없다냥</p>')) + '</div>'
-      +   (selEvents.length ? '<div id="calEvents">' + selEvents.map(ev => calEventHtml(ev)).join('') + '</div>' : '')
+      +   '<div class="sched-list" id="daySchedList">' + mergedCalHtml + '</div>'
       + '</div>';
     return '<div class="cal-head">'
       + '<button class="icon-btn" data-act="cal-prev" aria-label="이전 달">‹</button>'
