@@ -2768,7 +2768,7 @@
       const hospHere = allBadgeList.indexOf('hospital') >= 0;
       const otherScheds = scheds.filter((s, i) => !schedBadgeList[i]);
       const otherEvents = events.filter((ev, i) => !eventBadgeList[i]);
-      const etcCount = otherScheds.length + otherEvents.length + onceHere.length;
+      const etcCount = otherScheds.length + otherEvents.length;
       const badgeN = (engHere ? 1 : 0) + (mathHere ? 1 : 0) + (hanHere ? 1 : 0) + (zoomHere ? 1 : 0) + (churchHere ? 1 : 0) + (hospHere ? 1 : 0) + (etcCount > 0 ? 1 : 0);
       const starred = isStarred(ds);
       /* v13: 그 날 학원 일정 + 해당일 일정(완료 키 sp_done_ev_*)이 모두 완료되면 발바닥 도장 */
