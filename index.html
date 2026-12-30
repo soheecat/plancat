@@ -769,6 +769,10 @@
   .church-btn .church-face { width: 36px; height: 36px; border-radius: 50%; background: #FDECEC; color: #B42323; border: 0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12.5px; line-height: 1; letter-spacing: -.3px; font-style: normal; }
   .church-btn[aria-pressed="true"] .church-face { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px #B42323; }
   .church-btn:active .church-face { transform: scale(.94); }
+  .hosp-btn { flex: 0 0 auto; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: transparent; border: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .hosp-btn .hosp-face { width: 36px; height: 36px; border-radius: 50%; background: #D5F3F1; color: #0F766E; border: 0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12.5px; line-height: 1; letter-spacing: -.3px; font-style: normal; }
+  .hosp-btn[aria-pressed="true"] .hosp-face { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px #0F766E; }
+  .hosp-btn:active .hosp-face { transform: scale(.94); }
   /* v24-2: 교회 버튼 옆 미니 배지 바탕색 팔레트(4열 · 44px 터치 · 28px 색 동그라미) */
   .church-palette { flex: 1 1 auto; min-width: 0; padding: 4px 4px 3px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--sched-bd); box-shadow: var(--shadow); animation: memoIn .18s ease-out; }
   .church-palette .cps-title { margin: 0 2px 2px; font-size: 11px; font-weight: 800; color: var(--quiet); line-height: 14px; }
@@ -3281,11 +3285,13 @@
     /* v22: 해당일 일정 추가/수정(일정 탭)에서는 캘린더 배지 선택 영역 제거 — 저장된 badge 값과 제목의 줌/zoom 자동 표시는 유지 */
     /* v23-5/v24-1/2: '교회' 빠른 버튼(작은 원형 · 테두리 0) — 주일예배 11:00 자동 입력 + badge:'church' + 옆 미니 바탕색 팔레트 */
     const isChurch = normCalBadge(d.badge) === 'church';
+    const isHosp = normCalBadge(d.badge) === 'hospital';
     const palOpen = !!(state.sheet && state.sheet.churchPal);
     const evSlot = (SLOT_ORDER.indexOf(d.slot) >= 0) ? d.slot : 'am';
     return ''
       + '<p class="sheet-sub">' + esc(fmtMD(date)) + ' ' + DOW_LABEL[dowOf(date)] + '요일</p>'
       + '<div class="cal-quick" id="calQuick"><button type="button" class="church-btn" id="btnChurch" data-act="pick-church" aria-pressed="' + isChurch + '" aria-label="교회 일정 빠른 입력(주일예배 11:00) · 배지 바탕색 고르기"><i class="church-face" aria-hidden="true">교회</i></button>'
+      + '<button type="button" class="hosp-btn" id="btnHosp" data-act="pick-hosp" aria-pressed="' + isHosp + '" aria-label="병원 배지(청록 반창고) 선택"><i class="hosp-face" aria-hidden="true">병원</i></button>'
       + '<div class="church-palette" id="churchPalette" role="group" aria-label="교회 배지 바탕색 팔레트"' + (palOpen ? '' : ' hidden') + '>' + churchPaletteHtml(d.badgeBg) + '</div></div>'
       + '<div class="field"><label class="flabel" for="fTitle">일정 이름</label><input id="fTitle" class="inp cal-title-inp" type="text" maxlength="30" placeholder="예: 수학 시험" value="' + esc(d.title) + '"></div>'
       + '<div class="cal-time-row">'
@@ -4076,11 +4082,24 @@
       }
       $$('#fEvSlots .ev-slot-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.slot === 'am')));
       $$('#calQuick .church-btn').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
+      $$('#calQuick .hosp-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
       const pal = $('#churchPalette');
       if (pal && shc){
         pal.innerHTML = churchPaletteHtml(shc.badgeBg);
         pal.hidden = !shc.churchPal;
       }
+    } else if (act === 'pick-hosp'){
+      const wasPressed = el.getAttribute('aria-pressed') === 'true';
+      const shc = state.sheet;
+      const nextOn = !wasPressed;
+      if (shc){
+        shc.badge = nextOn ? 'hospital' : 'auto';
+        shc.churchPal = false;
+      }
+      el.setAttribute('aria-pressed', String(nextOn));
+      $$('#calQuick .church-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      const pal = $('#churchPalette');
+      if (pal) pal.hidden = true;
     } else if (act === 'pick-ev-slot'){
       /* v33-2: 해당일 일정 '기한' 슬림 둥근 네모 버튼(오전/오후/자기전) 선택 */
       const shs = state.sheet; if (!shs || shs.type !== 'calSheet') return;
