@@ -760,6 +760,8 @@
   /* v23-5: '교회' 배지 — 연한 금색 동그라미(#FBF0CC) + 황토색 십자가(#A67C00) · 테두리 없음 · 18×18 원형 */
   .cal-badge.b-church { background: #FBF0CC; color: #A67C00; border: 0; padding: 0; }
   .cal-badge.b-church svg { width: 11px; height: 11px; display: block; }
+  .cal-badge.b-hosp { background: #D5F3F1; color: #0F766E; border: 0; padding: 0; }
+  .cal-badge.b-hosp svg { width: 12px; height: 12px; display: block; }
   .cal-badges.n6 { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; justify-items: center; column-gap: 2px; row-gap: 2px; }
   /* v24-1: 해당일 일정 시트 '교회' 빠른 버튼 — 44px 투명 래퍼 + 36×36 동그란 원형(테두리 0 · #FDECEC / #B42323 대비 5.7:1) */
   .cal-quick { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
@@ -1165,6 +1167,8 @@
   .day-chip .badge-row .cnt { margin-top: 0; }
   .day-chip .wk-church { min-width: 18px; height: 18px; padding: 0; border-radius: 999px; background: #FBF0CC; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
   .day-chip .wk-church svg { width: 11px; height: 11px; display: block; }
+  .day-chip .wk-hosp { min-width: 18px; height: 18px; padding: 0; border-radius: 999px; background: #D5F3F1; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .day-chip .wk-hosp svg { width: 12px; height: 12px; display: block; }
 
   /* v23-8: 화면 전체 맨 오른쪽 버튼 타일 세로 기준선 단일 정렬 — 타일 오른쪽 끝 = 헤더 ＋ 타일 오른쪽 끝(365@390 / 335@360) */
   .mid-head .add-btn { margin-right: -11px; }
@@ -1435,7 +1439,7 @@
   const CAL_BADGE_KEYS = ['auto','eng','math','han','zoom'];
   const CAL_BADGE_LABEL = { auto: '자동', eng: '영', math: '수', han: '한', zoom: '줌' };
   /* v23-5: '교회' 배지 — 선택 칩에는 안 넣고(자동/영/수/한/줌 5개 유지) 저장값 badge:'church'만 허용 */
-  function normCalBadge(v){ return (CAL_BADGE_KEYS.indexOf(v) >= 0 || v === 'church') ? v : 'auto'; }
+  function normCalBadge(v){ return (CAL_BADGE_KEYS.indexOf(v) >= 0 || v === 'church' || v === 'hospital') ? v : 'auto'; }
   /* v24-2: '교회' 배지 동그라미 바탕색 — 기본 연한 금색 #FBF0CC + 파스텔 프리셋 5종 + 직접 고르기(#rrggbb) · sp_cal_·sp_sched_ badgeBg */
   const CHURCH_BG_DEFAULT = '#FBF0CC';
   const CHURCH_BG_PRESETS = ['#FBF0CC','#FADCE6','#D8E9FA','#D6F0DF','#E6DDF8','#FFE3C4'];
@@ -1444,6 +1448,8 @@
   function churchBgName(v){ const k = normChurchBg(v); return CHURCH_BG_NAME[k] || '직접 고른 색'; }
   function churchCrossSVG(){ return '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1.8 V10.2 M2.6 4.9 H9.4" fill="none" stroke="#A67C00" stroke-width="1.9" stroke-linecap="round"/></svg>'; }
   function churchBadgeHtml(bg){ return '<span class="cal-badge b-church" style="background:' + normChurchBg(bg) + '" role="img" aria-label="교회">' + churchCrossSVG() + '</span>'; }
+  function hospBandageSVG(){ return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12,12) rotate(-38)"><rect x="-10" y="-4.8" width="20" height="9.6" rx="4.8" fill="#0F766E"/><rect x="-3.8" y="-3.8" width="7.6" height="7.6" rx="1.4" fill="#B6ECE8"/><circle cx="-1.6" cy="-1.3" r="0.8" fill="#0F766E"/><circle cx="1.6" cy="-1.3" r="0.8" fill="#0F766E"/><circle cx="-1.6" cy="1.3" r="0.8" fill="#0F766E"/><circle cx="1.6" cy="1.3" r="0.8" fill="#0F766E"/></g></svg>'; }
+  function hospBadgeHtml(){ return '<span class="cal-badge b-hosp" role="img" aria-label="병원">' + hospBandageSVG() + '</span>'; }
   /* v23-2: 이모지 펌침/접기 '>' 화살표 SVG */
   function emojiChevSVG(){ return '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.2 2.2 L8.2 6 L4.2 9.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   /* v23-7: 색깔 — 프리셋 키 5종 유지 + 직접 고른 #RRGGBB 색도 저장·표시 */
@@ -1550,6 +1556,7 @@
   function autoCalBadge(name, s){
     const n = String(name || '');
     if (/줌|zoom/i.test(n)) return 'zoom';
+    if (/병원|치과|의원|소아과|이비인후과|안과|피부과|내과|정형외과|한의원|진료|검진/.test(n)) return 'hospital';
     if (s) return schedSubject(s);
     return '';
   }
@@ -2700,16 +2707,17 @@
       const churchItems = cscheds.filter(s => schedBadge(s) === 'church').concat(cevs.filter(ev => evBadge(ev) === 'church'));
       const churchHere = churchItems.length > 0;
       const churchBg = churchHere ? normChurchBg(churchItems[0].badgeBg) : CHURCH_BG_DEFAULT;
+      const hospHere = scheds.some(s => schedBadge(s) === 'hospital') || events.some(ev => evBadge(ev) === 'hospital');
       const on = d === day;
       const isToday = cds === todayStr;
       const starred = isStarred(cds);
       const dnumCls = 'dnum' + (cdow === 0 ? ' sun' : cdow === 6 ? ' sat' : '') + (ch ? ' hol' : '');
-      const aria = (cd.getMonth() + 1) + '월 ' + cd.getDate() + '일 ' + DOW_LABEL[d] + '요일' + (ch ? ' ' + ch : '') + ' · 일정 ' + cn + '개' + (churchHere ? ' · 교회' : '') + (isToday ? ' · 오늘' : '') + (starred ? ' · 중요한 날' : '');
+      const aria = (cd.getMonth() + 1) + '월 ' + cd.getDate() + '일 ' + DOW_LABEL[d] + '요일' + (ch ? ' ' + ch : '') + ' · 일정 ' + cn + '개' + (churchHere ? ' · 교회' : '') + (hospHere ? ' · 병원' : '') + (isToday ? ' · 오늘' : '') + (starred ? ' · 중요한 날' : '');
       return '<button class="day-chip' + (on ? ' on' : '') + (isToday ? ' today' : '') + (ch ? ' hol' : '') + '" data-act="day-pick" data-day="' + d + '" data-date="' + cds + '" aria-pressed="' + on + '" aria-label="' + esc(aria) + '">'
         + (starred ? '<span class="chip-star" aria-hidden="true">' + starSVG(true) + '</span>' : '')
         + '<span class="dw">' + DOW_LABEL[d] + '</span>'
         + '<span class="' + dnumCls + '">' + cd.getDate() + '</span>'
-        + (cn || churchHere ? '<span class="badge-row">' + (cn ? '<i class="cnt">' + cn + '</i>' : '') + (churchHere ? '<span class="wk-church" style="background:' + churchBg + '" role="img" aria-label="교회">' + churchCrossSVG() + '</span>' : '') + '</span>' : '')
+        + (cn || churchHere || hospHere ? '<span class="badge-row">' + (cn ? '<i class="cnt">' + cn + '</i>' : '') + (churchHere ? '<span class="wk-church" style="background:' + churchBg + '" role="img" aria-label="교회">' + churchCrossSVG() + '</span>' : '') + (hospHere ? '<span class="wk-hosp" role="img" aria-label="병원">' + hospBandageSVG() + '</span>' : '') + '</span>' : '')
         + '</button>';
     }).join('');
     const mergedWeekly = list.map(s => ({ k: 's', t: s.start || '99:99', s: s }))
@@ -2753,10 +2761,11 @@
       const churchItems = scheds.filter((s, i) => schedBadgeList[i] === 'church').concat(events.filter((ev, i) => eventBadgeList[i] === 'church'));
       const churchHere = churchItems.length > 0;
       const churchBg = churchHere ? normChurchBg(churchItems[0].badgeBg) : CHURCH_BG_DEFAULT;
+      const hospHere = allBadgeList.indexOf('hospital') >= 0;
       const otherScheds = scheds.filter((s, i) => !schedBadgeList[i]);
       const otherEvents = events.filter((ev, i) => !eventBadgeList[i]);
       const etcCount = otherScheds.length + otherEvents.length + onceHere.length;
-      const badgeN = (engHere ? 1 : 0) + (mathHere ? 1 : 0) + (hanHere ? 1 : 0) + (zoomHere ? 1 : 0) + (churchHere ? 1 : 0) + (etcCount > 0 ? 1 : 0);
+      const badgeN = (engHere ? 1 : 0) + (mathHere ? 1 : 0) + (hanHere ? 1 : 0) + (zoomHere ? 1 : 0) + (churchHere ? 1 : 0) + (hospHere ? 1 : 0) + (etcCount > 0 ? 1 : 0);
       const starred = isStarred(ds);
       /* v13: 그 날 학원 일정 + 해당일 일정(완료 키 sp_done_ev_*)이 모두 완료되면 발바닥 도장 */
       const evAllDone = events.every(ev => isEvDone(ev._key));
@@ -2770,6 +2779,7 @@
         if (hanHere) badges += '<span class="cal-badge b-han">한</span>';
         if (zoomHere) badges += '<span class="cal-badge b-zoom">줌</span>';
         if (churchHere) badges += churchBadgeHtml(churchBg);
+        if (hospHere) badges += hospBadgeHtml();
         if (etcCount > 0) badges += '<span class="cal-badge b-etc">' + etcCount + '</span>';
         badges = '<span class="cal-badges n' + badgeN + '">' + badges + '</span>';
       }
