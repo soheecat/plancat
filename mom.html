@@ -2447,11 +2447,11 @@
     }
     const undone = items.filter(x => !x.done);
     const undoneDue = undone.filter(x => x.due).sort((a, b) => a.due - b.due);
-    /* v25-2 / v37-3 / v41-2 / v43: 사용자 말풍선 문구(sp_bubble_text) 최우선 + formatBubbleText를 computeToday에 적용(tickToday 1초 갱신에도 2줄 유지!) */
+    /* v25-2 / v37-3 / v41-2 / v43: 기념일·공휴일(18종) 인사 문구가 있는 날은 사용자 말풍선(sp_bubble_text)보다 우선 표시, 평일엔 사용자 문구 최우선 */
     const customBubble = state.bubbleText ? formatBubbleText(state.bubbleText) : '';
     const holDecor = holidayDecorFor(dateStr);
-    const isSpecialDay = (holDecor === 'birthday' || holDecor === 'newyear');
     const hGreet = holidayGreetFor(dateStr);
+    const isSpecialDay = !!hGreet;
     const specialMsg = isSpecialDay ? hGreet : '';
     if (undoneDue.length){
       const stage = stageFromMs(undoneDue[0].due.getTime() - now.getTime());
