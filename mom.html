@@ -1877,6 +1877,7 @@
     if (md === '09-19') return 'birthday';
     if (md === '01-01') return 'newyear';
     if (md === '12-31') return 'nye';
+    if (dateStr === '2027-01-07') return 'movieday';
     if (dateStr === '2027-01-08') return 'vacation';
     if (dateStr === '2027-03-21') return 'palm';
     if (dateStr === '2027-03-28') return 'easter';
@@ -1909,6 +1910,7 @@
     birthday: 'Happy\nBirthday !',
     santa: '기쁘다\n구주오셨네!',
     newyear: 'Happy\nNew Year !',
+    movieday: '간식 냠냠\n영화데이!',
     vacation: '겨울방학\n시작!',
     palm: '호산나!\n종려주일',
     easter: '부활의 기쁨\n할렐루야!',
@@ -1961,6 +1963,24 @@
         + '<polygon points="216.0,17.6 217.8,22.2 222.4,24.0 217.8,25.8 216.0,30.4 214.2,25.8 209.6,24.0 214.2,22.2" fill="#FF9EB5" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>'
         + '<circle cx="14" cy="48" r="2.8" fill="#7CC6FE"/>'
         + '<circle cx="228" cy="48" r="2.8" fill="#95D58E"/>';
+    } else if (kind === 'movieday'){
+      /* 2027/01/07 영화 보는 날: 줄무늬 팝콘 통 + 반짝 별 (샘플 1번 확정) */
+      inner = '<g class="movieday-popcorn" transform="translate(119 37)">'
+        + '<circle cx="-9.5" cy="-26" r="6.4" fill="#FFF7D6" stroke="#4A392E" stroke-width="1.9"/>'
+        + '<circle cx="0" cy="-29.5" r="7.0" fill="#FFFDF2" stroke="#4A392E" stroke-width="1.9"/>'
+        + '<circle cx="9.5" cy="-25.5" r="6.2" fill="#FFF2BF" stroke="#4A392E" stroke-width="1.9"/>'
+        + '<circle cx="-4.5" cy="-22.5" r="5.5" fill="#FFEAA0" stroke="#4A392E" stroke-width="1.7"/>'
+        + '<circle cx="5.2" cy="-22.0" r="5.2" fill="#FFF9E0" stroke="#4A392E" stroke-width="1.7"/>'
+        + '<polygon points="-14,-21 14,-21 9.5,-2 -9.5,-2" fill="#FFFDF9" stroke="#4A392E" stroke-width="2.0" stroke-linejoin="round"/>'
+        + '<line x1="-6.8" y1="-20" x2="-4.6" y2="-3" stroke="#FF8FA3" stroke-width="3.6"/>'
+        + '<line x1="0" y1="-20" x2="0" y2="-3" stroke="#FF8FA3" stroke-width="3.6"/>'
+        + '<line x1="6.8" y1="-20" x2="4.6" y2="-3" stroke="#FF8FA3" stroke-width="3.6"/>'
+        + '<polygon points="-14,-21 14,-21 9.5,-2 -9.5,-2" fill="none" stroke="#4A392E" stroke-width="2.0" stroke-linejoin="round"/>'
+        + '</g>'
+        + '<polygon points="25.0,15.2 26.8,20.2 31.8,22.0 26.8,23.8 25.0,28.8 23.2,23.8 18.2,22.0 23.2,20.2" fill="#FFE066" stroke="#4A392E" stroke-width="1.4" stroke-linejoin="round"/>'
+        + '<circle cx="215" cy="24" r="3.0" fill="#FF9EB5"/>'
+        + '<circle cx="226" cy="40" r="2.6" fill="#7CC6FE"/>'
+        + '<circle cx="14" cy="48" r="2.6" fill="#FF9EB5"/>';
     } else if (kind === 'vacation'){
       /* 2027/01/08 방학식: 목도리 미니 눈사람 + 눈송이 (샘플 1번 확정) */
       inner = '<g class="vacation-snowman" transform="translate(119 37)">'
@@ -2271,7 +2291,7 @@
         + '</g>'
       : '';
     const isFlagHol = (decor === 'samil' || decor === 'liberation');
-    const vb = isFlagHol ? '-6 -28 256 192' : ((decor === 'birthday' || decor === 'newyear' || decor === 'nye' || decor === 'vacation' || decor === 'palm' || decor === 'easter' || decor === 'retreat' || decor === 'seollal' || decor === 'labor' || decor === 'children' || decor === 'constitution' || decor === 'chuseok' || decor === 'hangeul' || decor === 'gaecheon' || decor === 'santa') ? '-6 -14 256 178' : '0 0 240 160');
+    const vb = isFlagHol ? '-6 -28 256 192' : ((decor === 'birthday' || decor === 'newyear' || decor === 'nye' || decor === 'movieday' || decor === 'vacation' || decor === 'palm' || decor === 'easter' || decor === 'retreat' || decor === 'seollal' || decor === 'labor' || decor === 'children' || decor === 'constitution' || decor === 'chuseok' || decor === 'hangeul' || decor === 'gaecheon' || decor === 'santa') ? '-6 -14 256 178' : '0 0 240 160');
     return '<svg class="cat-svg" data-cat="' + key + '" data-stage="' + stage + '" data-holiday="' + (decor || '') + '" viewBox="' + vb + '" role="img" aria-label="' + catName + ' ' + STAGE_LABEL[stage] + ' 표정' + (decor ? ' · 공휴일 꾸밈' : '') + '">'
       + '<defs><clipPath id="' + uid + '"><path d="' + FACE_FILL + '"/></clipPath></defs>'
       + (isFlagHol ? catHolidaySVG(decor, key === 'black') : '')
